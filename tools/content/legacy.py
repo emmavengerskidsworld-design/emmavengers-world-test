@@ -50,6 +50,8 @@ def lands(recs, locales, chain=('en',), seen=None):
         for q in p['places']:
             if q.get('country') and q['country'] not in recs:
                 continue  # country left out of this channel (e.g. a draft on the live channel)
+            if q.get('quiz') and q['quiz'] not in recs and q.get('type') == 'bank':
+                continue  # quiz bank left out of this channel
             o = {}
             for k, v in q.items():
                 if k == 'key': o['id'] = v
@@ -317,3 +319,58 @@ def country_spoken(pk, bank, ui, langs=('en', 'fr')):
     if ui:
         for k in ('shorter', 'needToKnow'): add(ui['strings'].get(k))
     return out
+
+
+# ---------- quiz engine (Stage 3): every line an authored quiz bank can speak (mirrors quiz.js quizVoice) ----------
+def quiz_spoken(recs, chain, seen=None):
+    """(text, language) of every line the quiz player (quiz.js) can speak for authored banks (banks with items that
+    are not a country's bank - those are spoken by country_spoken). The language is the first of the chain that has
+    the text, exactly like the app's fallback."""
+    out = []
+    def pick(lt):
+        if not isinstance(lt, dict): return
+        lg = next((l for l in chain if lt.get(l) is not None), None)
+        if lg is None: return
+        out.append((lt[lg], lg))
+        if seen is not None: seen.setdefault(lt[lg], lg)
+    country_banks = {r['payload'].get('quiz', {}).get('bank') for r in recs.values() if r['type'] == 'country'}
+    ui = (recs.get('ew.ui.app') or {}).get('payload', {}).get('strings', {})
+    def lines(L):
+        for ids in (L or {}).values():
+            for i in ids:
+                if i in recs: pick(recs[i]['payload']['text'])
+    for r in sorted((r for r in recs.values() if r['type'] == 'quiz-bank'), key=lambda r: r['id']):
+        p = r['payload']
+        if r['id'] in country_banks or not p.get('items'): continue
+        pick(p.get('title')); pick(p.get('intro')); lines(p.get('lines'))
+        for iid in p['items']:
+            it = recs.get(iid)
+            if not it: continue
+            q = it['payload']
+            pick(q['prompt'])
+            say = q.get('optionSay') or {}
+            for oid, v in (q.get('options') or {}).items():   # an option is spoken by its optionSay words if it has them
+                if oid in say: pick(say[oid])
+                elif q['responseType'] != 'picture-pick': pick(v)
+            for v in (q.get('targets') or {}).values(): pick(v)
+            for f in ('hint', 'feedback', 'explanation'): pick(q.get(f))
+            lines(q.get('lines'))
+            if q['responseType'] == 'true-false':
+                pick(ui.get('quizTrue')); pick(ui.get('quizFalse'))
+    # deck quizzes (generator banks): the word the voice says for each answer card (generator.answerSay), used by the
+    # speaker button, by 'read every answer' (ages 5-7) and by tap-an-answer (ages 8-13)
+    def field(it, path):
+        if path == 'name': return it.get('name')
+        if path == 'word': return it.get('word')
+        if path and path.startswith('say.'):
+            k = int(path[4:]); sy = it.get('say') or []
+            return sy[k] if k < len(sy) else None
+    for land in sorted((r for r in recs.values() if r['type'] == 'land'), key=lambda r: r['id']):
+        for pl in land['payload'].get('places', []):
+            b = recs.get(pl.get('quiz') or '')
+            g = (b or {}).get('payload', {}).get('generator') or {}
+            if not g.get('answerSay') or pl.get('deck') not in recs: continue
+            for it in recs[pl['deck']]['payload'].get('items', []):
+                if it.get('hunt') is False and g['kind'] == 'deck-pick': continue
+                pick(field(it, g['answerSay']))
+    return list(dict.fromkeys(out))
