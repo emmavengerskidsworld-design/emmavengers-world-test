@@ -1,4 +1,7 @@
-"""Check the deployed preview site:  python3 tools/verify_preview.py [URL]
+"""Check a deployed site:  python3 tools/verify_preview.py [URL]
+Default is the old preview URL. Pass the live URL (…/emmavengers-house-game/) or the test URL
+(…/emmavengers-world-test/). Live must hide Quiz Time and must not show the TEST badge or name;
+preview and test must show Quiz Time (the draft sampler).
 online + offline, Cameroon opens, data identical to the pre-Stage-1 files except the documented changes since then
 (Stage 2 grammar fields nameDef/nameOf on deck items; French texts arrive in a language pack on the switch; Cameroon's
 go-live approval on 2026-11-10: status, editorial.approvalRef, locales.en.status), the language switch (French labels +
@@ -77,10 +80,18 @@ async def main():
     try: await pg.wait_for_function("EWi18n.lang==='en'&&(document.querySelector('.cmode[data-mode=learn] b')||{}).textContent==='Learn'",timeout=30000);en=True
     except Exception: en=False
     ok(en,'switch back to English: Learn label')
-    # ---- Stage 3 quiz engine: Quiz Time (preview draft) opens, the speaker reads the question from a recorded clip
+    # ---- Stage 3 quiz engine. Quiz Time is a draft sampler: preview/test only. Live must not show it,
+    # and must not show the TEST badge or name (those switch on only for emmavengers-world-preview|test).
+    live='emmavengers-house-game' in U
+    ident=await pg.evaluate("[!!window.EW_TEST,!!document.getElementById('testBadge'),document.title,location.pathname]")
+    if live:
+      ok(not ident[0] and not ident[1] and 'TEST' not in ident[2],f'live identity: no TEST flag/badge/name (EW_TEST={ident[0]}, badge={ident[1]}, title={ident[2]!r})')
     ok(await pg.evaluate('!!window.EWQuiz&&!!EWLib.get("ew.quizrules.default")'),'quiz engine loaded with its rules records')
     await pg.evaluate("go('land',{id:'number'})");await pg.wait_for_timeout(900)
-    if await pg.is_visible('.wplace[data-p="quiztime"]'):
+    qt=await pg.is_visible('.wplace[data-p="quiztime"]')
+    if live:
+      ok(not qt,'live: Quiz Time is hidden on Number Land')
+    elif qt:
       await pg.click('.wplace[data-p="quiztime"]');await pg.wait_for_timeout(1500)
       q=await pg.evaluate("[screen,(document.querySelector('#qprompt')||{}).textContent||'',document.querySelectorAll('#qplay [data-o],[data-o]').length]")
       ok(q[0]=='qplay' and q[1].strip() and q[2]>=2,f'Quiz Time opens: {q[1].strip()[:50]!r}, {q[2]} answer buttons')
@@ -91,7 +102,7 @@ async def main():
         await pg.wait_for_timeout(50)
       await pg.wait_for_timeout(2500);allv=await pg.evaluate('__ev.map(x=>x.src)')
       ok(bool(e) and 'voice/' in e['src'] and 'TTS' not in allv,f"quiz speaker plays recorded clips ({len(allv)} sounds: {[x.split('/')[-2]+'/'+x.split('/')[-1] if '/' in x else x for x in allv][:4]})")
-    else: ok(False,'Quiz Time place missing on Number Land (preview should show the draft)')
+    else: ok(False,'Quiz Time place missing on Number Land (preview/test should show the draft)')
     await pg.evaluate("go('wquiz',{l:'nature',p:'animalquiz'})");await pg.wait_for_timeout(1200)
     ok(await pg.evaluate("screen==='wquiz'&&document.querySelectorAll('[data-ok]').length>=2"),'a land quiz (Animal Quiz) still plays on the engine')
     # ---- quiz voice rule (2026-11-16): Big Explorers hear nothing automatically and get the Read to me switch
