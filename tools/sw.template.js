@@ -90,18 +90,18 @@ async function cacheAllBooks(id){await refreshManifest();const res=[];for(const 
 async function tell(msg,src){const cl=await self.clients.matchAll({type:'window'});cl.forEach(c=>c.postMessage(msg));}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   await precache();
-  /* Preview only: take over as soon as the new shell is cached. Otherwise a phone that already has
+  /* Preview/test only: take over as soon as the new shell is cached. Otherwise a phone that already has
      the app keeps serving the old cache-first index.html until the child taps "New update ready". */
-  if(/\/emmavengers-world-preview(\/|$)/.test(self.registration.scope)) await self.skipWaiting();
+  if(/\/emmavengers-world-(preview|test)(\/|$)/.test(self.registration.scope)) await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   let hadOld=false;
   for(const k of await caches.keys())if(mine(k)&&k!==CACHE){await caches.delete(k);hadOld=true}
   await self.clients.claim();
-  /* Preview only, and only when this is an update (an older cache was just removed): reload open
+  /* Preview/test only, and only when this is an update (an older cache was just removed): reload open
      tabs onto the new page. The old JS never auto-reloads unless someone taps the yellow button.
      First visits are left alone (no old cache). Live is unchanged. */
-  if(hadOld&&/\/emmavengers-world-preview(\/|$)/.test(self.registration.scope)){
+  if(hadOld&&/\/emmavengers-world-(preview|test)(\/|$)/.test(self.registration.scope)){
     /* Do not await navigate() inside this waitUntil: the navigation waits for the
        worker to finish activating, which deadlocks and freezes the open tab. */
     const cl=await self.clients.matchAll({type:'window',includeUncontrolled:true});

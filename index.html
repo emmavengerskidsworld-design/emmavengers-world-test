@@ -8,9 +8,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Emmavengers World</title>
-<script>/* TEST site only (path emmavengers-world-preview or a local test server): its own app name + red TEST icon, so it is
+<script>/* TEST site only (path emmavengers-world-preview or emmavengers-world-test, or a local test server): its own app name + red TEST icon, so it is
    never confused with the live app on a phone's home screen; a red TEST badge on screen; updates switch in by themselves */
-window.EW_TEST=/(^|\/)emmavengers-world-preview(\/|$)/.test(location.pathname);
+window.EW_TEST=/(^|\/)emmavengers-world-(preview|test)(\/|$)/.test(location.pathname);
 if(EW_TEST){document.title='Emmavengers TEST';const m=document.querySelector('link[rel=manifest]');if(m)m.href='manifest-preview.json';
  const a=document.querySelector('link[rel=apple-touch-icon]');if(a)a.href='icons/icon-test-192.png';const t=document.querySelector('meta[name=theme-color]');if(t)t.content='#d81e1e';
  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.id='testBadge';b.textContent='TEST';b.setAttribute('aria-hidden','true');

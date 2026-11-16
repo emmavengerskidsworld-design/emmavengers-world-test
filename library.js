@@ -506,12 +506,12 @@ function create(opts) {
   return api;
 }
 
-/* which library this site reads: the preview site and local test servers read content/preview (drafts, in-review
+/* which library this site reads: the preview/test sites and local test servers read content/preview (drafts, in-review
    languages); every other address reads content/library (live channel: published records, active languages). */
 function defaultBase() {
   const L = G.location || {}, p = String(L.pathname || ''), h = String(L.hostname || '');
   if (G.EW_CHANNEL === 'live') return 'content/library/';
-  if (G.EW_CHANNEL === 'preview' || /(^|\/)emmavengers-world-preview(\/|$)/.test(p) || h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return 'content/preview/';
+  if (G.EW_CHANNEL === 'preview' || /(^|\/)emmavengers-world-(preview|test)(\/|$)/.test(p) || h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return 'content/preview/';
   return 'content/library/' }
 function siteKey() { const p = String((G.location || {}).pathname || '/'); return p.slice(0, p.lastIndexOf('/') + 1) }
 G.EWLibrary = { create, sha256, sha256js, PLAYER, FORMAT, LibError };
