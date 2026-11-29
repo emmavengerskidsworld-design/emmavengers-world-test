@@ -146,6 +146,17 @@ async def main():
         r=await pg.evaluate('__searchState()');ok(bool(r['results']) and r['results'][0]=='card:animal.lion',f"OFFLINE: search 'lion' -> {r['results'][:3]}")
         await pg.screenshot(path='/tmp/test-search-offline.png')
         await pg.click('.sopen[data-i="0"]');await pg.wait_for_timeout(600);ok(await pg.evaluate('screen')=='wcards','OFFLINE: the search result opens the Lion card')
+    # Stage 5 family features: the experience record is draft, so live keeps the old home and Parents area;
+    # test/preview show the home bar (Treasure, list), and Treasure opens OFFLINE with no star shop
+    await pg.evaluate("go('home')");await pg.wait_for_timeout(500)
+    s5=await pg.evaluate("[!!window.__s5,!!(window.__s5&&__s5.E()),!!document.querySelector('.s5bar')]")
+    if live: ok(not s5[1] and not s5[2],f'live: no Stage 5 home bar or experience record (record={s5[1]}, bar={s5[2]})')
+    else:
+      ok(s5[1] and s5[2],f'test site: Stage 5 experience record loaded and home bar shown ({s5})')
+      await pg.evaluate("go('s5treasure')");await pg.wait_for_timeout(600)
+      tr=await pg.evaluate("[screen,[...document.querySelectorAll('button,a')].some(x=>/shop|buy|spend/i.test(x.innerText))]")
+      ok(tr[0]=='s5treasure' and not tr[1],f'OFFLINE: Treasure opens, no star shop ({tr})');await pg.screenshot(path='/tmp/test-stage5-treasure-offline.png')
+      await pg.evaluate("go('home')")
     ok(not errs,f'no page errors {errs[:6]}')
     await b.close()
 asyncio.run(main());print('LIVE VERIFY','PASSED' if all(res) else 'FAILED');sys.exit(0 if all(res) else 1)

@@ -141,3 +141,7 @@ refuses a blocked word that would hide a real title (e.g. "Nigeria"). New conten
 for live by Emmanuel CLETUS, with French pending fluent review, placeholder art and synthetic voices recorded in each
 record's `review`. The hub's "Draft for testing" badge only shows for a country that is not `published`.
 
+
+
+## Family and home features (Stage 5)
+First launch, Treasure, missions, Together Time, screen limit, bedtime, promise, privacy and the art samples are all in `content/src/core/experience.json`. See docs/stage5.md. Run `python3 tools/content_build.py` after editing it, and add voice clips for new spoken lines (tools/voice_jobs.py, tools/gen_voice.py).
