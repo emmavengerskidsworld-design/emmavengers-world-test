@@ -532,6 +532,7 @@ body.wmapmode main.enter>*{animation:none}
 </style>
 <link rel="stylesheet" href="country.css">
 <link rel="stylesheet" href="search.css">
+<link rel="stylesheet" href="stage5.css">
 </head><body>
 <div id="app">
 <header>
@@ -693,10 +694,10 @@ function setScore(){$('#score').textContent='⭐ '+(window.EWi18n&&EWi18n.ok?EWi
 function pool(){return state.room==='bedroom'?BEDROOM_ITEMS:state.room==='bathroom'?BATHROOM_ITEMS:state.room==='living room'?LIVING_ITEMS:ITEMS}
 function spellPool(){return pool().filter(i=>!i.name.includes(' ')&&i.name.length<=6)}
 let ac;function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume();return ac}
-function tone(f,t0,d,type='sine',v=.18){if(muted)return;const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+function tone(f,t0,d,type='sine',v=.18){if(window.fxMuted?fxMuted():muted)return;const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 // Celebration fanfare (~3 s, pure WebAudio): brassy rising arpeggio, big chord, sparkles. Voice waits until it ends.
 let sayHold=0;
-function fanfare(){if(muted)return 0;const a=actx();if(!a)return 0;const t=a.currentTime+.05,out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.gain.value=.16;out.connect(lp).connect(a.destination);
+function fanfare(){if(window.fxMuted?fxMuted():muted)return 0;const a=actx();if(!a)return 0;const t=a.currentTime+.05,out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.gain.value=.16;out.connect(lp).connect(a.destination);
  const brass=(f,t0,d,v=1)=>{['sawtooth','square'].forEach((ty,k)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f*(k?1.003:1);g.gain.setValueAtTime(0,t+t0);g.gain.linearRampToValueAtTime(.5*v*(k?.35:1),t+t0+.03);g.gain.setValueAtTime(.45*v*(k?.35:1),t+t0+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+t0+d);o.connect(g).connect(out);o.start(t+t0);o.stop(t+t0+d+.05)})};
  [[392,0,.16],[523,.16,.16],[659,.32,.16],[784,.48,.3],[659,.8,.14],[784,.95,.14],[1047,1.1,1.5]].forEach(([f,t0,d])=>brass(f,t0,d));
  [523,659,784].forEach(f=>brass(f/2,1.1,1.5,.45));
@@ -708,7 +709,7 @@ const sfx={
  right(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'triangle'));[2093,2637].forEach((f,i)=>tone(f,.36+i*.07,.18,'sine',.05))},
  wrong(){tone(392,0,.25,'sine',.1);tone(349,.18,.3,'sine',.08)},
  win(){return fanfare()},
- pop(){if(muted)return;const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(1300,t+.09);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.16)}};
+ pop(){if(window.fxMuted?fxMuted():muted)return;const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(1300,t+.09);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.16)}};
 const VOICES=[
  {id:'mia',label:'Mia',emoji:'👧',gender:'girl',def:1,preview:"Hi! I'm Mia. Let's play!"},
  {id:'lily',label:'Lily',emoji:'🌸',gender:'girl',preview:"Hi! I'm Lily. Let's play!"},
@@ -1543,6 +1544,7 @@ setScore();
 <script src="quiz.js"></script>
 <script src="country.js"></script>
 <script src="search.js"></script>
+<script src="stage5.js"></script>
 <script>/* offline: service worker (see README) */
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
  // A new version downloaded in the background last time: switch to it now, as the game opens.

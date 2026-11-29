@@ -1,0 +1,1159 @@
+{
+ "$schema": "../../schema/v1/source-file.schema.json",
+ "note": "Stage 5 family and home features as data (docs/stage5.md). Change a word, a goal size, a badge rule, a sticker, the promise or the privacy text here and rebuild: no app change. Draft = test site only.",
+ "records": [
+  {
+   "id": "ew.experience.app",
+   "type": "experience",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": null,
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": []
+   },
+   "l10n": {
+    "required": [
+     "en",
+     "fr"
+    ],
+    "fr": {
+     "status": "machine-draft-pending-fluent-review"
+    }
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): the family and home features as data - first launch, Little/Big Explorers, land list, treasure (free stickers, badges, daily goal; no shop), Country of the Day, comfort controls, screen-limit / bedtime / mission / Together Time screens, the promise and the privacy page, and the art SAMPLES (new opening map, Ari and Ezra intro) for Emmanuel's approval. Draft = test site only; publish when Emmanuel approves Stage 5. French is a machine draft pending a fluent review. The privacy page is a DRAFT checked against this build on 29 Nov 2026; operator, contact and legal review are still open."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "App words, Ari and Ezra lines and settings. The privacy statements describe this build (data-flow check 29 Nov 2026, tools/test_stage5.py checks the network destinations)."
+   },
+   "payload": {
+    "key": "app",
+    "enabled": true,
+    "explorers": {
+     "little": {
+      "emoji": "🐣",
+      "bands": [
+       "5-7"
+      ]
+     },
+     "big": {
+      "emoji": "🦁",
+      "bands": [
+       "8-10",
+       "11-13"
+      ]
+     }
+    },
+    "firstLaunch": {
+     "enabled": true,
+     "steps": [
+      "welcome",
+      "language",
+      "explorer",
+      "comfort",
+      "promise"
+     ]
+    },
+    "landList": {
+     "enabled": true,
+     "defaultView": "map"
+    },
+    "lands": {
+     "faith": {
+      "about": {
+       "en": "Bible stories, the Emmavengers House, Mia's Day and prayers.",
+       "fr": "Histoires de la Bible, la maison des Emmavengers, la journée de Mia et des prières."
+      },
+      "sticker": {
+       "emoji": "🕊️",
+       "name": {
+        "en": "Dove",
+        "fr": "Colombe"
+       }
+      },
+      "stickerAfter": 2
+     },
+     "letter": {
+      "about": {
+       "en": "Letters, their sounds and a letter hunt.",
+       "fr": "Les lettres, leurs sons et une chasse aux lettres."
+      },
+      "sticker": {
+       "emoji": "🔤",
+       "name": {
+        "en": "ABC",
+        "fr": "ABC"
+       }
+      },
+      "stickerAfter": 2
+     },
+     "number": {
+      "about": {
+       "en": "Numbers 1 to 10 and counting games.",
+       "fr": "Les nombres de 1 à 10 et des jeux pour compter."
+      },
+      "sticker": {
+       "emoji": "🔢",
+       "name": {
+        "en": "Counting star",
+        "fr": "Étoile du calcul"
+       }
+      },
+      "stickerAfter": 2
+     },
+     "study": {
+      "about": {
+       "en": "The library: look, listen and learn about everything.",
+       "fr": "La bibliothèque : regarder, écouter et tout apprendre."
+      },
+      "sticker": {
+       "emoji": "📚",
+       "name": {
+        "en": "Bookworm",
+        "fr": "Rat de bibliothèque"
+       }
+      },
+      "stickerAfter": 2
+     },
+     "nature": {
+      "about": {
+       "en": "Animals, fun facts and an animal quiz.",
+       "fr": "Les animaux, des faits amusants et un quiz."
+      },
+      "sticker": {
+       "emoji": "🦒",
+       "name": {
+        "en": "Giraffe",
+        "fr": "Girafe"
+       }
+      },
+      "stickerAfter": 2
+     },
+     "world": {
+      "about": {
+       "en": "Countries, flags, greetings and Cameroon.",
+       "fr": "Les pays, les drapeaux, les salutations et le Cameroun."
+      },
+      "sticker": {
+       "emoji": "🌍",
+       "name": {
+        "en": "Globe",
+        "fr": "Globe"
+       }
+      },
+      "stickerAfter": 2
+     }
+    },
+    "comfort": {
+     "defaults": {
+      "narration": true,
+      "effects": true,
+      "music": true,
+      "quiet": false,
+      "captions": false,
+      "reduceMotion": false
+     },
+     "quietMutes": [
+      "music",
+      "effects"
+     ]
+    },
+    "treasure": {
+     "enabled": true,
+     "shop": false,
+     "dailyGoal": {
+      "default": 3,
+      "min": 1,
+      "max": 10
+     },
+     "badges": [
+      {
+       "key": "first-steps",
+       "emoji": "👣",
+       "name": {
+        "en": "First steps",
+        "fr": "Premiers pas"
+       },
+       "rule": {
+        "kind": "activities",
+        "count": 1
+       }
+      },
+      {
+       "key": "explorer",
+       "emoji": "🧭",
+       "name": {
+        "en": "Explorer",
+        "fr": "Explorateur"
+       },
+       "rule": {
+        "kind": "lands",
+        "count": 3
+       }
+      },
+      {
+       "key": "all-lands",
+       "emoji": "🗺️",
+       "name": {
+        "en": "All six lands",
+        "fr": "Les six pays"
+       },
+       "rule": {
+        "kind": "lands",
+        "count": 6
+       }
+      },
+      {
+       "key": "goal-getter",
+       "emoji": "🎯",
+       "name": {
+        "en": "Goal getter",
+        "fr": "Champion du but"
+       },
+       "rule": {
+        "kind": "goals",
+        "count": 3
+       }
+      },
+      {
+       "key": "three-days",
+       "emoji": "📅",
+       "name": {
+        "en": "Three happy days",
+        "fr": "Trois jours joyeux"
+       },
+       "rule": {
+        "kind": "days",
+        "count": 3
+       }
+      },
+      {
+       "key": "helper",
+       "emoji": "🤲",
+       "name": {
+        "en": "Helper",
+        "fr": "Aide"
+       },
+       "rule": {
+        "kind": "missions",
+        "count": 1
+       }
+      },
+      {
+       "key": "together",
+       "emoji": "💛",
+       "name": {
+        "en": "Together",
+        "fr": "Ensemble"
+       },
+       "rule": {
+        "kind": "together",
+        "count": 1
+       }
+      },
+      {
+       "key": "world-friend",
+       "emoji": "🌍",
+       "name": {
+        "en": "World friend",
+        "fr": "Ami du monde"
+       },
+       "rule": {
+        "kind": "countries",
+        "count": 1
+       }
+      },
+      {
+       "key": "star-collector",
+       "emoji": "⭐",
+       "name": {
+        "en": "Star collector",
+        "fr": "Collectionneur d'étoiles"
+       },
+       "rule": {
+        "kind": "stars",
+        "count": 25
+       }
+      }
+     ]
+    },
+    "countryOfDay": {
+     "enabled": true,
+     "sources": [
+      "country-packs",
+      "deck:ew.deck.countries"
+     ],
+     "hideForDayOnNotNow": true
+    },
+    "missions": {
+     "rotation": "by-day",
+     "ageFromExplorer": true
+    },
+    "screenLimits": {
+     "extendMinutes": 10,
+     "offlineIdeas": [
+      {
+       "en": "Draw a picture of your favourite animal.",
+       "fr": "Dessine ton animal préféré."
+      },
+      {
+       "en": "Help a grown-up tidy one room.",
+       "fr": "Aide un adulte à ranger une pièce."
+      },
+      {
+       "en": "Go outside and count five birds or trees.",
+       "fr": "Va dehors et compte cinq oiseaux ou arbres."
+      },
+      {
+       "en": "Tell someone one thing you learned today.",
+       "fr": "Raconte à quelqu'un une chose que tu as apprise aujourd'hui."
+      }
+     ]
+    },
+    "bedtime": {
+     "prayer": [
+      {
+       "en": "Dear God, thank you for today.",
+       "fr": "Cher Dieu, merci pour cette journée."
+      },
+      {
+       "en": "Thank you for my family and my friends.",
+       "fr": "Merci pour ma famille et mes amis."
+      },
+      {
+       "en": "Please keep us safe tonight. Amen.",
+       "fr": "Garde-nous en sécurité cette nuit. Amen."
+      }
+     ],
+     "storyModule": "bible"
+    },
+    "promise": [
+     {
+      "icon": "🚫",
+      "title": {
+       "en": "No ads",
+       "fr": "Pas de publicité"
+      },
+      "text": {
+       "en": "There are no adverts anywhere in the app.",
+       "fr": "Il n'y a aucune publicité dans l'application."
+      }
+     },
+     {
+      "icon": "🛑",
+      "title": {
+       "en": "No endless scrolling",
+       "fr": "Pas de défilement sans fin"
+      },
+      "text": {
+       "en": "Every activity has an end, and when it ends the app never starts another activity by itself.",
+       "fr": "Chaque activité a une fin, et à la fin, l'application ne lance jamais une autre activité toute seule."
+      }
+     },
+     {
+      "icon": "🎁",
+      "title": {
+       "en": "No loot boxes, no pay-to-win",
+       "fr": "Pas de coffres surprises, pas de « payer pour gagner »"
+      },
+      "text": {
+       "en": "Stars, stickers and badges are free and cannot be bought or sold. There is no shop.",
+       "fr": "Les étoiles, autocollants et badges sont gratuits et ne s'achètent pas. Il n'y a pas de boutique."
+      }
+     },
+     {
+      "icon": "🙅",
+      "title": {
+       "en": "No strangers",
+       "fr": "Pas d'inconnus"
+      },
+      "text": {
+       "en": "There is no chat, no public sharing and no way for strangers to contact your child. Ari and Ezra only say lines we wrote and checked.",
+       "fr": "Il n'y a pas de discussion, pas de partage public et aucun moyen pour un inconnu de contacter votre enfant. Ari et Ezra disent seulement des phrases écrites et vérifiées."
+      }
+     },
+     {
+      "icon": "🔒",
+      "title": {
+       "en": "Grown-up things stay with grown-ups",
+       "fr": "Les choses d'adultes restent aux adultes"
+      },
+      "text": {
+       "en": "Settings, the outside link and anything that leaves the app sit behind a grown-up check.",
+       "fr": "Les réglages, le lien extérieur et tout ce qui sort de l'application sont derrière une vérification adulte."
+      }
+     },
+     {
+      "icon": "⏱️",
+      "title": {
+       "en": "Healthy limits, your way",
+       "fr": "Des limites saines, à votre façon"
+      },
+      "text": {
+       "en": "You can set a daily screen limit and a calm bedtime, and the app ends with a gentle goodbye, never a threat or a streak to lose.",
+       "fr": "Vous pouvez fixer une limite d'écran quotidienne et un coucher calme ; l'application se termine par un au revoir doux, jamais une menace ni une série à perdre."
+      }
+     },
+     {
+      "icon": "🌍",
+      "title": {
+       "en": "Real life comes first",
+       "fr": "La vraie vie d'abord"
+      },
+      "text": {
+       "en": "Ari's Missions and Together Time send children back to family, kindness and the real world.",
+       "fr": "Les missions d'Ari et le Moment ensemble ramènent les enfants vers la famille, la gentillesse et le monde réel."
+      }
+     }
+    ],
+    "privacy": {
+     "status": "draft",
+     "checkedOn": "2026-11-29",
+     "sections": [
+      {
+       "title": {
+        "en": "Who runs the app",
+        "fr": "Qui gère l'application"
+       },
+       "body": [
+        {
+         "en": "Emmavengers World is made by Emmavengers Kids World. The legal operator's name, postal address and a parent contact email still have to be added here before this page is final.",
+         "fr": "Le monde des Emmavengers est créé par Emmavengers Kids World. Le nom de l'exploitant légal, son adresse postale et un e-mail de contact pour les parents doivent encore être ajoutés avant que cette page soit finale."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "No accounts, ads or tracking in this version",
+        "fr": "Pas de compte, de publicité ni de suivi dans cette version"
+       },
+       "body": [
+        {
+         "en": "Your child does not sign in or type a name, age or email. The app shows no adverts and contains no analytics or tracking tools. We checked this version's code and its network requests on 29 November 2026.",
+         "fr": "Votre enfant ne se connecte pas et ne tape ni nom, ni âge, ni e-mail. L'application n'affiche aucune publicité et ne contient aucun outil d'analyse ou de suivi. Nous avons vérifié le code de cette version et ses requêtes réseau le 29 novembre 2026."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "What stays on this device",
+        "fr": "Ce qui reste sur cet appareil"
+       },
+       "body": [
+        {
+         "en": "Progress (stars, levels, quiz and lesson progress, stickers, badges, minutes played today) and choices (language, voice, Little or Big Explorer, sound and comfort settings, screen limits, bedtime, your PIN) are saved only in this browser on this device. They are not sent to us or to anyone else.",
+         "fr": "Les progrès (étoiles, niveaux, quiz et leçons, autocollants, badges, minutes jouées aujourd'hui) et les choix (langue, voix, petit ou grand explorateur, son et confort, limites d'écran, coucher, votre code) sont enregistrés seulement dans ce navigateur sur cet appareil. Ils ne nous sont pas envoyés, ni à personne d'autre."
+        },
+        {
+         "en": "The app also saves its own pictures, voices and lessons on the device so it works without internet.",
+         "fr": "L'application enregistre aussi ses images, voix et leçons sur l'appareil pour fonctionner sans internet."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "What goes over the internet",
+        "fr": "Ce qui passe par internet"
+       },
+       "body": [
+        {
+         "en": "The app is hosted on GitHub Pages. When the app opens or downloads an update, your device asks GitHub's servers for the app's files, and those servers receive technical connection details such as the IP address. GitHub's own privacy statement covers that; we do not receive or keep those details.",
+         "fr": "L'application est hébergée sur GitHub Pages. Quand l'application s'ouvre ou télécharge une mise à jour, votre appareil demande les fichiers à GitHub, dont les serveurs reçoivent des détails techniques de connexion comme l'adresse IP. La déclaration de confidentialité de GitHub s'applique ; nous ne recevons ni ne gardons ces détails."
+        },
+        {
+         "en": "Words typed into Search are never saved or sent; search happens on the device.",
+         "fr": "Les mots tapés dans la recherche ne sont jamais enregistrés ni envoyés ; la recherche se fait sur l'appareil."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "Voice, microphone and camera",
+        "fr": "Voix, micro et caméra"
+       },
+       "body": [
+        {
+         "en": "The app never asks for the microphone, camera, location or contacts. Ari's voice is recorded clips that come with the app.",
+         "fr": "L'application ne demande jamais le micro, la caméra, la position ou les contacts. La voix d'Ari est faite d'enregistrements fournis avec l'application."
+        },
+        {
+         "en": "If a clip is missing, the device's own text-to-speech may read the line. On some phones that speech service is run by the phone maker and may use the internet.",
+         "fr": "Si un enregistrement manque, la synthèse vocale de l'appareil peut lire la phrase. Sur certains téléphones, ce service vocal est géré par le fabricant et peut utiliser internet."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "Faith",
+        "fr": "La foi"
+       },
+       "body": [
+        {
+         "en": "The app never asks your child about their beliefs or for personal prayers, and it does not record what faith lessons they open anywhere except on this device.",
+         "fr": "L'application ne demande jamais à votre enfant ses croyances ni ses prières personnelles, et n'enregistre les leçons de foi ouvertes que sur cet appareil."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "Outside links",
+        "fr": "Liens extérieurs"
+       },
+       "body": [
+        {
+         "en": "The only link out of the app is the Emmavengers YouTube channel in the Parents' Corner, behind the grown-up check. YouTube has its own privacy rules.",
+         "fr": "Le seul lien qui sort de l'application est la chaîne YouTube Emmavengers dans le Coin des parents, derrière la vérification adulte. YouTube a ses propres règles de confidentialité."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "Deleting information",
+        "fr": "Effacer les informations"
+       },
+       "body": [
+        {
+         "en": "Use “Clear progress on this device” in the Parents' Corner, or delete this site's data in your browser settings. Because we hold no copy, there is nothing for us to delete on our side.",
+         "fr": "Utilisez « Effacer les progrès sur cet appareil » dans le Coin des parents, ou supprimez les données de ce site dans votre navigateur. Comme nous n'avons aucune copie, il n'y a rien à effacer de notre côté."
+        }
+       ]
+      },
+      {
+       "title": {
+        "en": "Still to be completed before this page is final",
+        "fr": "À compléter avant que cette page soit finale"
+       },
+       "body": [
+        {
+         "en": "The legal operator and a parent contact email; the countries the app is offered in; a review by a qualified privacy professional; and a fresh check whenever a new feature is added.",
+         "fr": "L'exploitant légal et un e-mail de contact pour les parents ; les pays où l'application est proposée ; la relecture par un professionnel de la confidentialité ; et une nouvelle vérification à chaque nouvelle fonction."
+        }
+       ]
+      }
+     ]
+    },
+    "samples": {
+     "draft": true,
+     "map": {
+      "enabled": true,
+      "defaultOn": false,
+      "style": "svg-world",
+      "lands": {
+       "letter": [
+        52.8,
+        32.3
+       ],
+       "faith": [
+        59.8,
+        44.6
+       ],
+       "world": [
+        53.3,
+        60.3
+       ],
+       "study": [
+        56.9,
+        51.7
+       ],
+       "nature": [
+        33.3,
+        66.5
+       ],
+       "number": [
+        76.4,
+        43.2
+       ]
+      },
+      "deco": [
+       "sun",
+       "whale",
+       "boat",
+       "sign",
+       "paths"
+      ]
+     },
+     "intro": {
+      "enabled": true,
+      "autoplayAfterFirstLaunch": true,
+      "maxSeconds": 10,
+      "beats": [
+       {
+        "speaker": "ew.character.ari",
+        "image": "img/world/guides/ari-hello.webp",
+        "line": "introAri",
+        "ms": 3000
+       },
+       {
+        "speaker": "ew.character.ezra",
+        "image": "img/world/guides/ezra-carry.webp",
+        "line": "introEzra",
+        "ms": 3500
+       },
+       {
+        "speaker": "ew.character.ari",
+        "image": "img/world/guides/ari-map.webp",
+        "line": "introGo",
+        "ms": 3000
+       }
+      ]
+     }
+    },
+    "lines": {
+     "welcome": {
+      "en": "Hello! I'm Ari, and this is my friend Ezra. Welcome to Emmavengers World!",
+      "fr": "Bonjour ! Je suis Ari, et voici mon ami Ezra. Bienvenue dans le monde des Emmavengers !"
+     },
+     "whoExplores": {
+      "en": "Who is exploring today?",
+      "fr": "Qui explore aujourd'hui ?"
+     },
+     "littleChosen": {
+      "en": "Little Explorer! I will read everything to you.",
+      "fr": "Petit explorateur ! Je vais tout te lire."
+     },
+     "bigChosen": {
+      "en": "Big Explorer! Tap the speaker when you want me to read.",
+      "fr": "Grand explorateur ! Touche le haut-parleur quand tu veux que je lise."
+     },
+     "ready": {
+      "en": "We are ready! Let's explore together!",
+      "fr": "Nous sommes prêts ! Explorons ensemble !"
+     },
+     "landList": {
+      "en": "Here are all the lands. Tap one to visit!",
+      "fr": "Voici tous les pays. Touche-en un pour le visiter !"
+     },
+     "treasure": {
+      "en": "This is your treasure! Look at the stickers and badges you found.",
+      "fr": "Voici ton trésor ! Regarde les autocollants et les badges que tu as trouvés."
+     },
+     "stickerEarned": {
+      "en": "You found a new sticker!",
+      "fr": "Tu as trouvé un nouvel autocollant !"
+     },
+     "badgeEarned": {
+      "en": "You earned a new badge! Well done!",
+      "fr": "Tu as gagné un nouveau badge ! Bravo !"
+     },
+     "goalDone": {
+      "en": "You reached today's goal! Great learning!",
+      "fr": "Tu as atteint le but du jour ! Tu as bien appris !"
+     },
+     "cotd": {
+      "en": "Here is today's country! Would you like to explore it?",
+      "fr": "Voici le pays du jour ! Veux-tu l'explorer ?"
+     },
+     "missionLater": {
+      "en": "Okay! We can do it a little later.",
+      "fr": "D'accord ! Nous pourrons le faire un peu plus tard."
+     },
+     "missionAskGrownup": {
+      "en": "Great! Show a grown-up what you did.",
+      "fr": "Super ! Montre à un adulte ce que tu as fait."
+     },
+     "missionWait": {
+      "en": "Mission first! Ask a grown-up to check when you are done.",
+      "fr": "D'abord la mission ! Demande à un adulte de vérifier quand tu as fini."
+     },
+     "missionBreak": {
+      "en": "Time for a little break! Here is a mission for you.",
+      "fr": "C'est l'heure d'une petite pause ! Voici une mission pour toi."
+     },
+     "together": {
+      "en": "Together Time! Let's do something with a grown-up.",
+      "fr": "Moment ensemble ! Faisons quelque chose avec un adulte."
+     },
+     "togetherDone": {
+      "en": "You did it together! That makes my heart happy.",
+      "fr": "Vous l'avez fait ensemble ! Ça rend mon cœur heureux."
+     },
+     "timeWarn": {
+      "en": "Just a few more minutes of play today.",
+      "fr": "Encore quelques minutes de jeu aujourd'hui."
+     },
+     "timeUp": {
+      "en": "That's all the screen time for today. Well done! Let's do something fun away from the screen.",
+      "fr": "C'est tout le temps d'écran pour aujourd'hui. Bravo ! Faisons quelque chose d'amusant loin de l'écran."
+     },
+     "bedtime": {
+      "en": "It's bedtime soon. Let's choose a calm story or say goodnight.",
+      "fr": "C'est bientôt l'heure de dormir. Choisissons une histoire calme ou disons bonne nuit."
+     },
+     "bedtimeLand": {
+      "en": "This land is sleeping now. We can visit it tomorrow!",
+      "fr": "Ce pays dort maintenant. Nous pourrons le visiter demain !"
+     },
+     "goodnight": {
+      "en": "Goodnight! God loves you. See you tomorrow!",
+      "fr": "Bonne nuit ! Dieu t'aime. À demain !"
+     },
+     "introAri": {
+      "en": "Hi! I'm Ari the Emmavenger!",
+      "fr": "Salut ! Je suis Ari l'Emmavenger !"
+     },
+     "introEzra": {
+      "en": "And I'm Ezra! I fly high and see every land.",
+      "fr": "Et moi, je suis Ezra ! Je vole haut et je vois tous les pays."
+     },
+     "introGo": {
+      "en": "Come on, let's explore the world together!",
+      "fr": "Viens, explorons le monde ensemble !"
+     }
+    },
+    "strings": {
+     "flTitle": {
+      "en": "Welcome, grown-ups!",
+      "fr": "Bienvenue, les adultes !"
+     },
+     "flIntro": {
+      "en": "Please set up Emmavengers World together with your child. It takes about one minute, and you can change everything later in the Parents' Corner (🔒).",
+      "fr": "Veuillez configurer le monde des Emmavengers avec votre enfant. Cela prend environ une minute, et vous pourrez tout changer plus tard dans le Coin des parents (🔒)."
+     },
+     "flStart": {
+      "en": "Let's start",
+      "fr": "Commençons"
+     },
+     "flNext": {
+      "en": "Next ➜",
+      "fr": "Suivant ➜"
+     },
+     "flBack": {
+      "en": "⬅ Back",
+      "fr": "⬅ Retour"
+     },
+     "flDone": {
+      "en": "Start exploring! 🚀",
+      "fr": "Commencer à explorer ! 🚀"
+     },
+     "flLanguage": {
+      "en": "Which language should the app use?",
+      "fr": "Quelle langue l'application doit-elle utiliser ?"
+     },
+     "flWho": {
+      "en": "Who is exploring?",
+      "fr": "Qui explore ?"
+     },
+     "flWhoNote": {
+      "en": "Little Explorers hear every question read aloud. Big Explorers read by themselves and tap 🔊 when they want to hear a word.",
+      "fr": "Les petits explorateurs entendent chaque question lue à voix haute. Les grands explorateurs lisent seuls et touchent 🔊 pour entendre un mot."
+     },
+     "little": {
+      "en": "Little Explorer",
+      "fr": "Petit explorateur"
+     },
+     "littleAge": {
+      "en": "ages 5–7",
+      "fr": "5 à 7 ans"
+     },
+     "big": {
+      "en": "Big Explorer",
+      "fr": "Grand explorateur"
+     },
+     "bigAge": {
+      "en": "ages 8–13",
+      "fr": "8 à 13 ans"
+     },
+     "flComfort": {
+      "en": "Sound and comfort",
+      "fr": "Son et confort"
+     },
+     "flPromise": {
+      "en": "Our promise to your family",
+      "fr": "Notre promesse à votre famille"
+     },
+     "flPrivacyLink": {
+      "en": "Read the privacy page",
+      "fr": "Lire la page de confidentialité"
+     },
+     "on": {
+      "en": "On",
+      "fr": "Activé"
+     },
+     "off": {
+      "en": "Off",
+      "fr": "Désactivé"
+     },
+     "narration": {
+      "en": "Reading voice",
+      "fr": "Voix de lecture"
+     },
+     "effects": {
+      "en": "Sound effects",
+      "fr": "Effets sonores"
+     },
+     "music": {
+      "en": "Music",
+      "fr": "Musique"
+     },
+     "quiet": {
+      "en": "Quiet mode (no music or effects)",
+      "fr": "Mode calme (sans musique ni effets)"
+     },
+     "captions": {
+      "en": "Captions (show the words Ari says)",
+      "fr": "Sous-titres (montrer les mots d'Ari)"
+     },
+     "reduceMotion": {
+      "en": "Less movement (no confetti or bouncing)",
+      "fr": "Moins de mouvement (pas de confettis ni de rebonds)"
+     },
+     "listView": {
+      "en": "Show the lands as a list instead of a map",
+      "fr": "Afficher les pays en liste au lieu d'une carte"
+     },
+     "treasureBtn": {
+      "en": "Treasure",
+      "fr": "Trésor"
+     },
+     "listBtn": {
+      "en": "List",
+      "fr": "Liste"
+     },
+     "mapBtn": {
+      "en": "Map",
+      "fr": "Carte"
+     },
+     "togetherBtn": {
+      "en": "Together",
+      "fr": "Ensemble"
+     },
+     "treasureTitle": {
+      "en": "My Treasure",
+      "fr": "Mon trésor"
+     },
+     "dailyGoal": {
+      "en": "Today's goal",
+      "fr": "But du jour"
+     },
+     "goalText": {
+      "en": "{done} of {goal} activities today",
+      "fr": "{done} activités sur {goal} aujourd'hui"
+     },
+     "stickers": {
+      "en": "Stickers",
+      "fr": "Autocollants"
+     },
+     "badges": {
+      "en": "Badges",
+      "fr": "Badges"
+     },
+     "stickerHow": {
+      "en": "Visit {n} places in this land to find its sticker.",
+      "fr": "Visite {n} endroits dans ce pays pour trouver son autocollant."
+     },
+     "noShop": {
+      "en": "Stars and stickers are just for fun. Nothing here can be bought.",
+      "fr": "Les étoiles et les autocollants sont juste pour s'amuser. Rien ici ne s'achète."
+     },
+     "landsTitle": {
+      "en": "All the lands",
+      "fr": "Tous les pays"
+     },
+     "places": {
+      "en": "{n} places",
+      "fr": "{n} endroits"
+     },
+     "cotdTitle": {
+      "en": "Country of the Day",
+      "fr": "Pays du jour"
+     },
+     "explore": {
+      "en": "Explore",
+      "fr": "Explorer"
+     },
+     "notNow": {
+      "en": "Not now",
+      "fr": "Pas maintenant"
+     },
+     "missionTitle": {
+      "en": "Ari's Mission",
+      "fr": "Mission d'Ari"
+     },
+     "missionDoNow": {
+      "en": "I'll do it! 💪",
+      "fr": "Je le fais ! 💪"
+     },
+     "missionDid": {
+      "en": "I did it! ✅",
+      "fr": "Je l'ai fait ! ✅"
+     },
+     "missionLater": {
+      "en": "Later",
+      "fr": "Plus tard"
+     },
+     "missionSkipGrownup": {
+      "en": "Grown-up: skip today",
+      "fr": "Adulte : passer aujourd'hui"
+     },
+     "missionCheck": {
+      "en": "Grown-up check: did your child finish the mission?",
+      "fr": "Vérification adulte : votre enfant a-t-il fini la mission ?"
+     },
+     "missionsTitle": {
+      "en": "Daily Ari Missions",
+      "fr": "Missions quotidiennes d'Ari"
+     },
+     "togetherTitle": {
+      "en": "Together Time",
+      "fr": "Moment ensemble"
+     },
+     "togetherTalk": {
+      "en": "Talk about it",
+      "fr": "Parlez-en"
+     },
+     "togetherDid": {
+      "en": "We did it together! 💛",
+      "fr": "Nous l'avons fait ensemble ! 💛"
+     },
+     "minutes": {
+      "en": "{n} min",
+      "fr": "{n} min"
+     },
+     "screenOff": {
+      "en": "Screens off",
+      "fr": "Écrans éteints"
+     },
+     "timeUpTitle": {
+      "en": "Time for a break",
+      "fr": "C'est l'heure d'une pause"
+     },
+     "offlineIdeas": {
+      "en": "Ideas away from the screen",
+      "fr": "Idées loin de l'écran"
+     },
+     "grownupMore": {
+      "en": "Grown-up: 10 more minutes",
+      "fr": "Adulte : 10 minutes de plus"
+     },
+     "bedtimeTitle": {
+      "en": "Bedtime",
+      "fr": "L'heure de dormir"
+     },
+     "bedtimeStories": {
+      "en": "📖 Calm Bible stories",
+      "fr": "📖 Histoires bibliques calmes"
+     },
+     "bedtimePray": {
+      "en": "🙏 Goodnight prayer",
+      "fr": "🙏 Prière du soir"
+     },
+     "bedtimeTogether": {
+      "en": "💛 Together Time",
+      "fr": "💛 Moment ensemble"
+     },
+     "bedtimeNight": {
+      "en": "🌙 Goodnight",
+      "fr": "🌙 Bonne nuit"
+     },
+     "grownupOpen": {
+      "en": "Grown-up: open anyway",
+      "fr": "Adulte : ouvrir quand même"
+     },
+     "gateTitle": {
+      "en": "Grown-ups only",
+      "fr": "Réservé aux adultes"
+     },
+     "gateMath": {
+      "en": "What is {a} × {b}?",
+      "fr": "Combien font {a} × {b} ?"
+     },
+     "gatePin": {
+      "en": "Enter your 4-digit parent PIN",
+      "fr": "Entrez votre code parent à 4 chiffres"
+     },
+     "gateWrong": {
+      "en": "Not quite — please try again.",
+      "fr": "Pas tout à fait — veuillez réessayer."
+     },
+     "gateLocked": {
+      "en": "Too many tries. Please wait {s} seconds.",
+      "fr": "Trop d'essais. Veuillez attendre {s} secondes."
+     },
+     "ok": {
+      "en": "OK ✓",
+      "fr": "OK ✓"
+     },
+     "cancel": {
+      "en": "Cancel",
+      "fr": "Annuler"
+     },
+     "close": {
+      "en": "Close",
+      "fr": "Fermer"
+     },
+     "done": {
+      "en": "Done ✓",
+      "fr": "Terminé ✓"
+     },
+     "pTitle": {
+      "en": "Parents' Corner",
+      "fr": "Coin des parents"
+     },
+     "pWho": {
+      "en": "Who is exploring",
+      "fr": "Qui explore"
+     },
+     "pComfort": {
+      "en": "Sound, captions and movement",
+      "fr": "Son, sous-titres et mouvement"
+     },
+     "pScreen": {
+      "en": "Screen time",
+      "fr": "Temps d'écran"
+     },
+     "pScreenOn": {
+      "en": "Daily screen limit",
+      "fr": "Limite d'écran par jour"
+     },
+     "pScreenMin": {
+      "en": "Minutes per day",
+      "fr": "Minutes par jour"
+     },
+     "pScreenUsed": {
+      "en": "Used today: {n} min",
+      "fr": "Utilisé aujourd'hui : {n} min"
+     },
+     "pBedtime": {
+      "en": "Calm bedtime",
+      "fr": "Coucher calme"
+     },
+     "pBedtimeOn": {
+      "en": "Bedtime mode",
+      "fr": "Mode coucher"
+     },
+     "pFrom": {
+      "en": "From",
+      "fr": "De"
+     },
+     "pTo": {
+      "en": "To",
+      "fr": "À"
+     },
+     "pMissions": {
+      "en": "Daily Ari Missions",
+      "fr": "Missions quotidiennes d'Ari"
+     },
+     "pMissionsOn": {
+      "en": "Show missions",
+      "fr": "Afficher les missions"
+     },
+     "pMissionMode": {
+      "en": "How firm",
+      "fr": "Fermeté"
+     },
+     "pGentle": {
+      "en": "Gentle: play continues",
+      "fr": "Doux : le jeu continue"
+     },
+     "pFirm": {
+      "en": "Firm: mission first",
+      "fr": "Ferme : la mission d'abord"
+     },
+     "pBreakAfter": {
+      "en": "Mission break after (minutes of play)",
+      "fr": "Pause mission après (minutes de jeu)"
+     },
+     "pTogether": {
+      "en": "Together Time",
+      "fr": "Moment ensemble"
+     },
+     "pTogetherOn": {
+      "en": "Show Together Time",
+      "fr": "Afficher le Moment ensemble"
+     },
+     "pTip": {
+      "en": "This week's tip",
+      "fr": "Le conseil de la semaine"
+     },
+     "pProgress": {
+      "en": "Progress on this device",
+      "fr": "Progrès sur cet appareil"
+     },
+     "pGoal": {
+      "en": "Daily goal (activities)",
+      "fr": "But quotidien (activités)"
+     },
+     "pStats": {
+      "en": "Today: {today} activities · Days played: {days} · Stickers: {stickers} · Badges: {badges} · Stars: {stars}",
+      "fr": "Aujourd'hui : {today} activités · Jours joués : {days} · Autocollants : {stickers} · Badges : {badges} · Étoiles : {stars}"
+     },
+     "pClear": {
+      "en": "Clear progress on this device",
+      "fr": "Effacer les progrès sur cet appareil"
+     },
+     "pClearAsk": {
+      "en": "Clear stars, stickers, badges, quiz and lesson progress on this device? Settings stay. This cannot be undone.",
+      "fr": "Effacer les étoiles, autocollants, badges et progrès sur cet appareil ? Les réglages restent. C'est définitif."
+     },
+     "pCleared": {
+      "en": "Progress cleared.",
+      "fr": "Progrès effacés."
+     },
+     "pChecks": {
+      "en": "Grown-up checks on this device",
+      "fr": "Vérifications adultes sur cet appareil"
+     },
+     "pPin": {
+      "en": "Grown-up check",
+      "fr": "Vérification adulte"
+     },
+     "pInfo": {
+      "en": "About the app",
+      "fr": "À propos de l'application"
+     },
+     "privacyBtn": {
+      "en": "📄 Privacy page",
+      "fr": "📄 Confidentialité"
+     },
+     "promiseBtn": {
+      "en": "🤝 Our promise",
+      "fr": "🤝 Notre promesse"
+     },
+     "pSamples": {
+      "en": "Art samples for approval (test site only)",
+      "fr": "Exemples d'art à approuver (site de test seulement)"
+     },
+     "pMapSample": {
+      "en": "New opening map (sample)",
+      "fr": "Nouvelle carte d'accueil (exemple)"
+     },
+     "pIntroPlay": {
+      "en": "▶ Play the Ari and Ezra intro",
+      "fr": "▶ Voir l'intro d'Ari et Ezra"
+     },
+     "pFirstLaunch": {
+      "en": "↺ Show the first-launch setup again",
+      "fr": "↺ Revoir la configuration de départ"
+     },
+     "sampleBadge": {
+      "en": "SAMPLE — art not approved yet",
+      "fr": "EXEMPLE — art pas encore approuvé"
+     },
+     "skip": {
+      "en": "Skip ⏭",
+      "fr": "Passer ⏭"
+     },
+     "privacyTitle": {
+      "en": "Privacy for parents",
+      "fr": "Confidentialité pour les parents"
+     },
+     "promiseTitle": {
+      "en": "Our promise",
+      "fr": "Notre promesse"
+     },
+     "draftNote": {
+      "en": "DRAFT for review — not yet a legal notice.",
+      "fr": "BROUILLON à relire — pas encore un avis juridique."
+     }
+    }
+   }
+  }
+ ]
+}

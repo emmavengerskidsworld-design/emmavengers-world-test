@@ -418,6 +418,33 @@ def search_spoken(recs, L, chain, seen=None, src='en'):
     return list(dict.fromkeys(x for x in out if x[0]))
 
 
+def experience_spoken(recs, chain):
+    """(text, language) of every line the Stage 5 screens can speak (mirrors stage5.js): the experience record's lines,
+    the bedtime prayer, the offline ideas, sticker and badge names, and the mission and
+    Together Time texts a child hears (title/task/steps/doneText; together: title, intro, steps, talkAbout of
+    parent-and-child records). Nothing when the channel has no enabled experience record."""
+    ex = sorted((r for r in recs.values() if r['type'] == 'experience' and r['payload'].get('enabled')), key=lambda r: r['id'])
+    if not ex: return []
+    P, out = ex[0]['payload'], []
+    def pk(lt):
+        t, lg = _pick(lt, chain)
+        if t: out.append((t, lg))
+    for k in sorted(P.get('lines', {})): pk(P['lines'][k])
+    for v in (P.get('bedtime') or {}).get('prayer', []): pk(v)
+    for v in (P.get('screenLimits') or {}).get('offlineIdeas', []): pk(v)
+    for k in sorted(P.get('lands') or {}): pk(P['lands'][k]['sticker']['name'])
+    for b in (P.get('treasure') or {}).get('badges', []): pk(b['name'])
+    for r in sorted((r for r in recs.values() if r['type'] == 'mission'), key=lambda r: r['id']):
+        q = r['payload']
+        for f in ('title', 'task', 'doneText'): pk(q.get(f))
+        for v in q.get('steps', []): pk(v)
+    for r in sorted((r for r in recs.values() if r['type'] == 'together' and r['payload'].get('audience') != 'parent'), key=lambda r: r['id']):
+        q = r['payload']
+        for f in ('title', 'intro'): pk(q.get(f))
+        for v in q.get('steps', []) + q.get('talkAbout', []): pk(v)
+    return list(dict.fromkeys(x for x in out if x[0]))
+
+
 def search_titles(recs, L, chain):
     """Every name a child can find with search in this language (and the reviewed keywords): used by the validator to
     make sure no title is caught by the blocked-word list (it would be unreachable)."""

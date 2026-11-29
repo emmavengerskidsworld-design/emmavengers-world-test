@@ -809,6 +809,11 @@
    "rev": 3,
    "hash": "b4cde89c58ec7e7deaca518c92df9aeccc3a54c92eff387f2da87c47ef335857",
    "type": "search-rules"
+  },
+  "ew.experience.app": {
+   "rev": 1,
+   "hash": "46851cdc044c0ae6d2710b2c09285690be7e8d17eba65301c241b887b0f7cdf1",
+   "type": "experience"
   }
  },
  "retired": {},

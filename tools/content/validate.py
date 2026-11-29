@@ -59,7 +59,7 @@ TYPE_PREFIX = {'world': ['world'], 'land': ['land'], 'deck': ['deck'], 'library'
                'source': ['source'], 'lesson': ['lesson'], 'learn-card': ['card'], 'activity': ['activity'],
                'quiz-bank': ['quizbank'], 'quiz-item': ['quiz'], 'story': ['story'], 'line': ['line'], 'media': ['media'],
                'mission': ['mission'], 'together': ['together'], 'settings': ['settings'], 'quiz-rules': ['quizrules'],
-               'search-rules': ['searchrules']}
+               'search-rules': ['searchrules'], 'experience': ['experience']}
 # (record type, path regex) -> required target type(s). Paths use the walk() notation below.
 REF_TYPES = [
     ('*', r'^tags\.topics\[\d+\]$', {'country', 'topic'}),
@@ -88,6 +88,7 @@ REF_TYPES = [
     ('activity', r'^payload\.claimFromQuiz$', {'quiz-item'}),
     ('media', r'^payload\.assetId$', {'media'}),
     ('mission', r'^payload\.speaker$', {'character'}),
+    ('experience', r'^payload\.samples\.intro\.beats\[\d+\]\.speaker$', {'character'}),
     ('together', r'^payload\.links\[\d+\]$', {'story', 'lesson', 'activity', 'quiz-bank', 'country', 'topic', 'deck', 'mission'}),
 ]
 WEB = re.compile(r'https?://|www\.|\.com\b', re.I)
@@ -538,6 +539,43 @@ class Validator:
             if key not in self.schemas['payloads']['$defs']['settings']['properties'].get(sec, {}).get('properties', {}):
                 self.add('error', 'settings', w, f'parentsMayChange {path!r} is not a setting')
 
+    # ---- Stage 5 family and home features (docs/stage5.md) ----
+    def type_experience(self, rid, r, w):
+        p, X = r['payload'], self.tax
+        if sum(x['type'] == 'experience' for x in self.S.records.values()) > 1:
+            self.add('error', 'experience', w, 'there is one experience record (ew.experience.app)')
+        for k in (p.get('lands') or {}):
+            if k not in X['lands']: self.add('error', 'experience', w, f'lands.{k}: not a land in taxonomy.lands')
+        world = next((x for x in self.S.records.values() if x['type'] == 'world'), None)
+        if world:
+            keys = [self.S.records[l]['payload']['key'] for l in world['payload']['lands'] if l in self.S.records]
+            for k in keys:
+                if k not in (p.get('lands') or {}): self.add('warn', 'experience', w, f'land {k} has no description/sticker in lands (land list and treasure show its name only)')
+        if (p.get('treasure') or {}).get('shop'):
+            self.add('error', 'experience', w, 'treasure.shop must stay false (healthy-by-design promise; a shop needs Emmanuel\'s decision)')
+        g = (p.get('treasure') or {}).get('dailyGoal')
+        if g and not (g['min'] <= g['default'] <= g['max']): self.add('error', 'experience', w, 'treasure.dailyGoal: default must be between min and max')
+        ks = [b['key'] for b in (p.get('treasure') or {}).get('badges', [])]
+        for k in set(ks):
+            if ks.count(k) > 1: self.add('error', 'duplicate-key', w, f'badge {k} twice')
+        for b in (p.get('treasure') or {}).get('badges', []):
+            if b['rule']['kind'] == 'lands' and b['rule']['count'] > len(X['lands']): self.add('error', 'experience', w, f'badge {b["key"]}: needs more lands than exist')
+        for src in (p.get('countryOfDay') or {}).get('sources', []):
+            if src.startswith('deck:') and src[5:] not in self.S.records: self.add('error', 'ref', w, f'countryOfDay.sources: {src[5:]} does not exist')
+        intro = ((p.get('samples') or {}).get('intro')) or {}
+        tot = sum(b['ms'] for b in intro.get('beats', []))
+        if intro.get('beats') and tot > 1000 * intro.get('maxSeconds', 10): self.add('error', 'experience', w, f'intro beats last {tot} ms, more than maxSeconds')
+        for b in intro.get('beats', []):
+            if b['line'] not in p['lines']: self.add('error', 'experience', w, f'intro beat line {b["line"]!r} is not in lines')
+            sp = self.S.records.get(b['speaker'])
+            if sp and sp['payload'].get('key') not in ('ari', 'ezra'): self.add('error', 'experience', w, 'only Ari and Ezra speak in the intro')
+        if (p.get('samples') or {}) and not p['samples'].get('draft'): self.add('warn', 'experience', w, 'samples.draft is false: the art samples would show as final art')
+        if r['status'] == 'published' and (p.get('samples') or {}).get('draft'): self.add('error', 'experience', w, 'a published experience record must not carry draft art samples (set samples.draft false after Emmanuel approves the art, or remove them)')
+        if (p.get('privacy') or {}).get('status') == 'final' and r['status'] != 'published': self.add('info', 'experience', w, 'privacy page marked final on a draft record')
+        for path, lt in walk_lt({'payload': {k: p.get(k) for k in ('lines', 'promise', 'privacy', 'lands')}}, self.locales):
+            for lg, t in lt.items():
+                if WEB.search(t): self.add('error', 'web-link', w, f'{path}.{lg}: no web addresses in app texts (links live only behind the grown-up check)')
+
     # ---- kid-safe search (Stage 4, docs/search.md) ----
     def type_search_rules(self, rid, r, w):
         p = r['payload']
@@ -726,6 +764,7 @@ class Validator:
                 for t in legacy.world_spoken(L, seen, ui): got.setdefault(t, ('core', seen.get(t, lcfg.get('sourceLocale', 'en'))))
                 for t, lg in legacy.quiz_spoken(recs, ch): got.setdefault(t, ('core', lg))
                 for t, lg in legacy.search_spoken(recs, L, ch, seen, lcfg.get('sourceLocale', 'en')): got.setdefault(t, ('core', lg))
+                for t, lg in legacy.experience_spoken(recs, ch): got.setdefault(t, ('core', lg))
                 self.check_search_titles(recs, L, ch, lang)
                 uic = legacy.ui_strings(recs) if 'ew.ui.country-player' in recs else None
                 for r in recs.values():
