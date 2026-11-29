@@ -10,7 +10,7 @@
   "id": {"$ref": "common.schema.json#/$defs/id"},
   "type": {"enum": ["world", "land", "deck", "library", "lexicon", "character", "strings", "country", "topic", "source",
                     "lesson", "learn-card", "activity", "quiz-bank", "quiz-item", "story", "line", "media",
-                    "mission", "together", "settings", "quiz-rules", "search-rules", "experience"]},
+                    "mission", "together", "settings", "quiz-rules", "search-rules", "experience", "bible-book", "routine"]},
   "revision": {"type": "integer", "minimum": 1},
   "status": {"$ref": "common.schema.json#/$defs/status"},
   "sourceLanguage": {"$ref": "common.schema.json#/$defs/locale"},
@@ -44,6 +44,8 @@
   {"if": {"properties": {"type": {"const": "settings"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/settings"}}}},
   {"if": {"properties": {"type": {"const": "quiz-rules"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/quizRules", "required": ["key"]}}}},
   {"if": {"properties": {"type": {"const": "search-rules"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/searchRules"}}}},
-  {"if": {"properties": {"type": {"const": "experience"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/experience"}}}}
+  {"if": {"properties": {"type": {"const": "experience"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/experience"}}}},
+  {"if": {"properties": {"type": {"const": "bible-book"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/bibleBook"}}}},
+  {"if": {"properties": {"type": {"const": "routine"}}}, "then": {"properties": {"payload": {"$ref": "payloads.schema.json#/$defs/routine"}}}}
  ]
 }

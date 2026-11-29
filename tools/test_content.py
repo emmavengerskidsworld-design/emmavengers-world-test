@@ -271,6 +271,37 @@ for code, what, rel, fn in CASES7:
     ok(code in codes, f'{what} -> error "{code}"' + ('' if code in codes else f' (got {sorted(codes) or "no errors"})'))
     shutil.rmtree(t)
 
+
+print('8. Stage 5 House, Bible and Mia lists as draft data')
+S_live = Source(SRC, ROOT); live_ids = S_live.in_channel(['published'])
+S_prev = Source(SRC, ROOT); prev_ids = S_prev.in_channel(['draft', 'checking', 'changes-requested', 'reviewed', 'approved', 'published'])
+house, morning = 'ew.deck.house', 'ew.routine.morning'
+bible_ids = [rid for rid in S_prev.records if S_prev.records[rid].get('type') == 'bible-book']
+ok(house in S_prev.records and S_prev.records[house]['status'] == 'draft' and len(S_prev.records[house]['payload']['items']) == 100,
+   'house deck is draft with 100 items')
+ok(morning in S_prev.records and S_prev.records[morning]['status'] == 'draft' and len(S_prev.records[morning]['payload']['steps']) == 9,
+   "Mia's morning routine is draft with 9 steps")
+ok(len(bible_ids) == 11 and all(S_prev.records[i]['status'] == 'draft' for i in bible_ids),
+   f'11 bible-book records, all draft ({len(bible_ids)})')
+ok(all(len(S_prev.records[i]['payload'].get('quiz') or []) == 3 and S_prev.records[i]['payload'].get('done') for i in bible_ids),
+   'each bible book has a 3-question quiz and a done line')
+ok(house not in live_ids and morning not in live_ids and not any(i in live_ids for i in bible_ids),
+   'live channel does not ship the draft House, Bible or Mia lists')
+ok(house in prev_ids and morning in prev_ids and all(i in prev_ids for i in bible_ids),
+   'preview channel ships the draft House, Bible and Mia lists')
+
+t = tmp_src(); edit(os.path.join(t, 'src'), 'core/house.json', lambda d: rec(d, 'ew.deck.house')['payload']['items'][0].update({'room': 'attic'}))
+# room is free string — attic is allowed by schema. Instead: drop a required bible page picture by renaming dir
+shutil.rmtree(t)
+t = tmp_src(); edit(os.path.join(t, 'src'), 'core/bible.json', lambda d: rec(d, 'ew.bible.noah')['payload'].update({'dir': 'img/bible/no-such-book/'}))
+_, _, iss = validate(os.path.join(t, 'src'), 'preview', files=True); codes = {i.code for i in errors(iss)}
+ok('asset' in codes, 'bible book with a missing picture folder -> error "asset"' + ('' if 'asset' in codes else f' (got {sorted(codes) or "no errors"})'))
+shutil.rmtree(t)
+t = tmp_src(); edit(os.path.join(t, 'src'), 'core/morning.json', lambda d: rec(d, 'ew.routine.morning')['payload']['steps'][0].update({'ok': 'not-a-choice'}))
+_, _, iss = validate(os.path.join(t, 'src'), 'preview', files=True); codes = {i.code for i in errors(iss)}
+ok('asset' in codes, 'morning step with a missing choice picture -> error "asset"' + ('' if 'asset' in codes else f' (got {sorted(codes) or "no errors"})'))
+shutil.rmtree(t)
+
 print(f'\n{n[0] - len(fails)}/{n[0]} checks passed')
 if fails:
     print('FAILED:'); [print(' -', f) for f in fails]

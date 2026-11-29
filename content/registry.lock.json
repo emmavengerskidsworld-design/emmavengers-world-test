@@ -814,6 +814,71 @@
    "rev": 4,
    "hash": "61e1266481d4c1d198d81ef50c7cb5f813c9321526d6c3c48e1cf4872c7ab44e",
    "type": "experience"
+  },
+  "ew.bible.creation": {
+   "rev": 2,
+   "hash": "e3c546ca975bc9957a95b3ce0648849593bf3e2923cbd997b54607724f0d50e8",
+   "type": "bible-book"
+  },
+  "ew.bible.adam-and-eve": {
+   "rev": 2,
+   "hash": "e6d0e0dcc12dba2ea8196d2de1287084cb55c16659a5382f35bb6ec749d4afa9",
+   "type": "bible-book"
+  },
+  "ew.bible.cain-and-abel": {
+   "rev": 2,
+   "hash": "839c44fd09351a533b1184fc93da092c5bdadca1d75edebc3639e7f5d9ffeaaf",
+   "type": "bible-book"
+  },
+  "ew.bible.noah": {
+   "rev": 2,
+   "hash": "c1730266b2eeda2d73ed2f9689691aca214bb42eeb886c6533b253dd6e581874",
+   "type": "bible-book"
+  },
+  "ew.bible.tower-of-babel": {
+   "rev": 2,
+   "hash": "43647a6f08389797bdba5e52cf104a5371e47622b1425fd56ac3361af8c410d9",
+   "type": "bible-book"
+  },
+  "ew.bible.abraham": {
+   "rev": 2,
+   "hash": "2959bdf9974cc1faa1924eef631c477ca897b9263b7fceeac2f7ad872d846331",
+   "type": "bible-book"
+  },
+  "ew.bible.abraham-and-isaac": {
+   "rev": 2,
+   "hash": "e13ff03e4b2b6e998c680858c032cf043e3d2bace1ec96aa808dea3a87308f4a",
+   "type": "bible-book"
+  },
+  "ew.bible.jacob-and-esau": {
+   "rev": 2,
+   "hash": "0afb43f606e87fa8529a412987fc9256a88e1eaea84e099d835a6ac6930c612e",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-coat": {
+   "rev": 2,
+   "hash": "dd73416380c28790ab2ebc6dc4b044f72a21fccc380f2d681dbd4ce239c3dc6f",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-in-egypt": {
+   "rev": 2,
+   "hash": "d092f287aed1a5a8f6fc34792750068c2bc76b32de6f632a73940bbe3cc5195b",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-forgives": {
+   "rev": 2,
+   "hash": "76110dae33097ca9802a668a681a8dd05a73526cffacce4affe1d63c74e585c6",
+   "type": "bible-book"
+  },
+  "ew.deck.house": {
+   "rev": 1,
+   "hash": "58f41399e6296de296f85ffc113ac43fb87689f29721cff822d5d86c3fe43eb5",
+   "type": "deck"
+  },
+  "ew.routine.morning": {
+   "rev": 1,
+   "hash": "ef39ebb1f79485d33915f8dcdc96721891f62d6adbad36c32fe99a16fb1881b6",
+   "type": "routine"
   }
  },
  "retired": {},

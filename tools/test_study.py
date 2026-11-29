@@ -32,6 +32,9 @@ async def online(b,url,vw,vh):
     ctx=await b.new_context(viewport={'width':vw,'height':vh},device_scale_factor=2,is_mobile=True,has_touch=True);pg=await ctx.new_page()
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text));pg.on('response',lambda r:r.status>=400 and errs.append(f'HTTP {r.status} {r.url}'))
     await pg.goto(url,wait_until='load');await pg.wait_for_function('LANDS!==null&&screen==="home"',timeout=15000)
+    src=await pg.evaluate("({house:!!(LANDS.decks&&LANDS.decks.house),hn:HOUSE_ALL().length,bible:!!LANDS.bible,bn:Object.keys(BIBLE).length,morning:!!(LANDS.morning&&LANDS.morning.steps),mn:MORNING.length,same:!!(LANDS.bible&&BIBLE.noah&&LANDS.bible.noah&&BIBLE.noah.title===LANDS.bible.noah.title),qn:(BIBLE.noah&&BIBLE.noah.quiz&&BIBLE.noah.quiz.length)||0,done:!!(BIBLE.noah&&BIBLE.noah.done)})")
+    ok(src['house'] and src['hn']==100 and src['bible'] and src['bn']==11 and src['morning'] and src['mn']==9 and src['same'] and src['qn']==3 and src['done'],
+       f'{vw}: House/Bible/Mia lists come from the library {src}')
     ok(await pg.evaluate("document.querySelectorAll('.w6 .wland').length")==6,f'{vw}: 6 lands on the world map')
     pos=await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('.w6land')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.l,[r.left+r.width/2,r.top+r.height/2,r.width]]}))""")
     ok(pos['number'][0]<pos['letter'][0]<pos['faith'][0] and max(pos[k][1] for k in ('number','letter','faith'))<pos['study'][1]<min(pos['nature'][1],pos['world'][1]) and pos['nature'][0]<pos['world'][0],f'{vw}: layout Number/Letter/Faith top, Study centre, Nature/World bottom')

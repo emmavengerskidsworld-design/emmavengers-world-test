@@ -1,0 +1,265 @@
+{
+ "$schema": "../../schema/v1/source-file.schema.json",
+ "note": "Mia's Morning Routine steps as data. Draft, Stage 5. Live still uses the hard-coded list in index.html.",
+ "records": [
+  {
+   "id": "ew.routine.morning",
+   "type": "routine",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "play"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Mia's Day morning steps already in the live app (pray, bed, greet, brush, bath, dress, breakfast, clean, day)."
+   },
+   "payload": {
+    "key": "morning",
+    "title": {
+     "en": "Mia's Morning Routine"
+    },
+    "imgBase": "img/morning/",
+    "steps": [
+     {
+      "id": "pray",
+      "title": {
+       "en": "Pray"
+      },
+      "img": "pray.jpg",
+      "ask": {
+       "en": "What do I do after waking up?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do first?"
+      },
+      "narr": {
+       "en": "I pray first. Thank You, God!"
+      },
+      "ok": "pray",
+      "distract": [
+       "sleep",
+       "tv",
+       "ball",
+       "dance"
+      ],
+      "vid": "pray",
+      "img2": "pray2.jpg",
+      "prayer": {
+       "en": "Thank You, God, for this new day. Amen!"
+      }
+     },
+     {
+      "id": "bed",
+      "title": {
+       "en": "Make my bed"
+      },
+      "img": "makebed.jpg",
+      "ask": {
+       "en": "What do I do after I pray?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "I make my bed neat and tidy!"
+      },
+      "ok": "bed",
+      "distract": [
+       "tv",
+       "play",
+       "run",
+       "yawn"
+      ],
+      "vid": "makebed"
+     },
+     {
+      "id": "greet",
+      "title": {
+       "en": "Greet Mummy and Daddy"
+      },
+      "img": "greet.jpg",
+      "ask": {
+       "en": "What do I do after I make my bed?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "Good morning, Mummy! Good morning, Daddy!"
+      },
+      "ok": "hug",
+      "distract": [
+       "phone",
+       "game",
+       "snack",
+       "tv"
+      ],
+      "vid": "greet"
+     },
+     {
+      "id": "brush",
+      "title": {
+       "en": "Brush my teeth"
+      },
+      "img": "brush.jpg",
+      "ask": {
+       "en": "What do I do after I greet Mummy and Daddy?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "I brush my teeth until they sparkle!"
+      },
+      "ok": "brush",
+      "distract": [
+       "food",
+       "play",
+       "dance",
+       "sleep"
+      ],
+      "vid": "brush"
+     },
+     {
+      "id": "bath",
+      "title": {
+       "en": "Take a bath"
+      },
+      "img": "bath.jpg",
+      "ask": {
+       "en": "What do I do after I brush my teeth?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "Splash! Time for a nice warm bath!"
+      },
+      "ok": "bath",
+      "distract": [
+       "run",
+       "game",
+       "snack",
+       "tv"
+      ],
+      "vid": "bath"
+     },
+     {
+      "id": "dress",
+      "title": {
+       "en": "Get dressed"
+      },
+      "img": "dress.jpg",
+      "ask": {
+       "en": "What do I do after my bath?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "I get dressed and look so smart!"
+      },
+      "ok": "clothes",
+      "distract": [
+       "sleep",
+       "play",
+       "ball",
+       "yawn"
+      ],
+      "vid": "dress"
+     },
+     {
+      "id": "breakfast",
+      "title": {
+       "en": "Eat breakfast"
+      },
+      "img": "breakfast.jpg",
+      "ask": {
+       "en": "What do I do after I get dressed?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "Yummy breakfast! Time to eat!"
+      },
+      "ok": "food",
+      "distract": [
+       "door",
+       "game",
+       "phone",
+       "run"
+      ],
+      "vid": "breakfast"
+     },
+     {
+      "id": "clean",
+      "title": {
+       "en": "Help clean"
+      },
+      "img": "clean.jpg",
+      "ask": {
+       "en": "What do I do after breakfast?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "I help wash the plates. What a helper!"
+      },
+      "ok": "plates",
+      "distract": [
+       "tv",
+       "ball",
+       "dance",
+       "snack"
+      ],
+      "vid": "clean"
+     },
+     {
+      "id": "day",
+      "title": {
+       "en": "Off to the day"
+      },
+      "img": "day.jpg",
+      "ask": {
+       "en": "What do I do after I help clean?"
+      },
+      "wrong": {
+       "en": "Hmm, not yet! What should I do next?"
+      },
+      "narr": {
+       "en": "Off to the day! Good morning!"
+      },
+      "ok": "door",
+      "distract": [
+       "sleep",
+       "bath",
+       "yawn",
+       "game"
+      ],
+      "vid": "day"
+     }
+    ]
+   }
+  }
+ ]
+}

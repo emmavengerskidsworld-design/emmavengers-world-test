@@ -454,6 +454,15 @@ function create(opts) {
       if (st) { const p = flat(st.payload, ch); out.study = { prompt: p.prompt, sections: p.sections.map(s => { const o = {};
           for (const [k, v] of Object.entries(s)) { if (k === 'key') o.id = v; else if (k === 'source') o[k] = v.deck ? 'deck:' + key(v.deck) : (v.module || ''); else o[k] = v } return o }) };
         if (st.evidence && st.evidence.note) out.study._help = st.evidence.note }
+      const books = api.find({ type: 'bible-book' });
+      if (books.length) {
+        out.bible = {};
+        for (const r of books.slice().sort((a, b) => (a.payload.order || 0) - (b.payload.order || 0))) {
+          const bp = flat(r.payload, ch); out.bible[bp.key] = { title: bp.title, dir: bp.dir, pages: bp.pages, quiz: bp.quiz||[], done: bp.done||'' };
+        }
+      }
+      const morning = R('ew.routine.morning');
+      if (morning) out.morning = flat(morning.payload, ch);
       return locPics(out, ch) },
     countryIndex() {
       const cs = Object.values(M.entries).filter(e => e.summary && e.summary.type === 'country').map(e => e.summary);

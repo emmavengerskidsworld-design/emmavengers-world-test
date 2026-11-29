@@ -11,7 +11,7 @@
  "quizGenerators": ["deck-pick", "count"],
  "storyClassifications": ["original-fiction", "factual-narrative", "bible-retelling", "licensed-text"],
  "mediaKinds": ["placeholder", "flag", "scenes", "scene", "grid", "compass", "cities", "count-boxes", "count-table"],
- "deckKinds": ["letter", "number", "object", "animal", "country", "prayer"],
+ "deckKinds": ["letter", "number", "object", "animal", "country", "prayer", "house"],
  "markupFields": {"show": ["b"]},
  "markupNote": "Only the listed fields may hold the listed tags (legacy: the letter X card shows 'fo<b>x</b>'). Every other string must be plain text."
 }

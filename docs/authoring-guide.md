@@ -69,6 +69,9 @@ Full guide: `docs/languages.md`. In short:
   (`payload.lands`). A land needs a map picture, a color, a music theme and its places.
 - Places: `type` `link` (opens a game module), `cards` or `quiz` (with a deck), `count`, `country`.
 - Deck items (letters, numbers, animals, country cards, prayers): `content/src/core/decks.json`. Facts need sources.
+- House items (100 things in four rooms): `content/src/core/house.json` (`ew.deck.house`, draft until Stage 5 is approved).
+- Bible stories: `content/src/core/bible.json` (one `bible-book` record per book, draft). Add a new book as a new record; do not edit index.html.
+- Mia's Morning Routine: `content/src/core/morning.json` (`ew.routine.morning`, draft).
 - Study shelves: `content/src/core/study.json`.
 - Letter sounds (IPA for the voice): `content/src/core/lexicon.json`.
 

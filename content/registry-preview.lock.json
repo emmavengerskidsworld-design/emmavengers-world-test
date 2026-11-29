@@ -814,13 +814,78 @@
    "rev": 4,
    "hash": "61e1266481d4c1d198d81ef50c7cb5f813c9321526d6c3c48e1cf4872c7ab44e",
    "type": "experience"
+  },
+  "ew.bible.creation": {
+   "rev": 2,
+   "hash": "e3c546ca975bc9957a95b3ce0648849593bf3e2923cbd997b54607724f0d50e8",
+   "type": "bible-book"
+  },
+  "ew.bible.adam-and-eve": {
+   "rev": 2,
+   "hash": "e6d0e0dcc12dba2ea8196d2de1287084cb55c16659a5382f35bb6ec749d4afa9",
+   "type": "bible-book"
+  },
+  "ew.bible.cain-and-abel": {
+   "rev": 2,
+   "hash": "839c44fd09351a533b1184fc93da092c5bdadca1d75edebc3639e7f5d9ffeaaf",
+   "type": "bible-book"
+  },
+  "ew.bible.noah": {
+   "rev": 2,
+   "hash": "c1730266b2eeda2d73ed2f9689691aca214bb42eeb886c6533b253dd6e581874",
+   "type": "bible-book"
+  },
+  "ew.bible.tower-of-babel": {
+   "rev": 2,
+   "hash": "43647a6f08389797bdba5e52cf104a5371e47622b1425fd56ac3361af8c410d9",
+   "type": "bible-book"
+  },
+  "ew.bible.abraham": {
+   "rev": 2,
+   "hash": "2959bdf9974cc1faa1924eef631c477ca897b9263b7fceeac2f7ad872d846331",
+   "type": "bible-book"
+  },
+  "ew.bible.abraham-and-isaac": {
+   "rev": 2,
+   "hash": "e13ff03e4b2b6e998c680858c032cf043e3d2bace1ec96aa808dea3a87308f4a",
+   "type": "bible-book"
+  },
+  "ew.bible.jacob-and-esau": {
+   "rev": 2,
+   "hash": "0afb43f606e87fa8529a412987fc9256a88e1eaea84e099d835a6ac6930c612e",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-coat": {
+   "rev": 2,
+   "hash": "dd73416380c28790ab2ebc6dc4b044f72a21fccc380f2d681dbd4ce239c3dc6f",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-in-egypt": {
+   "rev": 2,
+   "hash": "d092f287aed1a5a8f6fc34792750068c2bc76b32de6f632a73940bbe3cc5195b",
+   "type": "bible-book"
+  },
+  "ew.bible.joseph-forgives": {
+   "rev": 2,
+   "hash": "76110dae33097ca9802a668a681a8dd05a73526cffacce4affe1d63c74e585c6",
+   "type": "bible-book"
+  },
+  "ew.deck.house": {
+   "rev": 1,
+   "hash": "58f41399e6296de296f85ffc113ac43fb87689f29721cff822d5d86c3fe43eb5",
+   "type": "deck"
+  },
+  "ew.routine.morning": {
+   "rev": 1,
+   "hash": "ef39ebb1f79485d33915f8dcdc96721891f62d6adbad36c32fe99a16fb1881b6",
+   "type": "routine"
   }
  },
  "retired": {},
  "packs": {
   "core": {
-   "rev": 18,
-   "hash": "e172da274f41876dd4802eb27d05aaf0018c699c7b19ff328e6de3a0469afc6b"
+   "rev": 20,
+   "hash": "3f4d4b8f240efffbf5f3c770c0f49979d6dbae9cb4e35e322d2cacde83a25209"
   },
   "country.cameroon": {
    "rev": 4,
@@ -833,20 +898,20 @@
  },
  "releases": [
   {
-   "sequence": 23,
-   "issued": "2026-11-29T17:50:36Z",
+   "sequence": 25,
+   "issued": "2026-11-29T19:53:34Z",
    "channel": "preview",
-   "contentHash": "effe58c80778d20aed8197bd0eb2f357671aa6ea8392002d8e97d369f08a339d",
-   "catalogSha256": "0f64dac1d84f138b1968911a54a91b0c530d1de7dd5205303cd8c5b753623cc9",
+   "contentHash": "0fc493718669e652106b13cc43aa7f617c31db71df79ce6d9060d4df37201738",
+   "catalogSha256": "448627a16fa1724a5ed20caead638f3e34018b38ef1fab163d019bd1bd2ceee5",
    "files": [
     "catalog.json",
-    "indexes/core.4d76699d3105822b.json",
+    "indexes/core.176b8c855c33c941.json",
     "indexes/countries.africa.543701ec82bd4909.json",
     "indexes/life.d315a88a004476bd.json",
-    "packs/core.74f2b178e88be2a5.json",
-    "packs/core.assets.2740c9ee6d7e98fd.json",
-    "packs/core@en.bf2dc84b59011e3b.json",
-    "packs/core@fr.5273ed5444f3a22b.json",
+    "packs/core.assets.977d4db55153ab46.json",
+    "packs/core.fc5e353b2a198190.json",
+    "packs/core@en.617c250f9e374d02.json",
+    "packs/core@fr.8989e1af32c89a32.json",
     "packs/country.cameroon.28a957fbd78cb72d.json",
     "packs/country.cameroon.assets.a701c232dcc2dfe8.json",
     "packs/country.cameroon@en.bb018d2093e603d5.json",
@@ -858,20 +923,20 @@
    ]
   },
   {
-   "sequence": 24,
-   "issued": "2026-11-29T17:51:11Z",
+   "sequence": 26,
+   "issued": "2026-11-29T20:07:58Z",
    "channel": "preview",
-   "contentHash": "90c96e5536157eb37ffceeee8621cc3d0e199cecd91f04d2322de322022a8162",
-   "catalogSha256": "621d1b538a02e9d4212a67cbe2594bda3e38433b0a7d28bfbb7a664b9ab5ba20",
+   "contentHash": "921bec1811d9e0d27a65c02912be13f1d457bdb6f545cfc688814f0259aa3385",
+   "catalogSha256": "69e02b7d28feb3e9fc81d6e5dc6b188c7e4918daf7d7bdeb4f043ae736eef396",
    "files": [
     "catalog.json",
-    "indexes/core.f9b6058ee17b4bf1.json",
+    "indexes/core.d4d813d5dc557b63.json",
     "indexes/countries.africa.543701ec82bd4909.json",
     "indexes/life.d315a88a004476bd.json",
-    "packs/core.1e47a9ae3c31dca4.json",
-    "packs/core.assets.2740c9ee6d7e98fd.json",
-    "packs/core@en.3bdafd866cf4e0b8.json",
-    "packs/core@fr.8afa394d61a25b94.json",
+    "packs/core.31e42c92d8c7672f.json",
+    "packs/core.assets.977d4db55153ab46.json",
+    "packs/core@en.57ef3284a7c52e03.json",
+    "packs/core@fr.7d5d83956017682d.json",
     "packs/country.cameroon.28a957fbd78cb72d.json",
     "packs/country.cameroon.assets.a701c232dcc2dfe8.json",
     "packs/country.cameroon@en.bb018d2093e603d5.json",
@@ -883,5 +948,5 @@
    ]
   }
  ],
- "sequence": 24
+ "sequence": 26
 }

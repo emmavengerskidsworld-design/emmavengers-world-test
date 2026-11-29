@@ -38,7 +38,15 @@ confirming missions and the YouTube link.
 `tools/test_stage5.py [SHOT_DIR] [--url URL]` (part of `tools/run_tests.py`), and the Stage 5 lines in
 `tools/verify_preview.py` (live: no Stage 5 UI; test: home bar, Treasure offline, no shop buttons).
 
+## Faith lists as data (draft)
+The 100 House items (`ew.deck.house`), the 11 Bible books (`ew.bible.*`, type `bible-book`) and Mia's Morning
+Routine (`ew.routine.morning`, type `routine`) live in `content/src/core/{house,bible,morning}.json`. They are
+**draft**, so the live channel is unchanged. On the test site the app hydrates `ITEMS` / `BIBLE` / `MORNING` from
+the library when those records are present; otherwise it keeps the hard-coded lists in `index.html` (live fallback).
+English wording is unchanged; French is not in these lists yet.
+
 ## Still open
-House, Bible and Mia's Day item lists are still in index.html; one default family profile only; art pass (map,
-intro, Study Land art shows an owl); fluent French review; privacy operator/contact and legal review; a
-safeguarding read of missions and Together Time; the star shop is not built (decision pending).
+Learn / Play / Quiz / Stories as a full-screen pattern for every land; Study Land as the full library; one default
+family profile only; art pass (map, intro, Study Land art shows an owl); fluent French review; privacy
+operator/contact and legal review; a safeguarding read of missions and Together Time; the star shop is not built
+(decision pending).

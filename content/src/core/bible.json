@@ -1,0 +1,3259 @@
+{
+ "$schema": "../../schema/v1/source-file.schema.json",
+ "note": "The 11 live Genesis Bible stories as data (one bible-book record each). Draft, Stage 5. Live still uses the hard-coded BIBLE object in index.html. Later books join as new records.",
+ "records": [
+  {
+   "id": "ew.bible.creation",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Creation God Made Everything). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "creation",
+    "title": {
+     "en": "Creation God Made Everything"
+    },
+    "dir": "img/bible/creation/",
+    "order": 1,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Creation God Made Everything."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“In the beginning, God created the heavens and the earth.” — Genesis 1:1"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "In the beginning, God created the heavens and the earth."
+       },
+       {
+        "en": "Genesis, chapter one, verse one."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Long, long ago, before there were people or puppies or even sunshine, there was only God. Everything was dark and empty. Then God spoke…"
+      },
+      "say": [
+       {
+        "en": "Long, long ago, before there were people or puppies or even sunshine, there was only God. Everything was dark and empty. Then God spoke..."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "“Let there be light!” And WHOOSH! Bright light shone everywhere! God called the light “day” and the darkness “night.” That was the very first day."
+      },
+      "say": [
+       {
+        "en": "\"Let there be light!\" And WHOOSH! Bright light shone everywhere! God called the light \"day\" and the darkness \"night.\" That was the very first day."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "Next, God made the big blue sky. Then He gathered the waters into seas, and dry land appeared. God covered the land with grass, flowers and fruit trees."
+      },
+      "say": [
+       {
+        "en": "Next, God made the big blue sky. Then He gathered the waters into seas, and dry land appeared. God covered the land with grass, flowers and fruit trees."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "God put the shining sun in the sky for the daytime, and the gentle moon and twinkling stars for the night. Can you count the stars? God knows every one!"
+      },
+      "say": [
+       {
+        "en": "God put the shining sun in the sky for the daytime, and the gentle moon and twinkling stars for the night. Can you count the stars? God knows every one!"
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "Splash! God filled the seas with wiggly fish and giant whales. Flap, flap! He filled the sky with singing birds. “Have lots of babies and fill the earth!” God said."
+      },
+      "say": [
+       {
+        "en": "Splash! God filled the seas with wiggly fish and giant whales. Flap, flap! He filled the sky with singing birds. \"Have lots of babies and fill the earth!\" God said."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Then came roaring lions, tall giraffes, bouncing rabbits and tiny ladybirds. Every animal, big and small, was made by God. And God saw that it was good."
+      },
+      "say": [
+       {
+        "en": "Then came roaring lions, tall giraffes, bouncing rabbits and tiny ladybirds. Every animal, big and small, was made by God. And God saw that it was good."
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Last of all, God made a man, Adam, from the dust of the ground, and breathed life into him. Then God made a woman, Eve. He made them to be like Him and to care for His world."
+      },
+      "say": [
+       {
+        "en": "Last of all, God made a man, Adam, from the dust of the ground, and breathed life into him. Then God made a woman, Eve. He made them to be like Him and to care for His world."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "God looked at everything He had made, and it was very good! On the seventh day, God rested. And guess what? God made you special too!"
+      },
+      "say": [
+       {
+        "en": "God looked at everything He had made, and it was very good! On the seventh day, God rested. And guess what? God made you special too!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“God saw everything he had made. And it was very good.” — Genesis 1:31"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "God saw everything he had made. And it was very good."
+       },
+       {
+        "en": "Genesis, chapter one, verse thirty-one."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for making the sun, the stars, the animals and me! Help me to take care of Your wonderful world. Thank You for making me special. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for making the sun, the stars, the animals and me!"
+       },
+       {
+        "en": "Help me to take care of Your wonderful world."
+       },
+       {
+        "en": "Thank You for making me special. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nGod made everything good, and He made you special. Thank Him and take care of His world!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "God made everything good, and He made you special. Thank Him and take care of His world!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. God is the Maker of everything.\n2. God made you on purpose, and He loves you.\n3. Take care of God’s world and His creatures.\n4. Rest and say thank You to God, like on the seventh day."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "God is the Maker of everything."
+       },
+       {
+        "en": "God made you on purpose, and He loves you."
+       },
+       {
+        "en": "Take care of God's world and His creatures."
+       },
+       {
+        "en": "Rest and say thank You to God, like on the seventh day."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did God make on the very first day?"
+      },
+      "a": {
+       "en": "Light"
+      },
+      "opts": [
+       {
+        "en": "Light"
+       },
+       {
+        "en": "Ice cream"
+       },
+       {
+        "en": "Cars"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "What did God do on the seventh day?"
+      },
+      "a": {
+       "en": "He rested"
+      },
+      "opts": [
+       {
+        "en": "He built a house"
+       },
+       {
+        "en": "He rested"
+       },
+       {
+        "en": "He went fishing"
+       }
+      ],
+      "img": "p08"
+     },
+     {
+      "q": {
+       "en": "What did God think of everything He made?"
+      },
+      "a": {
+       "en": "It was very good"
+      },
+      "opts": [
+       {
+        "en": "It was boring"
+       },
+       {
+        "en": "It was too noisy"
+       },
+       {
+        "en": "It was very good"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Creation God Made Everything!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.adam-and-eve",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Adam and Eve and the One Special Tree). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "adam-and-eve",
+    "title": {
+     "en": "Adam and Eve and the One Special Tree"
+    },
+    "dir": "img/bible/adam-and-eve/",
+    "order": 2,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Adam and Eve and the One Special Tree."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“You may eat fruit from any tree in the garden. But you must not eat the fruit of the tree of the knowledge of good and evil.” — Genesis 2:16–17"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "You may eat fruit from any tree in the garden. But you must not eat the fruit of the tree of the knowledge of good and evil."
+       },
+       {
+        "en": "Genesis, chapter two, verses sixteen and seventeen."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "God planted a beautiful garden called Eden. It had sparkling rivers, friendly animals and trees full of yummy fruit. Adam and Eve lived there, happy and close to God."
+      },
+      "say": [
+       {
+        "en": "God planted a beautiful garden called Eden. It had sparkling rivers, friendly animals and trees full of yummy fruit. Adam and Eve lived there, happy and close to God."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "God said, “You may eat from any tree except one: the tree of the knowledge of good and evil. If you eat from it, you will die.” It was just one rule, to keep them safe."
+      },
+      "say": [
+       {
+        "en": "God said, \"You may eat from any tree except one: the tree of the knowledge of good and evil. If you eat from it, you will die.\" It was just one rule, to keep them safe."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "One day, a sneaky snake slid up to Eve. “Did God really say that? You won’t die! You will be like God!” But the snake was telling a lie."
+      },
+      "say": [
+       {
+        "en": "One day, a sneaky snake slid up to Eve. \"Did God really say that? You won't die! You will be like God!\" But the snake was telling a lie."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "Eve looked at the fruit. It looked so juicy! She picked it and took a bite. Then she gave some to Adam, and he ate it too. Uh-oh!"
+      },
+      "say": [
+       {
+        "en": "Eve looked at the fruit. It looked so juicy! She picked it and took a bite. Then she gave some to Adam, and he ate it too. Uh-oh!"
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "At once, everything felt wrong. They felt ashamed and covered themselves with fig leaves. When they heard God walking in the garden, they hid behind the trees."
+      },
+      "say": [
+       {
+        "en": "At once, everything felt wrong. They felt ashamed and covered themselves with fig leaves. When they heard God walking in the garden, they hid behind the trees."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "“Where are you?” God called. Adam blamed Eve. Eve blamed the snake. Nobody said, “I’m sorry. It was my fault.” Sin had come into God’s perfect world."
+      },
+      "say": [
+       {
+        "en": "\"Where are you?\" God called. Adam blamed Eve. Eve blamed the snake. Nobody said, \"I'm sorry. It was my fault.\" Sin had come into God's perfect world."
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Sin brings sadness. Adam and Eve had to leave the beautiful garden. But God still loved them. He made them warm clothes from animal skins to wear."
+      },
+      "say": [
+       {
+        "en": "Sin brings sadness. Adam and Eve had to leave the beautiful garden. But God still loved them. He made them warm clothes from animal skins to wear."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "And God made a promise: one day a Saviour would come to crush the snake’s head and beat sin forever. That Saviour is Jesus! God’s love never gives up on us."
+      },
+      "say": [
+       {
+        "en": "And God made a promise: one day a Saviour would come to crush the snake's head and beat sin forever. That Saviour is Jesus! God's love never gives up on us."
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“If we confess our sins, he will forgive us our sins.” — 1 John 1:9"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "If we confess our sins, he will forgive us our sins."
+       },
+       {
+        "en": "First John, chapter one, verse nine."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for Your good rules. Help me to listen to You and not to sneaky lies. When I do wrong, help me to tell the truth and say sorry. Thank You for sending Jesus. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for Your good rules."
+       },
+       {
+        "en": "Help me to listen to You and not to sneaky lies."
+       },
+       {
+        "en": "When I do wrong, help me to tell the truth and say sorry."
+       },
+       {
+        "en": "Thank You for sending Jesus. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nTrust God’s rules, because they keep us safe. When you do wrong, tell the truth and say sorry. God still loves you!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Trust God's rules, because they keep us safe. When you do wrong, tell the truth and say sorry. God still loves you!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. God’s rules are for our good.\n2. Don’t listen to voices that say God’s way is wrong.\n3. Don’t hide or blame others. Tell the truth.\n4. God loves us and sent Jesus to save us."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "God's rules are for our good."
+       },
+       {
+        "en": "Don't listen to voices that say God's way is wrong."
+       },
+       {
+        "en": "Don't hide or blame others. Tell the truth."
+       },
+       {
+        "en": "God loves us and sent Jesus to save us."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "Which tree did God say not to eat from?"
+      },
+      "a": {
+       "en": "The tree of the knowledge of good and evil"
+      },
+      "opts": [
+       {
+        "en": "The tree of the knowledge of good and evil"
+       },
+       {
+        "en": "The banana tree"
+       },
+       {
+        "en": "The tallest tree"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "Who tricked Eve?"
+      },
+      "a": {
+       "en": "The sneaky snake"
+      },
+      "opts": [
+       {
+        "en": "A grumpy lion"
+       },
+       {
+        "en": "The sneaky snake"
+       },
+       {
+        "en": "A little bird"
+       }
+      ],
+      "img": "p03"
+     },
+     {
+      "q": {
+       "en": "What did God make for Adam and Eve to wear?"
+      },
+      "a": {
+       "en": "Clothes from animal skins"
+      },
+      "opts": [
+       {
+        "en": "Shiny crowns"
+       },
+       {
+        "en": "Swimming suits"
+       },
+       {
+        "en": "Clothes from animal skins"
+       }
+      ],
+      "img": "p07"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Adam and Eve and the One Special Tree!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.cain-and-abel",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Cain and Abel). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "cain-and-abel",
+    "title": {
+     "en": "Cain and Abel"
+    },
+    "dir": "img/bible/cain-and-abel/",
+    "order": 3,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Cain and Abel."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“If you do what is right, won’t you be accepted?” — Genesis 4:7"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "If you do what is right, won't you be accepted?"
+       },
+       {
+        "en": "Genesis, chapter four, verse seven."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Adam and Eve had two sons. Cain, the big brother, loved to grow crops in the fields. Abel, the little brother, loved to look after the fluffy sheep."
+      },
+      "say": [
+       {
+        "en": "Adam and Eve had two sons. Cain, the big brother, loved to grow crops in the fields. Abel, the little brother, loved to look after the fluffy sheep."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "One day, both brothers brought gifts to God. Cain brought some of his crops. Abel chose the very best of his firstborn lambs, and gave them to God with a thankful heart."
+      },
+      "say": [
+       {
+        "en": "One day, both brothers brought gifts to God. Cain brought some of his crops. Abel chose the very best of his firstborn lambs, and gave them to God with a thankful heart."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "God was pleased with Abel and his gift. But God was not pleased with Cain and his gift. Cain’s face grew dark and grumpy. He was very, very angry."
+      },
+      "say": [
+       {
+        "en": "God was pleased with Abel and his gift. But God was not pleased with Cain and his gift. Cain's face grew dark and grumpy. He was very, very angry."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "God spoke to Cain. “Why are you angry? If you do what is right, won’t you be accepted? Sin is waiting at your door, like a hungry animal. You must win against it.”"
+      },
+      "say": [
+       {
+        "en": "God spoke to Cain. \"Why are you angry? If you do what is right, won't you be accepted? Sin is waiting at your door, like a hungry animal. You must win against it.\""
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "But Cain did not listen. He asked Abel to come out to the field. There, Cain let his anger win. He attacked his brother and killed him. It was a terrible thing."
+      },
+      "say": [
+       {
+        "en": "But Cain did not listen. He asked Abel to come out to the field. There, Cain let his anger win. He attacked his brother and killed him. It was a terrible thing."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "God asked, “Cain, where is your brother Abel?” Cain answered, “I don’t know. Am I supposed to look after my brother?” But God already knew everything."
+      },
+      "say": [
+       {
+        "en": "God asked, \"Cain, where is your brother Abel?\" Cain answered, \"I don't know. Am I supposed to look after my brother?\" But God already knew everything."
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Because of what he had done, Cain had to leave his home and wander far away. Cain was afraid, so God put a mark on him to keep anyone from hurting him. God still showed mercy."
+      },
+      "say": [
+       {
+        "en": "Because of what he had done, Cain had to leave his home and wander far away. Cain was afraid, so God put a mark on him to keep anyone from hurting him. God still showed mercy."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "Later, God gave Adam and Eve another son, named Seth. The family grew again, and people began to pray to the Lord. God’s love kept going!"
+      },
+      "say": [
+       {
+        "en": "Later, God gave Adam and Eve another son, named Seth. The family grew again, and people began to pray to the Lord. God's love kept going!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Dear friends, let us love one another, because love comes from God.” — 1 John 4:7"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Dear friends, let us love one another, because love comes from God."
+       },
+       {
+        "en": "First John, chapter four, verse seven."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, I want to give You my very best. When I feel angry or jealous, help me to calm down and do what is right. Help me to love my family and friends. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, I want to give You my very best."
+       },
+       {
+        "en": "When I feel angry or jealous, help me to calm down and do what is right."
+       },
+       {
+        "en": "Help me to love my family and friends. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nGive God your very best with a happy heart, and don’t let anger win. Love your brothers and sisters!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Give God your very best with a happy heart, and don't let anger win. Love your brothers and sisters!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Give God your best, not your leftovers.\n2. When you feel angry, stop and talk to God.\n3. We are meant to look after each other.\n4. God is fair, and He is full of mercy."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Give God your best, not your leftovers."
+       },
+       {
+        "en": "When you feel angry, stop and talk to God."
+       },
+       {
+        "en": "We are meant to look after each other."
+       },
+       {
+        "en": "God is fair, and He is full of mercy."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did Abel give to God?"
+      },
+      "a": {
+       "en": "The best of his lambs"
+      },
+      "opts": [
+       {
+        "en": "The best of his lambs"
+       },
+       {
+        "en": "A bag of sweets"
+       },
+       {
+        "en": "An old shoe"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "What did God tell Cain he must win against?"
+      },
+      "a": {
+       "en": "Sin waiting at his door"
+      },
+      "opts": [
+       {
+        "en": "A running race"
+       },
+       {
+        "en": "Sin waiting at his door"
+       },
+       {
+        "en": "A big storm"
+       }
+      ],
+      "img": "p04"
+     },
+     {
+      "q": {
+       "en": "What should we do when we feel angry?"
+      },
+      "a": {
+       "en": "Stop and talk to God"
+      },
+      "opts": [
+       {
+        "en": "Shout and stomp"
+       },
+       {
+        "en": "Stop and talk to God"
+       },
+       {
+        "en": "Hit somebody"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Cain and Abel!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.noah",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Noah's Ark). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "noah",
+    "title": {
+     "en": "Noah's Ark"
+    },
+    "dir": "img/bible/noah/",
+    "order": 4,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Noah's Ark."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Long ago, the world was full of fighting and wrongdoing. But one man still loved God. His name was Noah."
+      },
+      "say": [
+       {
+        "en": "Long ago, the world was full of fighting and wrongdoing. But one man still loved God. His name was Noah."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "One day, God spoke to Noah. “A great flood is coming. Build a giant boat, an ark, and I will keep you safe.”"
+      },
+      "say": [
+       {
+        "en": "One day, God spoke to Noah. \"A great flood is coming. Build a giant boat, an ark, and I will keep you safe.\""
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "Noah and his sons built for years and years. The neighbours laughed, “A boat on dry land? Silly Noah!” But Noah kept on obeying God."
+      },
+      "say": [
+       {
+        "en": "Noah and his sons built for years and years. The neighbours laughed, \"A boat on dry land? Silly Noah!\" But Noah kept on obeying God."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "When the ark was ready, the animals came, two by two! Big ones and small ones marched inside. Then God Himself shut the door."
+      },
+      "say": [
+       {
+        "en": "When the ark was ready, the animals came, two by two! Big ones and small ones marched inside. Then God Himself shut the door."
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "Drip… drop… SPLASH! Rain poured down for forty days and forty nights. The water covered even the mountains, but the ark floated safely."
+      },
+      "say": [
+       {
+        "en": "Drip... drop... SPLASH! Rain poured down for forty days and forty nights. The water covered even the mountains, but the ark floated safely."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Inside, it was noisy and dark. Moo! Roar! Tweet! Noah’s family waited and waited. Would they ever see dry land again?"
+      },
+      "say": [
+       {
+        "en": "Inside, it was noisy and dark. Moo! Roar! Tweet! Noah's family waited and waited. Would they ever see dry land again?"
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "God remembered Noah, and the water went down. Noah sent out a raven, then a dove. The dove came back with a fresh olive leaf!"
+      },
+      "say": [
+       {
+        "en": "God remembered Noah, and the water went down. Noah sent out a raven, then a dove. The dove came back with a fresh olive leaf!"
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "The next time, the dove did not come back. The land was dry! Everyone stepped out, and Noah thanked God."
+      },
+      "say": [
+       {
+        "en": "The next time, the dove did not come back. The land was dry! Everyone stepped out, and Noah thanked God."
+       }
+      ]
+     },
+     {
+      "img": "p09",
+      "text": {
+       "en": "Then God put a beautiful rainbow in the sky. “I promise I will never flood the whole earth again.” God always keeps His promises!"
+      },
+      "say": [
+       {
+        "en": "Then God put a beautiful rainbow in the sky. \"I promise I will never flood the whole earth again.\" God always keeps His promises!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“I have put my rainbow in the clouds. It will be the sign of the covenant between me and the earth.” — Genesis 9:13 (NIrV)"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "I have put my rainbow in the clouds. It will be the sign of the covenant between me and the earth."
+       },
+       {
+        "en": "Genesis, chapter nine, verse thirteen."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for keeping Noah safe. Help me to obey You, even when others laugh. Thank You for the rainbow, and for always keeping Your promises. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for keeping Noah safe."
+       },
+       {
+        "en": "Help me to obey You, even when others laugh."
+       },
+       {
+        "en": "Thank You for the rainbow, and for always keeping Your promises. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nObey and trust God, even when others laugh. God always keeps His promises!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Obey and trust God, even when others laugh. God always keeps His promises!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Do what is right, even when nobody else does.\n2. Keep obeying God, even when the job is long and hard.\n3. Be patient. God takes care of us while we wait.\n4. God keeps His promises. The rainbow reminds us!"
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Do what is right, even when nobody else does."
+       },
+       {
+        "en": "Keep obeying God, even when the job is long and hard."
+       },
+       {
+        "en": "Be patient. God takes care of us while we wait."
+       },
+       {
+        "en": "God keeps His promises. The rainbow reminds us!"
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "Why did Noah build the ark?"
+      },
+      "a": {
+       "en": "Because God told him to"
+      },
+      "opts": [
+       {
+        "en": "Because God told him to"
+       },
+       {
+        "en": "To go fishing"
+       },
+       {
+        "en": "To win a race"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "What did the dove bring back?"
+      },
+      "a": {
+       "en": "A fresh olive leaf"
+      },
+      "opts": [
+       {
+        "en": "A shiny stone"
+       },
+       {
+        "en": "A fresh olive leaf"
+       },
+       {
+        "en": "A little fish"
+       }
+      ],
+      "img": "p07"
+     },
+     {
+      "q": {
+       "en": "What does the rainbow remind us?"
+      },
+      "a": {
+       "en": "God always keeps His promises"
+      },
+      "opts": [
+       {
+        "en": "It is time to play"
+       },
+       {
+        "en": "It will rain again"
+       },
+       {
+        "en": "God always keeps His promises"
+       }
+      ],
+      "img": "p09"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Noah's Ark!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.tower-of-babel",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (The Tower of Babel). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "tower-of-babel",
+    "title": {
+     "en": "The Tower of Babel"
+    },
+    "dir": "img/bible/tower-of-babel/",
+    "order": 5,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "The Tower of Babel."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“Let’s build a tower that reaches to the sky. Then we’ll make a name for ourselves.” — Genesis 11:4"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "Let's build a tower that reaches to the sky. Then we'll make a name for ourselves."
+       },
+       {
+        "en": "Genesis, chapter eleven, verse four."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "After the great flood, Noah’s family grew and grew. Everyone in the whole world spoke the same language, so they could all understand each other."
+      },
+      "say": [
+       {
+        "en": "After the great flood, Noah's family grew and grew. Everyone in the whole world spoke the same language, so they could all understand each other."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "The people moved to a wide, flat land called Shinar. They learned to bake hard bricks in the fire and stick them together with sticky tar."
+      },
+      "say": [
+       {
+        "en": "The people moved to a wide, flat land called Shinar. They learned to bake hard bricks in the fire and stick them together with sticky tar."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "“Let’s build a great city,” they said, “with a tower that reaches to the sky! Then everyone will know how great WE are!” They wanted to be famous, not to honour God."
+      },
+      "say": [
+       {
+        "en": "\"Let's build a great city,\" they said, \"with a tower that reaches to the sky! Then everyone will know how great WE are!\" They wanted to be famous, not to honour God."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "Up, up, up went the tower! The bricks went higher and higher. The people felt so proud. “Nobody can stop us now!” they boasted."
+      },
+      "say": [
+       {
+        "en": "Up, up, up went the tower! The bricks went higher and higher. The people felt so proud. \"Nobody can stop us now!\" they boasted."
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "But God saw the city and the tower they were building. God knew their hearts were full of pride, and pride always leads to trouble. So God had a plan."
+      },
+      "say": [
+       {
+        "en": "But God saw the city and the tower they were building. God knew their hearts were full of pride, and pride always leads to trouble. So God had a plan."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Suddenly, everyone started speaking different languages! “Pass the bricks!” sounded like “Blibber blabber!” Nobody could understand anybody else. What a muddle!"
+      },
+      "say": [
+       {
+        "en": "Suddenly, everyone started speaking different languages! \"Pass the bricks!\" sounded like \"Blibber blabber!\" Nobody could understand anybody else. What a muddle!"
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "The building stopped. People gathered with others who spoke their language and moved away. Soon they were spread out all over the world, just as God had planned."
+      },
+      "say": [
+       {
+        "en": "The building stopped. People gathered with others who spoke their language and moved away. Soon they were spread out all over the world, just as God had planned."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "The unfinished city was called Babel, because there God mixed up their language. The people learned that God is the greatest, and He deserves all the honour."
+      },
+      "say": [
+       {
+        "en": "The unfinished city was called Babel, because there God mixed up their language. The people learned that God is the greatest, and He deserves all the honour."
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Humble yourselves before the Lord, and he will lift you up.” — James 4:10"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Humble yourselves before the Lord, and he will lift you up."
+       },
+       {
+        "en": "James, chapter four, verse ten."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, You are the greatest of all! Help me not to be proud or to show off. Help me to use everything I can do to honour You. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, You are the greatest of all!"
+       },
+       {
+        "en": "Help me not to be proud or to show off."
+       },
+       {
+        "en": "Help me to use everything I can do to honour You. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nDon’t be proud and show off. God is the greatest, so give Him the honour!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Don't be proud and show off. God is the greatest, so give Him the honour!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Pride says, “Look at me!” but God says, “Look to Me.”\n2. Use your talents to honour God, not to show off.\n3. God’s plans are always better than ours.\n4. Be humble, and God will lift you up."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Pride says, \"Look at me!\" but God says, \"Look to Me.\""
+       },
+       {
+        "en": "Use your talents to honour God, not to show off."
+       },
+       {
+        "en": "God's plans are always better than ours."
+       },
+       {
+        "en": "Be humble, and God will lift you up."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did the people want to build?"
+      },
+      "a": {
+       "en": "A tower that reached to the sky"
+      },
+      "opts": [
+       {
+        "en": "A tower that reached to the sky"
+       },
+       {
+        "en": "A giant swimming pool"
+       },
+       {
+        "en": "A big boat"
+       }
+      ],
+      "img": "p03"
+     },
+     {
+      "q": {
+       "en": "Why did they build it?"
+      },
+      "a": {
+       "en": "To make themselves famous"
+      },
+      "opts": [
+       {
+        "en": "To help poor people"
+       },
+       {
+        "en": "To make themselves famous"
+       },
+       {
+        "en": "To keep their sheep safe"
+       }
+      ],
+      "img": "p04"
+     },
+     {
+      "q": {
+       "en": "What did God do?"
+      },
+      "a": {
+       "en": "He mixed up their language"
+      },
+      "opts": [
+       {
+        "en": "He sent a big flood"
+       },
+       {
+        "en": "He gave them more bricks"
+       },
+       {
+        "en": "He mixed up their language"
+       }
+      ],
+      "img": "p06"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished The Tower of Babel!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.abraham",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Abraham and God's Big Promise). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "abraham",
+    "title": {
+     "en": "Abraham and God's Big Promise"
+    },
+    "dir": "img/bible/abraham/",
+    "order": 6,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Abraham and God's Big Promise."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“Look up at the sky. Count the stars, if you can. That’s how many children will be born into your family.” — Genesis 15:5"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "Look up at the sky. Count the stars, if you can. That's how many children will be born into your family."
+       },
+       {
+        "en": "Genesis, chapter fifteen, verse five."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Long ago, in the town of Haran, lived a man named Abram and his wife, Sarai. They had sheep, goats and camels, but no children. And they were getting old."
+      },
+      "say": [
+       {
+        "en": "Long ago, in the town of Haran, lived a man named Abram and his wife, Sarai. They had sheep, goats and camels, but no children. And they were getting old."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "One day God spoke to Abram: “Leave your country and go to the land I will show you. I will bless you, and through you I will bless the whole world!”"
+      },
+      "say": [
+       {
+        "en": "One day God spoke to Abram: \"Leave your country and go to the land I will show you. I will bless you, and through you I will bless the whole world!\""
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "Abram didn’t know where he was going, but he trusted God. He packed up his tents, his animals and his family, and off they went on a long, long journey."
+      },
+      "say": [
+       {
+        "en": "Abram didn't know where he was going, but he trusted God. He packed up his tents, his animals and his family, and off they went on a long, long journey."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "At last they came to the land of Canaan. “I will give this land to your family,” God said. So Abram built an altar there and thanked the Lord."
+      },
+      "say": [
+       {
+        "en": "At last they came to the land of Canaan. \"I will give this land to your family,\" God said. So Abram built an altar there and thanked the Lord."
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "Years went by, and still there was no baby. “Lord,” Abram asked one night, “how can I have a big family when I don’t even have one child?”"
+      },
+      "say": [
+       {
+        "en": "Years went by, and still there was no baby. \"Lord,\" Abram asked one night, \"how can I have a big family when I don't even have one child?\""
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "God took Abram outside under the night sky. “Look up at the sky. Count the stars, if you can. That’s how many children will be born into your family!”"
+      },
+      "say": [
+       {
+        "en": "God took Abram outside under the night sky. \"Look up at the sky. Count the stars, if you can. That's how many children will be born into your family!\""
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Abram looked up at the countless twinkling stars. It seemed impossible! But Abram believed God. And God was pleased with Abram because he believed."
+      },
+      "say": [
+       {
+        "en": "Abram looked up at the countless twinkling stars. It seemed impossible! But Abram believed God. And God was pleased with Abram because he believed."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "God gave them new names, Abraham and Sarah. When Abraham was one hundred years old, God kept His promise. Baby Isaac was born! Sarah laughed with joy."
+      },
+      "say": [
+       {
+        "en": "God gave them new names, Abraham and Sarah. When Abraham was one hundred years old, God kept His promise. Baby Isaac was born! Sarah laughed with joy."
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Abram believed the Lord. The Lord was pleased with him because he believed.” — Genesis 15:6"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Abram believed the Lord. The Lord was pleased with him because he believed."
+       },
+       {
+        "en": "Genesis, chapter fifteen, verse six."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You that You always keep Your promises. Help me to trust You, even when I can’t see how things will work out. Help me to follow You every day. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You that You always keep Your promises."
+       },
+       {
+        "en": "Help me to trust You, even when I can't see how things will work out."
+       },
+       {
+        "en": "Help me to follow You every day. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nTrust God’s promises, even when you can’t see how. God always keeps His word!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Trust God's promises, even when you can't see how. God always keeps His word!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Follow God, even when you don’t know the whole plan.\n2. Thank God wherever you go.\n3. Nothing is too hard for God.\n4. Be patient. God keeps His promises in His perfect time."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Follow God, even when you don't know the whole plan."
+       },
+       {
+        "en": "Thank God wherever you go."
+       },
+       {
+        "en": "Nothing is too hard for God."
+       },
+       {
+        "en": "Be patient. God keeps His promises in His perfect time."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did God tell Abram to count?"
+      },
+      "a": {
+       "en": "The stars"
+      },
+      "opts": [
+       {
+        "en": "The stars"
+       },
+       {
+        "en": "His sheep"
+       },
+       {
+        "en": "His camels"
+       }
+      ],
+      "img": "p06"
+     },
+     {
+      "q": {
+       "en": "Where did God send Abram?"
+      },
+      "a": {
+       "en": "To a land God would show him"
+      },
+      "opts": [
+       {
+        "en": "To the beach for a holiday"
+       },
+       {
+        "en": "To a land God would show him"
+       },
+       {
+        "en": "To a big city to go shopping"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "What was the name of Abraham and Sarah’s baby?"
+      },
+      "a": {
+       "en": "Isaac"
+      },
+      "opts": [
+       {
+        "en": "Moses"
+       },
+       {
+        "en": "David"
+       },
+       {
+        "en": "Isaac"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Abraham and God's Big Promise!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.abraham-and-isaac",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Abraham and Isaac on the Mountain). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "abraham-and-isaac",
+    "title": {
+     "en": "Abraham and Isaac on the Mountain"
+    },
+    "dir": "img/bible/abraham-and-isaac/",
+    "order": 7,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Abraham and Isaac on the Mountain."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“God himself will provide the lamb.” — Genesis 22:8"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "God himself will provide the lamb."
+       },
+       {
+        "en": "Genesis, chapter twenty-two, verse eight."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Abraham and Sarah loved their son Isaac so much. He was the special child God had promised them, and their tent was full of laughter."
+      },
+      "say": [
+       {
+        "en": "Abraham and Sarah loved their son Isaac so much. He was the special child God had promised them, and their tent was full of laughter."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "When Isaac was older, God tested Abraham. “Take your son Isaac, whom you love, to a mountain in Moriah. Give him to Me there as an offering.” Abraham’s heart felt heavy."
+      },
+      "say": [
+       {
+        "en": "When Isaac was older, God tested Abraham. \"Take your son Isaac, whom you love, to a mountain in Moriah. Give him to Me there as an offering.\" Abraham's heart felt heavy."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "Early the next morning, Abraham obeyed. He saddled his donkey, cut wood for the fire, and set off with Isaac and two helpers. They walked for three long days."
+      },
+      "say": [
+       {
+        "en": "Early the next morning, Abraham obeyed. He saddled his donkey, cut wood for the fire, and set off with Isaac and two helpers. They walked for three long days."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "Isaac carried the wood up the mountain. “Father,” he said, “we have the fire and the wood, but where is the lamb?” Abraham answered, “God himself will provide the lamb, my son.”"
+      },
+      "say": [
+       {
+        "en": "Isaac carried the wood up the mountain. \"Father,\" he said, \"we have the fire and the wood, but where is the lamb?\" Abraham answered, \"God himself will provide the lamb, my son.\""
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "At the top, Abraham built an altar and laid the wood on it. He placed Isaac on the altar. Abraham trusted that God could even bring Isaac back to life."
+      },
+      "say": [
+       {
+        "en": "At the top, Abraham built an altar and laid the wood on it. He placed Isaac on the altar. Abraham trusted that God could even bring Isaac back to life."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "“Abraham! Abraham!” the angel of the Lord called from heaven. “Do not hurt the boy! Now I know that you trust God with all your heart.”"
+      },
+      "say": [
+       {
+        "en": "\"Abraham! Abraham!\" the angel of the Lord called from heaven. \"Do not hurt the boy! Now I know that you trust God with all your heart.\""
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Abraham looked up. There was a ram caught by its horns in a bush! God had provided! Abraham offered the ram to God instead of his son. Isaac was safe!"
+      },
+      "say": [
+       {
+        "en": "Abraham looked up. There was a ram caught by its horns in a bush! God had provided! Abraham offered the ram to God instead of his son. Isaac was safe!"
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "Abraham named the place “The Lord Will Provide.” Many years later, God gave His own Son, Jesus, the Lamb of God, to save us all. God always provides!"
+      },
+      "say": [
+       {
+        "en": "Abraham named the place \"The Lord Will Provide.\" Many years later, God gave His own Son, Jesus, the Lamb of God, to save us all. God always provides!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Trust in the Lord with all your heart.” — Proverbs 3:5"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Trust in the Lord with all your heart."
+       },
+       {
+        "en": "Proverbs, chapter three, verse five."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for always taking care of me. Help me to trust You with everything I love. Thank You for giving Jesus, Your Lamb, to save me. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for always taking care of me."
+       },
+       {
+        "en": "Help me to trust You with everything I love."
+       },
+       {
+        "en": "Thank You for giving Jesus, Your Lamb, to save me. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nTrust God with everything you love. God always provides what we need!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Trust God with everything you love. God always provides what we need!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Obey God right away, even when it’s hard.\n2. Trust that God’s plans are good.\n3. God sees what we need before we ask.\n4. Jesus is God’s Lamb, given because God loves us."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Obey God right away, even when it's hard."
+       },
+       {
+        "en": "Trust that God's plans are good."
+       },
+       {
+        "en": "God sees what we need before we ask."
+       },
+       {
+        "en": "Jesus is God's Lamb, given because God loves us."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did Isaac carry up the mountain?"
+      },
+      "a": {
+       "en": "The wood"
+      },
+      "opts": [
+       {
+        "en": "The wood"
+       },
+       {
+        "en": "A picnic basket"
+       },
+       {
+        "en": "A lamb"
+       }
+      ],
+      "img": "p04"
+     },
+     {
+      "q": {
+       "en": "What did God provide instead of Isaac?"
+      },
+      "a": {
+       "en": "A ram caught in a bush"
+      },
+      "opts": [
+       {
+        "en": "A big fish"
+       },
+       {
+        "en": "A ram caught in a bush"
+       },
+       {
+        "en": "A golden cow"
+       }
+      ],
+      "img": "p07"
+     },
+     {
+      "q": {
+       "en": "What did Abraham name the place?"
+      },
+      "a": {
+       "en": "The Lord Will Provide"
+      },
+      "opts": [
+       {
+        "en": "Happy Hill"
+       },
+       {
+        "en": "Stony Mountain"
+       },
+       {
+        "en": "The Lord Will Provide"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Abraham and Isaac on the Mountain!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.jacob-and-esau",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Jacob and Esau). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "jacob-and-esau",
+    "title": {
+     "en": "Jacob and Esau"
+    },
+    "dir": "img/bible/jacob-and-esau/",
+    "order": 8,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Jacob and Esau."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“But Esau ran to meet Jacob. He hugged him.” — Genesis 33:4"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "But Esau ran to meet Jacob. He hugged him."
+       },
+       {
+        "en": "Genesis, chapter thirty-three, verse four."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Isaac and Rebekah had twin boys. Esau was born first, red and hairy! He grew up loving to hunt outdoors. Jacob was quieter and liked to stay at home among the tents."
+      },
+      "say": [
+       {
+        "en": "Isaac and Rebekah had twin boys. Esau was born first, red and hairy! He grew up loving to hunt outdoors. Jacob was quieter and liked to stay at home among the tents."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "One day Esau came home starving. “Give me some of that red stew!” “First, sell me your rights as the oldest son,” said Jacob. Esau gave away his special rights for one bowl of stew!"
+      },
+      "say": [
+       {
+        "en": "One day Esau came home starving. \"Give me some of that red stew!\" \"First, sell me your rights as the oldest son,\" said Jacob. Esau gave away his special rights for one bowl of stew!"
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "When Isaac was old and almost blind, he wanted to bless Esau. But Rebekah and Jacob made a sneaky plan. Jacob put on Esau’s clothes and goatskins on his arms to feel hairy like Esau."
+      },
+      "say": [
+       {
+        "en": "When Isaac was old and almost blind, he wanted to bless Esau. But Rebekah and Jacob made a sneaky plan. Jacob put on Esau's clothes and goatskins on his arms to feel hairy like Esau."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "“Are you really Esau?” asked Isaac. “I am,” Jacob lied. So Isaac blessed Jacob. When Esau found out, he was so angry that Jacob ran far away from home."
+      },
+      "say": [
+       {
+        "en": "\"Are you really Esau?\" asked Isaac. \"I am,\" Jacob lied. So Isaac blessed Jacob. When Esau found out, he was so angry that Jacob ran far away from home."
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "On the way, Jacob slept with a stone for a pillow. He dreamed of a stairway reaching up to heaven, with angels going up and down. God said, “I am with you. I will watch over you.”"
+      },
+      "say": [
+       {
+        "en": "On the way, Jacob slept with a stone for a pillow. He dreamed of a stairway reaching up to heaven, with angels going up and down. God said, \"I am with you. I will watch over you.\""
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Jacob lived far away for twenty years. He worked hard, got married and had a big family. Then God said, “Go back home.” But Jacob was afraid. Was Esau still angry?"
+      },
+      "say": [
+       {
+        "en": "Jacob lived far away for twenty years. He worked hard, got married and had a big family. Then God said, \"Go back home.\" But Jacob was afraid. Was Esau still angry?"
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Jacob prayed. He sent gifts of goats, sheep and camels ahead to Esau. Then he saw Esau coming with four hundred men! Jacob bowed down low, seven times."
+      },
+      "say": [
+       {
+        "en": "Jacob prayed. He sent gifts of goats, sheep and camels ahead to Esau. Then he saw Esau coming with four hundred men! Jacob bowed down low, seven times."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "But Esau ran to meet Jacob. He hugged him, and they both cried happy tears! The brothers who had fought were friends again. God had brought them peace."
+      },
+      "say": [
+       {
+        "en": "But Esau ran to meet Jacob. He hugged him, and they both cried happy tears! The brothers who had fought were friends again. God had brought them peace."
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“If possible, live in peace with everyone.” — Romans 12:18"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "If possible, live in peace with everyone."
+       },
+       {
+        "en": "Romans, chapter twelve, verse eighteen."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, help me always to tell the truth. When I fight with my family or friends, help me to say sorry and to forgive. Thank You for always being with me. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, help me always to tell the truth."
+       },
+       {
+        "en": "When I fight with my family or friends, help me to say sorry and to forgive."
+       },
+       {
+        "en": "Thank You for always being with me. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nBe honest, say sorry, and make peace. Lies hurt, but God can mend broken families!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Be honest, say sorry, and make peace. Lies hurt, but God can mend broken families!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Don’t trade something precious for something quick.\n2. Lies and tricks always cause trouble.\n3. God is with us, even when we are far from home.\n4. Say sorry, forgive, and make peace."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Don't trade something precious for something quick."
+       },
+       {
+        "en": "Lies and tricks always cause trouble."
+       },
+       {
+        "en": "God is with us, even when we are far from home."
+       },
+       {
+        "en": "Say sorry, forgive, and make peace."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What did Esau trade his rights for?"
+      },
+      "a": {
+       "en": "A bowl of red stew"
+      },
+      "opts": [
+       {
+        "en": "A bowl of red stew"
+       },
+       {
+        "en": "A new bow and arrow"
+       },
+       {
+        "en": "A camel"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "What did Jacob see in his dream?"
+      },
+      "a": {
+       "en": "A stairway to heaven with angels"
+      },
+      "opts": [
+       {
+        "en": "A big red dragon"
+       },
+       {
+        "en": "A stairway to heaven with angels"
+       },
+       {
+        "en": "A flying boat"
+       }
+      ],
+      "img": "p05"
+     },
+     {
+      "q": {
+       "en": "What did Esau do when he saw Jacob?"
+      },
+      "a": {
+       "en": "He ran and hugged him"
+      },
+      "opts": [
+       {
+        "en": "He chased him away"
+       },
+       {
+        "en": "He hid behind a rock"
+       },
+       {
+        "en": "He ran and hugged him"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Jacob and Esau!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.joseph-coat",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Joseph's Colourful Coat). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "joseph-coat",
+    "title": {
+     "en": "Joseph's Colourful Coat"
+    },
+    "dir": "img/bible/joseph-coat/",
+    "order": 9,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Joseph's Colourful Coat."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“Israel loved Joseph more than any of his other sons. He made him a beautiful robe.” — Genesis 37:3"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "Israel loved Joseph more than any of his other sons. He made him a beautiful robe."
+       },
+       {
+        "en": "Genesis, chapter thirty-seven, verse three."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Jacob, who was also called Israel, had twelve sons. Joseph was seventeen, and he was his father’s favourite. So Jacob gave Joseph a beautiful, colourful robe."
+      },
+      "say": [
+       {
+        "en": "Jacob, who was also called Israel, had twelve sons. Joseph was seventeen, and he was his father's favourite. So Jacob gave Joseph a beautiful, colourful robe."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "When Joseph’s older brothers saw the robe, they grew jealous. They couldn’t say one kind word to him. Their hearts were filled with grumpy, green jealousy."
+      },
+      "say": [
+       {
+        "en": "When Joseph's older brothers saw the robe, they grew jealous. They couldn't say one kind word to him. Their hearts were filled with grumpy, green jealousy."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "One night Joseph had a dream. “Our bundles of grain were in the field, and your bundles bowed down to mine!” Then he dreamed that the sun, moon and eleven stars bowed to him. His brothers grew even angrier."
+      },
+      "say": [
+       {
+        "en": "One night Joseph had a dream. \"Our bundles of grain were in the field, and your bundles bowed down to mine!\" Then he dreamed that the sun, moon and eleven stars bowed to him. His brothers grew even angrier."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "One day, Jacob sent Joseph to check on his brothers, who were looking after the sheep far away. When they saw him coming, they said, “Here comes the dreamer! Let’s get rid of him!”"
+      },
+      "say": [
+       {
+        "en": "One day, Jacob sent Joseph to check on his brothers, who were looking after the sheep far away. When they saw him coming, they said, \"Here comes the dreamer! Let's get rid of him!\""
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "Reuben, the oldest, said, “Don’t kill him. Throw him into this empty well instead.” He planned to rescue Joseph later. So they pulled off Joseph’s robe and threw him into the deep, dry well."
+      },
+      "say": [
+       {
+        "en": "Reuben, the oldest, said, \"Don't kill him. Throw him into this empty well instead.\" He planned to rescue Joseph later. So they pulled off Joseph's robe and threw him into the deep, dry well."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Then some traders came by on camels, on their way to Egypt. Judah said, “Let’s sell him!” So the brothers sold Joseph for twenty pieces of silver. Off he went, far from home."
+      },
+      "say": [
+       {
+        "en": "Then some traders came by on camels, on their way to Egypt. Judah said, \"Let's sell him!\" So the brothers sold Joseph for twenty pieces of silver. Off he went, far from home."
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "The brothers dipped Joseph’s robe in goat’s blood and showed it to their father. “A wild animal has eaten him!” Jacob cried and cried. The brothers’ jealousy had caused terrible sadness."
+      },
+      "say": [
+       {
+        "en": "The brothers dipped Joseph's robe in goat's blood and showed it to their father. \"A wild animal has eaten him!\" Jacob cried and cried. The brothers' jealousy had caused terrible sadness."
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "But God had not forgotten Joseph. Far away in Egypt, God was with him and had a big plan. Joseph’s story was only just beginning!"
+      },
+      "say": [
+       {
+        "en": "But God had not forgotten Joseph. Far away in Egypt, God was with him and had a big plan. Joseph's story was only just beginning!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Love is patient. Love is kind. It does not want what belongs to others.” — 1 Corinthians 13:4"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Love is patient. Love is kind. It does not want what belongs to others."
+       },
+       {
+        "en": "First Corinthians, chapter thirteen, verse four."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, when I feel jealous, help me to be kind instead. Help me to be happy for others. Thank You for being with me, even when people are unkind. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, when I feel jealous, help me to be kind instead."
+       },
+       {
+        "en": "Help me to be happy for others."
+       },
+       {
+        "en": "Thank You for being with me, even when people are unkind. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nJealousy hurts people, but love is kind. Be happy for others, and trust God with your story!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Jealousy hurts people, but love is kind. Be happy for others, and trust God with your story!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Jealousy can grow into big trouble, so stop it early.\n2. Be happy when good things happen to others.\n3. Telling the truth is better than hiding what you did wrong.\n4. God is with you, even when people are unkind."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Jealousy can grow into big trouble, so stop it early."
+       },
+       {
+        "en": "Be happy when good things happen to others."
+       },
+       {
+        "en": "Telling the truth is better than hiding what you did wrong."
+       },
+       {
+        "en": "God is with you, even when people are unkind."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "What special gift did Jacob give Joseph?"
+      },
+      "a": {
+       "en": "A colourful robe"
+      },
+      "opts": [
+       {
+        "en": "A colourful robe"
+       },
+       {
+        "en": "A golden crown"
+       },
+       {
+        "en": "A puppy"
+       }
+      ],
+      "img": "p01"
+     },
+     {
+      "q": {
+       "en": "Why were the brothers so angry?"
+      },
+      "a": {
+       "en": "They were jealous"
+      },
+      "opts": [
+       {
+        "en": "Joseph ate their lunch"
+       },
+       {
+        "en": "They were jealous"
+       },
+       {
+        "en": "Joseph lost their sheep"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "Where was Joseph taken?"
+      },
+      "a": {
+       "en": "To Egypt"
+      },
+      "opts": [
+       {
+        "en": "To the North Pole"
+       },
+       {
+        "en": "Back home"
+       },
+       {
+        "en": "To Egypt"
+       }
+      ],
+      "img": "p06"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Joseph's Colourful Coat!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.joseph-in-egypt",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Joseph in Egypt). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "joseph-in-egypt",
+    "title": {
+     "en": "Joseph in Egypt"
+    },
+    "dir": "img/bible/joseph-in-egypt/",
+    "order": 10,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Joseph in Egypt."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“The Lord was with Joseph.” — Genesis 39:2"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "The Lord was with Joseph."
+       },
+       {
+        "en": "Genesis, chapter thirty-nine, verse two."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "In Egypt, Joseph was sold as a servant to Potiphar, the captain of Pharaoh’s guard. The Lord was with Joseph, and everything he did went well. Soon he was in charge of Potiphar’s whole house."
+      },
+      "say": [
+       {
+        "en": "In Egypt, Joseph was sold as a servant to Potiphar, the captain of Pharaoh's guard. The Lord was with Joseph, and everything he did went well. Soon he was in charge of Potiphar's whole house."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "But Potiphar’s wife wanted Joseph to do something wrong. Joseph said, “No! How could I sin against God?” She was angry and told lies about him, and Joseph was thrown into prison."
+      },
+      "say": [
+       {
+        "en": "But Potiphar's wife wanted Joseph to do something wrong. Joseph said, \"No! How could I sin against God?\" She was angry and told lies about him, and Joseph was thrown into prison."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "Even in prison, the Lord was with Joseph. The jailer liked him and put him in charge of all the other prisoners. Joseph kept on doing what was right."
+      },
+      "say": [
+       {
+        "en": "Even in prison, the Lord was with Joseph. The jailer liked him and put him in charge of all the other prisoners. Joseph kept on doing what was right."
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "Pharaoh’s cup-bearer and baker were in prison too. One night they both had strange dreams. God helped Joseph explain them. “In three days, you will serve the king again,” he told the cup-bearer. And it came true!"
+      },
+      "say": [
+       {
+        "en": "Pharaoh's cup-bearer and baker were in prison too. One night they both had strange dreams. God helped Joseph explain them. \"In three days, you will serve the king again,\" he told the cup-bearer. And it came true!"
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "“Please remember me,” Joseph had asked. But the cup-bearer forgot all about him. Two whole years went by. Still, Joseph trusted God."
+      },
+      "say": [
+       {
+        "en": "\"Please remember me,\" Joseph had asked. But the cup-bearer forgot all about him. Two whole years went by. Still, Joseph trusted God."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Then Pharaoh had two strange dreams: seven skinny cows ate up seven fat cows, and seven thin heads of grain swallowed seven full ones! No one could explain them. Suddenly, the cup-bearer remembered Joseph!"
+      },
+      "say": [
+       {
+        "en": "Then Pharaoh had two strange dreams: seven skinny cows ate up seven fat cows, and seven thin heads of grain swallowed seven full ones! No one could explain them. Suddenly, the cup-bearer remembered Joseph!"
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "“I can’t do it,” Joseph told Pharaoh, “but God can.” Then he explained: “Seven years of plenty are coming, then seven years of hunger. Store up food now!”"
+      },
+      "say": [
+       {
+        "en": "\"I can't do it,\" Joseph told Pharaoh, \"but God can.\" Then he explained: \"Seven years of plenty are coming, then seven years of hunger. Store up food now!\""
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "Pharaoh was amazed. “No one is as wise as you!” He put a gold chain and his royal ring on Joseph and made him ruler over all of Egypt. God had lifted Joseph up!"
+      },
+      "say": [
+       {
+        "en": "Pharaoh was amazed. \"No one is as wise as you!\" He put a gold chain and his royal ring on Joseph and made him ruler over all of Egypt. God had lifted Joseph up!"
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“We know that in all things God works for the good of those who love him.” — Romans 8:28"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "We know that in all things God works for the good of those who love him."
+       },
+       {
+        "en": "Romans, chapter eight, verse twenty-eight."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for being with me everywhere I go. Help me to do what is right, even when things feel unfair. Help me to trust Your good plan. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for being with me everywhere I go."
+       },
+       {
+        "en": "Help me to do what is right, even when things feel unfair."
+       },
+       {
+        "en": "Help me to trust Your good plan. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nDo what is right, even when life is unfair. God is with you, and He has a good plan!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Do what is right, even when life is unfair. God is with you, and He has a good plan!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. Say no to wrong things, even when it’s hard.\n2. Work hard and do your best wherever you are.\n3. Keep trusting God while you wait.\n4. Give God the credit for your gifts."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "Say no to wrong things, even when it's hard."
+       },
+       {
+        "en": "Work hard and do your best wherever you are."
+       },
+       {
+        "en": "Keep trusting God while you wait."
+       },
+       {
+        "en": "Give God the credit for your gifts."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "Who was with Joseph, even in prison?"
+      },
+      "a": {
+       "en": "The Lord"
+      },
+      "opts": [
+       {
+        "en": "The Lord"
+       },
+       {
+        "en": "A pet lion"
+       },
+       {
+        "en": "Nobody"
+       }
+      ],
+      "img": "p03"
+     },
+     {
+      "q": {
+       "en": "In Pharaoh’s dream, what did the seven skinny cows do?"
+      },
+      "a": {
+       "en": "They ate the seven fat cows"
+      },
+      "opts": [
+       {
+        "en": "They danced"
+       },
+       {
+        "en": "They ate the seven fat cows"
+       },
+       {
+        "en": "They ran away"
+       }
+      ],
+      "img": "p06"
+     },
+     {
+      "q": {
+       "en": "What job did Pharaoh give Joseph?"
+      },
+      "a": {
+       "en": "Ruler over all Egypt"
+      },
+      "opts": [
+       {
+        "en": "Chief baker"
+       },
+       {
+        "en": "Camel driver"
+       },
+       {
+        "en": "Ruler over all Egypt"
+       }
+      ],
+      "img": "p08"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Joseph in Egypt!"
+    }
+   }
+  },
+  {
+   "id": "ew.bible.joseph-forgives",
+   "type": "bible-book",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "stories"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Bible story already in the live Bible Library (Joseph Forgives His Brothers). Page words and pictures unchanged."
+   },
+   "payload": {
+    "key": "joseph-forgives",
+    "title": {
+     "en": "Joseph Forgives His Brothers"
+    },
+    "dir": "img/bible/joseph-forgives/",
+    "order": 11,
+    "pages": [
+     {
+      "img": "cover",
+      "say": [
+       {
+        "en": "Joseph Forgives His Brothers."
+       },
+       {
+        "en": "An Emmavengers World Story, by Cletus Emmanuel."
+       }
+      ]
+     },
+     {
+      "img": "open",
+      "text": {
+       "en": "God’s Word Says\n“You planned to harm me. But God planned it for good.” — Genesis 50:20"
+      },
+      "say": [
+       {
+        "en": "God's Word says."
+       },
+       {
+        "en": "You planned to harm me. But God planned it for good."
+       },
+       {
+        "en": "Genesis, chapter fifty, verse twenty."
+       }
+      ]
+     },
+     {
+      "img": "p01",
+      "text": {
+       "en": "Just as God had said, seven years of plenty came, and Joseph stored up mountains of grain. Then seven years of hunger began. Soon people everywhere were hungry."
+      },
+      "say": [
+       {
+        "en": "Just as God had said, seven years of plenty came, and Joseph stored up mountains of grain. Then seven years of hunger began. Soon people everywhere were hungry."
+       }
+      ]
+     },
+     {
+      "img": "p02",
+      "text": {
+       "en": "Back in Canaan, Jacob’s family had no food. “Go to Egypt and buy grain,” Jacob told ten of his sons. But he kept Benjamin, the youngest, safe at home."
+      },
+      "say": [
+       {
+        "en": "Back in Canaan, Jacob's family had no food. \"Go to Egypt and buy grain,\" Jacob told ten of his sons. But he kept Benjamin, the youngest, safe at home."
+       }
+      ]
+     },
+     {
+      "img": "p03",
+      "text": {
+       "en": "The brothers bowed low before the ruler of Egypt. They didn’t know it was Joseph! But Joseph knew them. He remembered his dreams. Had his brothers changed?"
+      },
+      "say": [
+       {
+        "en": "The brothers bowed low before the ruler of Egypt. They didn't know it was Joseph! But Joseph knew them. He remembered his dreams. Had his brothers changed?"
+       }
+      ]
+     },
+     {
+      "img": "p04",
+      "text": {
+       "en": "Later, the brothers came back with Benjamin. Joseph tested them. He hid his silver cup in Benjamin’s sack. Then he said, “Benjamin must stay here as my servant!”"
+      },
+      "say": [
+       {
+        "en": "Later, the brothers came back with Benjamin. Joseph tested them. He hid his silver cup in Benjamin's sack. Then he said, \"Benjamin must stay here as my servant!\""
+       }
+      ]
+     },
+     {
+      "img": "p05",
+      "text": {
+       "en": "Judah stepped forward. “Please, let me stay instead of the boy. Losing him would break our father’s heart.” Joseph saw that his brothers had truly changed."
+      },
+      "say": [
+       {
+        "en": "Judah stepped forward. \"Please, let me stay instead of the boy. Losing him would break our father's heart.\" Joseph saw that his brothers had truly changed."
+       }
+      ]
+     },
+     {
+      "img": "p06",
+      "text": {
+       "en": "Joseph couldn’t hold back his tears. “I am Joseph, your brother!” The brothers were terrified. But Joseph said, “Don’t be upset. God sent me here ahead of you to save lives.”"
+      },
+      "say": [
+       {
+        "en": "Joseph couldn't hold back his tears. \"I am Joseph, your brother!\" The brothers were terrified. But Joseph said, \"Don't be upset. God sent me here ahead of you to save lives.\""
+       }
+      ]
+     },
+     {
+      "img": "p07",
+      "text": {
+       "en": "Joseph hugged Benjamin and kissed all his brothers, and they cried together. Then they hurried home to tell Jacob, “Joseph is alive! He is ruler of Egypt!”"
+      },
+      "say": [
+       {
+        "en": "Joseph hugged Benjamin and kissed all his brothers, and they cried together. Then they hurried home to tell Jacob, \"Joseph is alive! He is ruler of Egypt!\""
+       }
+      ]
+     },
+     {
+      "img": "p08",
+      "text": {
+       "en": "Old Jacob came to Egypt and hugged his long-lost son. Later, Joseph told his brothers, “You planned to harm me. But God planned it for good.” He forgave them completely."
+      },
+      "say": [
+       {
+        "en": "Old Jacob came to Egypt and hugged his long-lost son. Later, Joseph told his brothers, \"You planned to harm me. But God planned it for good.\" He forgave them completely."
+       }
+      ]
+     },
+     {
+      "img": "verse",
+      "text": {
+       "en": "Memory Verse\n“Be kind and tender to one another. Forgive one another, just as God forgave you.” — Ephesians 4:32"
+      },
+      "say": [
+       {
+        "en": "Memory verse."
+       },
+       {
+        "en": "Be kind and tender to one another. Forgive one another, just as God forgave you."
+       },
+       {
+        "en": "Ephesians, chapter four, verse thirty-two."
+       }
+      ]
+     },
+     {
+      "img": "prayer",
+      "text": {
+       "en": "Let’s Pray\nDear God, thank You for forgiving me. Help me to forgive others when they hurt me. Thank You that You can turn bad things into good. Amen."
+      },
+      "say": [
+       {
+        "en": "Let's pray."
+       },
+       {
+        "en": "Dear God, thank You for forgiving me."
+       },
+       {
+        "en": "Help me to forgive others when they hurt me."
+       },
+       {
+        "en": "Thank You that You can turn bad things into good. Amen."
+       }
+      ]
+     },
+     {
+      "img": "moral",
+      "text": {
+       "en": "The Moral\nForgive others, even when they hurt you. God can turn bad things into good!"
+      },
+      "say": [
+       {
+        "en": "The moral of the story."
+       },
+       {
+        "en": "Forgive others, even when they hurt you. God can turn bad things into good!"
+       }
+      ]
+     },
+     {
+      "img": "lessons",
+      "text": {
+       "en": "1. God can use even sad things for good.\n2. People can change, so give them a chance.\n3. Forgiving sets your heart free.\n4. Love your family, even after a fight."
+      },
+      "say": [
+       {
+        "en": "Lessons."
+       },
+       {
+        "en": "God can use even sad things for good."
+       },
+       {
+        "en": "People can change, so give them a chance."
+       },
+       {
+        "en": "Forgiving sets your heart free."
+       },
+       {
+        "en": "Love your family, even after a fight."
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     {
+      "q": {
+       "en": "Why did the brothers go to Egypt?"
+      },
+      "a": {
+       "en": "To buy food"
+      },
+      "opts": [
+       {
+        "en": "To buy food"
+       },
+       {
+        "en": "To see the pyramids"
+       },
+       {
+        "en": "To find Joseph"
+       }
+      ],
+      "img": "p02"
+     },
+     {
+      "q": {
+       "en": "Who offered to stay instead of Benjamin?"
+      },
+      "a": {
+       "en": "Judah"
+      },
+      "opts": [
+       {
+        "en": "Pharaoh"
+       },
+       {
+        "en": "Judah"
+       },
+       {
+        "en": "Potiphar"
+       }
+      ],
+      "img": "p05"
+     },
+     {
+      "q": {
+       "en": "What did Joseph do when he saw his brothers had changed?"
+      },
+      "a": {
+       "en": "He forgave them"
+      },
+      "opts": [
+       {
+        "en": "He threw them in prison"
+       },
+       {
+        "en": "He sent them away hungry"
+       },
+       {
+        "en": "He forgave them"
+       }
+      ],
+      "img": "p07"
+     }
+    ],
+    "done": {
+     "en": "Great job! You finished Joseph Forgives His Brothers!"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1943 @@
+{
+ "$schema": "../../schema/v1/source-file.schema.json",
+ "note": "House item list (100 things in four rooms) as a deck. Draft, Stage 5. Live still uses the hard-coded list in index.html.",
+ "records": [
+  {
+   "id": "ew.deck.house",
+   "type": "deck",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": "faith",
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": [
+     "learn",
+     "play"
+    ]
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ]
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 5 (29 Nov 2026): moved out of index.html into the content library so the lists can change without a rebuild. Draft = test site only; the live app keeps the hard-coded lists until Emmanuel approves. English wording is the same as the live lists; no new facts were added. French is not yet in these lists."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "100 house items already in the live Emmavengers House (kitchen, bedroom, bathroom, living room). Pictures: img/fNN.jpg and room prefixes b/, a/, l/."
+   },
+   "payload": {
+    "key": "house",
+    "kind": "house",
+    "items": [
+     {
+      "id": "kitchen-01",
+      "name": {
+       "en": "cup"
+      },
+      "text": {
+       "en": "We use a cup to drink water, milk and juice."
+      },
+      "say": [
+       {
+        "en": "We use a cup to drink water, milk and juice."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to drink water?"
+      },
+      "img": "img/f01.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-02",
+      "name": {
+       "en": "spoon"
+      },
+      "text": {
+       "en": "We use a spoon to eat soup and cereal."
+      },
+      "say": [
+       {
+        "en": "We use a spoon to eat soup and cereal."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to eat soup?"
+      },
+      "img": "img/f02.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-03",
+      "name": {
+       "en": "fork"
+      },
+      "text": {
+       "en": "We use a fork to pick up food and eat it."
+      },
+      "say": [
+       {
+        "en": "We use a fork to pick up food and eat it."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to pick up food?"
+      },
+      "img": "img/f03.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-04",
+      "name": {
+       "en": "plate"
+      },
+      "text": {
+       "en": "We put our food on a plate to eat."
+      },
+      "say": [
+       {
+        "en": "We put our food on a plate to eat."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we put food on?"
+      },
+      "img": "img/f04.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-05",
+      "name": {
+       "en": "bowl"
+      },
+      "text": {
+       "en": "We use a bowl for soup, rice or cereal."
+      },
+      "say": [
+       {
+        "en": "We use a bowl for soup, rice or cereal."
+       }
+      ],
+      "ask": {
+       "en": "Which one is for soup or cereal?"
+      },
+      "img": "img/f05.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-06",
+      "name": {
+       "en": "knife"
+      },
+      "text": {
+       "en": "We use a knife to cut bread and food."
+      },
+      "say": [
+       {
+        "en": "We use a knife to cut bread and food."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to cut food?"
+      },
+      "img": "img/f06.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-07",
+      "name": {
+       "en": "pot"
+      },
+      "text": {
+       "en": "We use a pot to cook soup and stew."
+      },
+      "say": [
+       {
+        "en": "We use a pot to cook soup and stew."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to cook soup?"
+      },
+      "img": "img/f07.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-08",
+      "name": {
+       "en": "frying pan"
+      },
+      "text": {
+       "en": "We use a frying pan to fry eggs."
+      },
+      "say": [
+       {
+        "en": "We use a frying pan to fry eggs."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to fry eggs?"
+      },
+      "img": "img/f08.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-09",
+      "name": {
+       "en": "kettle"
+      },
+      "text": {
+       "en": "We use a kettle to boil water."
+      },
+      "say": [
+       {
+        "en": "We use a kettle to boil water."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to boil water?"
+      },
+      "img": "img/f09.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-10",
+      "name": {
+       "en": "fridge"
+      },
+      "text": {
+       "en": "A fridge keeps food cold and fresh."
+      },
+      "say": [
+       {
+        "en": "A fridge keeps food cold and fresh."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps food cold?"
+      },
+      "img": "img/f10.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-11",
+      "name": {
+       "en": "stove"
+      },
+      "text": {
+       "en": "We cook food on top of the stove."
+      },
+      "say": [
+       {
+        "en": "We cook food on top of the stove."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we cook food on?"
+      },
+      "img": "img/f11.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-12",
+      "name": {
+       "en": "microwave"
+      },
+      "text": {
+       "en": "A microwave heats up food fast."
+      },
+      "say": [
+       {
+        "en": "A microwave heats up food fast."
+       }
+      ],
+      "ask": {
+       "en": "Which one heats food fast?"
+      },
+      "img": "img/f12.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-13",
+      "name": {
+       "en": "sink"
+      },
+      "text": {
+       "en": "We wash dishes and hands in the sink."
+      },
+      "say": [
+       {
+        "en": "We wash dishes and hands in the sink."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we wash dishes in?"
+      },
+      "img": "img/f13.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-14",
+      "name": {
+       "en": "blender"
+      },
+      "text": {
+       "en": "A blender mixes fruit into smoothies."
+      },
+      "say": [
+       {
+        "en": "A blender mixes fruit into smoothies."
+       }
+      ],
+      "ask": {
+       "en": "Which one mixes fruit into smoothies?"
+      },
+      "img": "img/f14.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-15",
+      "name": {
+       "en": "toaster"
+      },
+      "text": {
+       "en": "A toaster makes bread crispy and warm."
+      },
+      "say": [
+       {
+        "en": "A toaster makes bread crispy and warm."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes bread crispy?"
+      },
+      "img": "img/f15.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-16",
+      "name": {
+       "en": "jug"
+      },
+      "text": {
+       "en": "A jug holds juice or water to pour."
+      },
+      "say": [
+       {
+        "en": "A jug holds juice or water to pour."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds juice to pour?"
+      },
+      "img": "img/f16.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-17",
+      "name": {
+       "en": "ladle"
+      },
+      "text": {
+       "en": "We use a ladle to scoop soup."
+      },
+      "say": [
+       {
+        "en": "We use a ladle to scoop soup."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to scoop soup?"
+      },
+      "img": "img/f17.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-18",
+      "name": {
+       "en": "whisk"
+      },
+      "text": {
+       "en": "We use a whisk to mix eggs fast."
+      },
+      "say": [
+       {
+        "en": "We use a whisk to mix eggs fast."
+       }
+      ],
+      "ask": {
+       "en": "Which one mixes eggs fast?"
+      },
+      "img": "img/f18.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-19",
+      "name": {
+       "en": "rolling pin"
+      },
+      "text": {
+       "en": "We use a rolling pin to flatten dough."
+      },
+      "say": [
+       {
+        "en": "We use a rolling pin to flatten dough."
+       }
+      ],
+      "ask": {
+       "en": "Which one flattens dough?"
+      },
+      "img": "img/f19.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-20",
+      "name": {
+       "en": "cutting board"
+      },
+      "text": {
+       "en": "We cut fruit and vegetables on a cutting board."
+      },
+      "say": [
+       {
+        "en": "We cut fruit and vegetables on a cutting board."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we cut fruit on?"
+      },
+      "img": "img/f20.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-21",
+      "name": {
+       "en": "oven mitt"
+      },
+      "text": {
+       "en": "An oven mitt keeps our hands safe from hot pans."
+      },
+      "say": [
+       {
+        "en": "An oven mitt keeps our hands safe from hot pans."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps hands safe from hot pans?"
+      },
+      "img": "img/f21.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-22",
+      "name": {
+       "en": "apron"
+      },
+      "text": {
+       "en": "An apron keeps our clothes clean when we cook."
+      },
+      "say": [
+       {
+        "en": "An apron keeps our clothes clean when we cook."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps clothes clean when we cook?"
+      },
+      "img": "img/f22.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-23",
+      "name": {
+       "en": "tray"
+      },
+      "text": {
+       "en": "We use a tray to carry food and drinks."
+      },
+      "say": [
+       {
+        "en": "We use a tray to carry food and drinks."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use to carry food?"
+      },
+      "img": "img/f23.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-24",
+      "name": {
+       "en": "dish rack"
+      },
+      "text": {
+       "en": "A dish rack holds clean dishes to dry."
+      },
+      "say": [
+       {
+        "en": "A dish rack holds clean dishes to dry."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds clean dishes to dry?"
+      },
+      "img": "img/f24.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "kitchen-25",
+      "name": {
+       "en": "grater"
+      },
+      "text": {
+       "en": "A grater makes cheese and carrots into tiny pieces."
+      },
+      "say": [
+       {
+        "en": "A grater makes cheese and carrots into tiny pieces."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes cheese into tiny pieces?"
+      },
+      "img": "img/f25.jpg",
+      "room": "kitchen"
+     },
+     {
+      "id": "bedroom-01",
+      "name": {
+       "en": "bed"
+      },
+      "text": {
+       "en": "We sleep on a bed at night."
+      },
+      "say": [
+       {
+        "en": "We sleep on a bed at night."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we sleep on?"
+      },
+      "img": "img/b/f01.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-02",
+      "name": {
+       "en": "pillow"
+      },
+      "text": {
+       "en": "We rest our head on a pillow."
+      },
+      "say": [
+       {
+        "en": "We rest our head on a pillow."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we rest our head on?"
+      },
+      "img": "img/b/f02.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-03",
+      "name": {
+       "en": "blanket"
+      },
+      "text": {
+       "en": "A blanket keeps us warm in bed."
+      },
+      "say": [
+       {
+        "en": "A blanket keeps us warm in bed."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps us warm in bed?"
+      },
+      "img": "img/b/f03.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-04",
+      "name": {
+       "en": "lamp"
+      },
+      "text": {
+       "en": "A lamp gives us light to see."
+      },
+      "say": [
+       {
+        "en": "A lamp gives us light to see."
+       }
+      ],
+      "ask": {
+       "en": "Which one gives us light?"
+      },
+      "img": "img/b/f04.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-05",
+      "name": {
+       "en": "wardrobe"
+      },
+      "text": {
+       "en": "A wardrobe holds our clothes."
+      },
+      "say": [
+       {
+        "en": "A wardrobe holds our clothes."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds our clothes?"
+      },
+      "img": "img/b/f05.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-06",
+      "name": {
+       "en": "dresser"
+      },
+      "text": {
+       "en": "A dresser stores shirts and socks."
+      },
+      "say": [
+       {
+        "en": "A dresser stores shirts and socks."
+       }
+      ],
+      "ask": {
+       "en": "Which one stores shirts and socks?"
+      },
+      "img": "img/b/f06.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-07",
+      "name": {
+       "en": "mirror"
+      },
+      "text": {
+       "en": "We look in a mirror to see ourselves."
+      },
+      "say": [
+       {
+        "en": "We look in a mirror to see ourselves."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we look in to see ourselves?"
+      },
+      "img": "img/b/f07.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-08",
+      "name": {
+       "en": "alarm clock"
+      },
+      "text": {
+       "en": "An alarm clock wakes us up."
+      },
+      "say": [
+       {
+        "en": "An alarm clock wakes us up."
+       }
+      ],
+      "ask": {
+       "en": "Which one wakes us up?"
+      },
+      "img": "img/b/f08.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-09",
+      "name": {
+       "en": "teddy bear"
+      },
+      "text": {
+       "en": "A teddy bear is soft to cuddle."
+      },
+      "say": [
+       {
+        "en": "A teddy bear is soft to cuddle."
+       }
+      ],
+      "ask": {
+       "en": "Which one is soft to cuddle?"
+      },
+      "img": "img/b/f09.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-10",
+      "name": {
+       "en": "nightstand"
+      },
+      "text": {
+       "en": "A nightstand holds a lamp and books."
+      },
+      "say": [
+       {
+        "en": "A nightstand holds a lamp and books."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds a lamp and books?"
+      },
+      "img": "img/b/f10.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-11",
+      "name": {
+       "en": "curtain"
+      },
+      "text": {
+       "en": "Curtains cover the window."
+      },
+      "say": [
+       {
+        "en": "Curtains cover the window."
+       }
+      ],
+      "ask": {
+       "en": "Which one covers the window?"
+      },
+      "img": "img/b/f11.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-12",
+      "name": {
+       "en": "rug"
+      },
+      "text": {
+       "en": "A rug softens the floor."
+      },
+      "say": [
+       {
+        "en": "A rug softens the floor."
+       }
+      ],
+      "ask": {
+       "en": "Which one softens the floor?"
+      },
+      "img": "img/b/f12.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-13",
+      "name": {
+       "en": "hanger"
+      },
+      "text": {
+       "en": "A hanger holds clothes up."
+      },
+      "say": [
+       {
+        "en": "A hanger holds clothes up."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds clothes up?"
+      },
+      "img": "img/b/f13.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-14",
+      "name": {
+       "en": "pajamas"
+      },
+      "text": {
+       "en": "We wear pajamas to sleep."
+      },
+      "say": [
+       {
+        "en": "We wear pajamas to sleep."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we wear to sleep?"
+      },
+      "img": "img/b/f14.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-15",
+      "name": {
+       "en": "slippers"
+      },
+      "text": {
+       "en": "Slippers keep our feet warm."
+      },
+      "say": [
+       {
+        "en": "Slippers keep our feet warm."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps our feet warm?"
+      },
+      "img": "img/b/f15.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-16",
+      "name": {
+       "en": "quilt"
+      },
+      "text": {
+       "en": "A quilt covers the bed."
+      },
+      "say": [
+       {
+        "en": "A quilt covers the bed."
+       }
+      ],
+      "ask": {
+       "en": "Which one covers the bed?"
+      },
+      "img": "img/b/f16.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-17",
+      "name": {
+       "en": "photo frame"
+      },
+      "text": {
+       "en": "A photo frame shows our pictures."
+      },
+      "say": [
+       {
+        "en": "A photo frame shows our pictures."
+       }
+      ],
+      "ask": {
+       "en": "Which one shows our pictures?"
+      },
+      "img": "img/b/f17.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-18",
+      "name": {
+       "en": "toy box"
+      },
+      "text": {
+       "en": "A toy box keeps toys tidy."
+      },
+      "say": [
+       {
+        "en": "A toy box keeps toys tidy."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps toys tidy?"
+      },
+      "img": "img/b/f18.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-19",
+      "name": {
+       "en": "desk"
+      },
+      "text": {
+       "en": "We sit at a desk to draw and write."
+      },
+      "say": [
+       {
+        "en": "We sit at a desk to draw and write."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we sit at to draw?"
+      },
+      "img": "img/b/f19.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-20",
+      "name": {
+       "en": "chair"
+      },
+      "text": {
+       "en": "We sit on a chair."
+      },
+      "say": [
+       {
+        "en": "We sit on a chair."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we sit on?"
+      },
+      "img": "img/b/f20.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-21",
+      "name": {
+       "en": "drawer"
+      },
+      "text": {
+       "en": "A drawer stores our things."
+      },
+      "say": [
+       {
+        "en": "A drawer stores our things."
+       }
+      ],
+      "ask": {
+       "en": "Which one stores our things?"
+      },
+      "img": "img/b/f21.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-22",
+      "name": {
+       "en": "mattress"
+      },
+      "text": {
+       "en": "A mattress makes the bed soft."
+      },
+      "say": [
+       {
+        "en": "A mattress makes the bed soft."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes the bed soft?"
+      },
+      "img": "img/b/f22.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-23",
+      "name": {
+       "en": "crib"
+      },
+      "text": {
+       "en": "A crib is a safe bed for a baby."
+      },
+      "say": [
+       {
+        "en": "A crib is a safe bed for a baby."
+       }
+      ],
+      "ask": {
+       "en": "Which one is a safe bed for a baby?"
+      },
+      "img": "img/b/f23.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-24",
+      "name": {
+       "en": "clock"
+      },
+      "text": {
+       "en": "A clock tells us the time."
+      },
+      "say": [
+       {
+        "en": "A clock tells us the time."
+       }
+      ],
+      "ask": {
+       "en": "Which one tells us the time?"
+      },
+      "img": "img/b/f24.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bedroom-25",
+      "name": {
+       "en": "fan"
+      },
+      "text": {
+       "en": "A fan keeps us cool."
+      },
+      "say": [
+       {
+        "en": "A fan keeps us cool."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps us cool?"
+      },
+      "img": "img/b/f25.jpg",
+      "room": "bedroom"
+     },
+     {
+      "id": "bathroom-01",
+      "name": {
+       "en": "toothbrush"
+      },
+      "text": {
+       "en": "We brush our teeth with a toothbrush."
+      },
+      "say": [
+       {
+        "en": "We brush our teeth with a toothbrush."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we brush our teeth with?"
+      },
+      "img": "img/a/f01.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-02",
+      "name": {
+       "en": "toothpaste"
+      },
+      "text": {
+       "en": "Toothpaste helps clean our teeth."
+      },
+      "say": [
+       {
+        "en": "Toothpaste helps clean our teeth."
+       }
+      ],
+      "ask": {
+       "en": "Which one helps clean our teeth?"
+      },
+      "img": "img/a/f02.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-03",
+      "name": {
+       "en": "soap"
+      },
+      "text": {
+       "en": "Soap washes dirt off our hands."
+      },
+      "say": [
+       {
+        "en": "Soap washes dirt off our hands."
+       }
+      ],
+      "ask": {
+       "en": "Which one washes dirt off our hands?"
+      },
+      "img": "img/a/f03.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-04",
+      "name": {
+       "en": "towel"
+      },
+      "text": {
+       "en": "A towel dries our wet skin."
+      },
+      "say": [
+       {
+        "en": "A towel dries our wet skin."
+       }
+      ],
+      "ask": {
+       "en": "Which one dries our wet skin?"
+      },
+      "img": "img/a/f04.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-05",
+      "name": {
+       "en": "bathtub"
+      },
+      "text": {
+       "en": "We take a bath in the bathtub."
+      },
+      "say": [
+       {
+        "en": "We take a bath in the bathtub."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we take a bath in?"
+      },
+      "img": "img/a/f05.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-06",
+      "name": {
+       "en": "shower"
+      },
+      "text": {
+       "en": "We wash under the shower."
+      },
+      "say": [
+       {
+        "en": "We wash under the shower."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we wash under?"
+      },
+      "img": "img/a/f06.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-07",
+      "name": {
+       "en": "toilet"
+      },
+      "text": {
+       "en": "We use the toilet in the bathroom."
+      },
+      "say": [
+       {
+        "en": "We use the toilet in the bathroom."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we use in the bathroom?"
+      },
+      "img": "img/a/f07.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-08",
+      "name": {
+       "en": "shampoo"
+      },
+      "text": {
+       "en": "Shampoo washes our hair clean."
+      },
+      "say": [
+       {
+        "en": "Shampoo washes our hair clean."
+       }
+      ],
+      "ask": {
+       "en": "Which one washes our hair clean?"
+      },
+      "img": "img/a/f08.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-09",
+      "name": {
+       "en": "hairbrush"
+      },
+      "text": {
+       "en": "A hairbrush makes our hair neat."
+      },
+      "say": [
+       {
+        "en": "A hairbrush makes our hair neat."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes our hair neat?"
+      },
+      "img": "img/a/f09.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-10",
+      "name": {
+       "en": "washcloth"
+      },
+      "text": {
+       "en": "A washcloth cleans our face."
+      },
+      "say": [
+       {
+        "en": "A washcloth cleans our face."
+       }
+      ],
+      "ask": {
+       "en": "Which one cleans our face?"
+      },
+      "img": "img/a/f10.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-11",
+      "name": {
+       "en": "rubber duck"
+      },
+      "text": {
+       "en": "A rubber duck is a fun bath toy."
+      },
+      "say": [
+       {
+        "en": "A rubber duck is a fun bath toy."
+       }
+      ],
+      "ask": {
+       "en": "Which one is a fun bath toy?"
+      },
+      "img": "img/a/f11.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-12",
+      "name": {
+       "en": "toilet paper"
+      },
+      "text": {
+       "en": "Toilet paper keeps us clean."
+      },
+      "say": [
+       {
+        "en": "Toilet paper keeps us clean."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps us clean after the toilet?"
+      },
+      "img": "img/a/f12.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-13",
+      "name": {
+       "en": "bath mat"
+      },
+      "text": {
+       "en": "A bath mat stops us from slipping."
+      },
+      "say": [
+       {
+        "en": "A bath mat stops us from slipping."
+       }
+      ],
+      "ask": {
+       "en": "Which one stops us from slipping?"
+      },
+      "img": "img/a/f13.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-14",
+      "name": {
+       "en": "comb"
+      },
+      "text": {
+       "en": "A comb smooths our hair."
+      },
+      "say": [
+       {
+        "en": "A comb smooths our hair."
+       }
+      ],
+      "ask": {
+       "en": "Which one smooths our hair?"
+      },
+      "img": "img/a/f14.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-15",
+      "name": {
+       "en": "bathrobe"
+      },
+      "text": {
+       "en": "A bathrobe keeps us warm after a bath."
+      },
+      "say": [
+       {
+        "en": "A bathrobe keeps us warm after a bath."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps us warm after a bath?"
+      },
+      "img": "img/a/f15.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-16",
+      "name": {
+       "en": "nail clippers"
+      },
+      "text": {
+       "en": "Nail clippers trim our nails."
+      },
+      "say": [
+       {
+        "en": "Nail clippers trim our nails."
+       }
+      ],
+      "ask": {
+       "en": "Which one trims our nails?"
+      },
+      "img": "img/a/f16.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-17",
+      "name": {
+       "en": "dental floss"
+      },
+      "text": {
+       "en": "Dental floss cleans between our teeth."
+      },
+      "say": [
+       {
+        "en": "Dental floss cleans between our teeth."
+       }
+      ],
+      "ask": {
+       "en": "Which one cleans between our teeth?"
+      },
+      "img": "img/a/f17.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-18",
+      "name": {
+       "en": "bubble bath"
+      },
+      "text": {
+       "en": "Bubble bath makes fun bubbles."
+      },
+      "say": [
+       {
+        "en": "Bubble bath makes fun bubbles."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes fun bubbles?"
+      },
+      "img": "img/a/f18.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-19",
+      "name": {
+       "en": "lotion"
+      },
+      "text": {
+       "en": "Lotion softens dry skin."
+      },
+      "say": [
+       {
+        "en": "Lotion softens dry skin."
+       }
+      ],
+      "ask": {
+       "en": "Which one softens dry skin?"
+      },
+      "img": "img/a/f19.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-20",
+      "name": {
+       "en": "faucet"
+      },
+      "text": {
+       "en": "A faucet turns the water on and off."
+      },
+      "say": [
+       {
+        "en": "A faucet turns the water on and off."
+       }
+      ],
+      "ask": {
+       "en": "Which one turns the water on and off?"
+      },
+      "img": "img/a/f20.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-21",
+      "name": {
+       "en": "sponge"
+      },
+      "text": {
+       "en": "A sponge helps wash our body."
+      },
+      "say": [
+       {
+        "en": "A sponge helps wash our body."
+       }
+      ],
+      "ask": {
+       "en": "Which one helps wash our body?"
+      },
+      "img": "img/a/f21.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-22",
+      "name": {
+       "en": "plunger"
+      },
+      "text": {
+       "en": "A plunger clears a clogged drain."
+      },
+      "say": [
+       {
+        "en": "A plunger clears a clogged drain."
+       }
+      ],
+      "ask": {
+       "en": "Which one clears a clogged drain?"
+      },
+      "img": "img/a/f22.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-23",
+      "name": {
+       "en": "tissue"
+      },
+      "text": {
+       "en": "Tissues wipe our nose."
+      },
+      "say": [
+       {
+        "en": "Tissues wipe our nose."
+       }
+      ],
+      "ask": {
+       "en": "Which one wipes our nose?"
+      },
+      "img": "img/a/f23.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-24",
+      "name": {
+       "en": "laundry basket"
+      },
+      "text": {
+       "en": "A laundry basket holds dirty clothes."
+      },
+      "say": [
+       {
+        "en": "A laundry basket holds dirty clothes."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds dirty clothes?"
+      },
+      "img": "img/a/f24.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "bathroom-25",
+      "name": {
+       "en": "mouthwash"
+      },
+      "text": {
+       "en": "Mouthwash rinses our mouth clean."
+      },
+      "say": [
+       {
+        "en": "Mouthwash rinses our mouth clean."
+       }
+      ],
+      "ask": {
+       "en": "Which one rinses our mouth clean?"
+      },
+      "img": "img/a/f25.jpg",
+      "room": "bathroom"
+     },
+     {
+      "id": "living-room-01",
+      "name": {
+       "en": "sofa"
+      },
+      "text": {
+       "en": "We sit on a sofa to rest."
+      },
+      "say": [
+       {
+        "en": "We sit on a sofa to rest."
+       }
+      ],
+      "ask": {
+       "en": "Which one do we sit on to rest?"
+      },
+      "img": "img/l/f01.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-02",
+      "name": {
+       "en": "TV"
+      },
+      "text": {
+       "en": "A TV shows cartoons and movies."
+      },
+      "say": [
+       {
+        "en": "A TV shows cartoons and movies."
+       }
+      ],
+      "ask": {
+       "en": "Which one shows cartoons and movies?"
+      },
+      "img": "img/l/f02.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-03",
+      "name": {
+       "en": "remote"
+      },
+      "text": {
+       "en": "A remote changes the TV channel."
+      },
+      "say": [
+       {
+        "en": "A remote changes the TV channel."
+       }
+      ],
+      "ask": {
+       "en": "Which one changes the TV channel?"
+      },
+      "img": "img/l/f03.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-04",
+      "name": {
+       "en": "coffee table"
+      },
+      "text": {
+       "en": "A coffee table holds drinks and books."
+      },
+      "say": [
+       {
+        "en": "A coffee table holds drinks and books."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds drinks and books?"
+      },
+      "img": "img/l/f04.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-05",
+      "name": {
+       "en": "armchair"
+      },
+      "text": {
+       "en": "We sit in a soft armchair."
+      },
+      "say": [
+       {
+        "en": "We sit in a soft armchair."
+       }
+      ],
+      "ask": {
+       "en": "Which one is a soft chair to sit in?"
+      },
+      "img": "img/l/f05.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-06",
+      "name": {
+       "en": "cushion"
+      },
+      "text": {
+       "en": "A cushion makes sitting soft."
+      },
+      "say": [
+       {
+        "en": "A cushion makes sitting soft."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes sitting soft?"
+      },
+      "img": "img/l/f06.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-07",
+      "name": {
+       "en": "bookshelf"
+      },
+      "text": {
+       "en": "A bookshelf holds our books."
+      },
+      "say": [
+       {
+        "en": "A bookshelf holds our books."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds our books?"
+      },
+      "img": "img/l/f07.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-08",
+      "name": {
+       "en": "floor lamp"
+      },
+      "text": {
+       "en": "A floor lamp lights the room."
+      },
+      "say": [
+       {
+        "en": "A floor lamp lights the room."
+       }
+      ],
+      "ask": {
+       "en": "Which one lights the room from the floor?"
+      },
+      "img": "img/l/f08.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-09",
+      "name": {
+       "en": "fireplace"
+      },
+      "text": {
+       "en": "A fireplace keeps the room warm."
+      },
+      "say": [
+       {
+        "en": "A fireplace keeps the room warm."
+       }
+      ],
+      "ask": {
+       "en": "Which one keeps the room warm?"
+      },
+      "img": "img/l/f09.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-10",
+      "name": {
+       "en": "speaker"
+      },
+      "text": {
+       "en": "A speaker plays music out loud."
+      },
+      "say": [
+       {
+        "en": "A speaker plays music out loud."
+       }
+      ],
+      "ask": {
+       "en": "Which one plays music out loud?"
+      },
+      "img": "img/l/f10.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-11",
+      "name": {
+       "en": "vase"
+      },
+      "text": {
+       "en": "A vase holds pretty flowers."
+      },
+      "say": [
+       {
+        "en": "A vase holds pretty flowers."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds pretty flowers?"
+      },
+      "img": "img/l/f11.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-12",
+      "name": {
+       "en": "ottoman"
+      },
+      "text": {
+       "en": "An ottoman is a soft footrest."
+      },
+      "say": [
+       {
+        "en": "An ottoman is a soft footrest."
+       }
+      ],
+      "ask": {
+       "en": "Which one is a soft footrest?"
+      },
+      "img": "img/l/f12.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-13",
+      "name": {
+       "en": "plant"
+      },
+      "text": {
+       "en": "A plant makes the room fresh."
+      },
+      "say": [
+       {
+        "en": "A plant makes the room fresh."
+       }
+      ],
+      "ask": {
+       "en": "Which one makes the room fresh?"
+      },
+      "img": "img/l/f13.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-14",
+      "name": {
+       "en": "chandelier"
+      },
+      "text": {
+       "en": "A chandelier lights the ceiling."
+      },
+      "say": [
+       {
+        "en": "A chandelier lights the ceiling."
+       }
+      ],
+      "ask": {
+       "en": "Which one lights the ceiling?"
+      },
+      "img": "img/l/f14.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-15",
+      "name": {
+       "en": "board game"
+      },
+      "text": {
+       "en": "A board game is fun to play together."
+      },
+      "say": [
+       {
+        "en": "A board game is fun to play together."
+       }
+      ],
+      "ask": {
+       "en": "Which one is fun to play together?"
+      },
+      "img": "img/l/f15.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-16",
+      "name": {
+       "en": "magazine"
+      },
+      "text": {
+       "en": "A magazine has stories and pictures."
+      },
+      "say": [
+       {
+        "en": "A magazine has stories and pictures."
+       }
+      ],
+      "ask": {
+       "en": "Which one has stories and pictures?"
+      },
+      "img": "img/l/f16.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-17",
+      "name": {
+       "en": "coat rack"
+      },
+      "text": {
+       "en": "A coat rack holds coats and hats."
+      },
+      "say": [
+       {
+        "en": "A coat rack holds coats and hats."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds coats and hats?"
+      },
+      "img": "img/l/f17.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-18",
+      "name": {
+       "en": "window"
+      },
+      "text": {
+       "en": "A window lets in light and air."
+      },
+      "say": [
+       {
+        "en": "A window lets in light and air."
+       }
+      ],
+      "ask": {
+       "en": "Which one lets in light and air?"
+      },
+      "img": "img/l/f18.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-19",
+      "name": {
+       "en": "door"
+      },
+      "text": {
+       "en": "A door opens and closes a room."
+      },
+      "say": [
+       {
+        "en": "A door opens and closes a room."
+       }
+      ],
+      "ask": {
+       "en": "Which one opens and closes a room?"
+      },
+      "img": "img/l/f19.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-20",
+      "name": {
+       "en": "throw pillow"
+      },
+      "text": {
+       "en": "A throw pillow decorates the sofa."
+      },
+      "say": [
+       {
+        "en": "A throw pillow decorates the sofa."
+       }
+      ],
+      "ask": {
+       "en": "Which one decorates the sofa?"
+      },
+      "img": "img/l/f20.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-21",
+      "name": {
+       "en": "side table"
+      },
+      "text": {
+       "en": "A side table holds a lamp or drink."
+      },
+      "say": [
+       {
+        "en": "A side table holds a lamp or drink."
+       }
+      ],
+      "ask": {
+       "en": "Which one holds a lamp or drink?"
+      },
+      "img": "img/l/f21.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-22",
+      "name": {
+       "en": "ceiling fan"
+      },
+      "text": {
+       "en": "A ceiling fan cools the room."
+      },
+      "say": [
+       {
+        "en": "A ceiling fan cools the room."
+       }
+      ],
+      "ask": {
+       "en": "Which one cools the room from above?"
+      },
+      "img": "img/l/f22.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-23",
+      "name": {
+       "en": "picture"
+      },
+      "text": {
+       "en": "A picture hangs on the wall."
+      },
+      "say": [
+       {
+        "en": "A picture hangs on the wall."
+       }
+      ],
+      "ask": {
+       "en": "Which one hangs on the wall?"
+      },
+      "img": "img/l/f23.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-24",
+      "name": {
+       "en": "blinds"
+      },
+      "text": {
+       "en": "Blinds cover the window."
+      },
+      "say": [
+       {
+        "en": "Blinds cover the window."
+       }
+      ],
+      "ask": {
+       "en": "Which one covers the window?"
+      },
+      "img": "img/l/f24.jpg",
+      "room": "living room"
+     },
+     {
+      "id": "living-room-25",
+      "name": {
+       "en": "stool"
+      },
+      "text": {
+       "en": "We sit on a stool."
+      },
+      "say": [
+       {
+        "en": "We sit on a stool."
+       }
+      ],
+      "ask": {
+       "en": "Which one is a stool to sit on?"
+      },
+      "img": "img/l/f25.jpg",
+      "room": "living room"
+     }
+    ]
+   }
+  }
+ ]
+}

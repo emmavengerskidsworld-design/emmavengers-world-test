@@ -59,7 +59,7 @@ TYPE_PREFIX = {'world': ['world'], 'land': ['land'], 'deck': ['deck'], 'library'
                'source': ['source'], 'lesson': ['lesson'], 'learn-card': ['card'], 'activity': ['activity'],
                'quiz-bank': ['quizbank'], 'quiz-item': ['quiz'], 'story': ['story'], 'line': ['line'], 'media': ['media'],
                'mission': ['mission'], 'together': ['together'], 'settings': ['settings'], 'quiz-rules': ['quizrules'],
-               'search-rules': ['searchrules'], 'experience': ['experience']}
+               'search-rules': ['searchrules'], 'experience': ['experience'], 'bible-book': ['bible'], 'routine': ['routine']}
 # (record type, path regex) -> required target type(s). Paths use the walk() notation below.
 REF_TYPES = [
     ('*', r'^tags\.topics\[\d+\]$', {'country', 'topic'}),
@@ -461,6 +461,50 @@ class Validator:
             if not p.get('sourcePassages'): self.add('error', 'faith', w, 'a Bible retelling must name its passages (sourcePassages)')
             if 'bible-retelling' not in r['tags'].get('sensitivity', []): self.add('error', 'faith', w, 'a Bible retelling must carry sensitivity bible-retelling')
 
+    def type_bible_book(self, rid, r, w):
+        """Each book is one record; page pictures live in payload.dir as <stem>.jpg (same as bImg() in the app)."""
+        p, root = r['payload'], self.S.root
+        if p.get('order') is not None:
+            if p['order'] in getattr(self, '_bible_orders', set()):
+                self.add('error', 'duplicate-key', w, f'order {p["order"]} is used on another bible-book')
+            self._bible_orders = getattr(self, '_bible_orders', set()) | {p['order']}
+        for i, pg in enumerate(p['pages']):
+            path = p['dir'] + pg['img'] + '.jpg'
+            if not os.path.isfile(os.path.join(root, path)):
+                self.add('error', 'asset', w, f'page {i} picture missing: {path}')
+        thumb = p['dir'] + 'thumb.jpg'
+        if not os.path.isfile(os.path.join(root, thumb)):
+            self.add('warn', 'asset', w, f'shelf thumb missing: {thumb}')
+        for i, q in enumerate(p.get('quiz') or []):
+            path = p['dir'] + q['img'] + '.jpg'
+            if not os.path.isfile(os.path.join(root, path)):
+                self.add('error', 'asset', w, f'quiz {i} picture missing: {path}')
+            opts = q.get('opts') or []
+            def loc(x):
+                return x.get('en') if isinstance(x, dict) else x
+            ans = loc(q.get('a'))
+            if ans not in [loc(o) for o in opts]:
+                self.add('error', 'schema', w, f'quiz {i} answer is not one of the options')
+
+    def type_routine(self, rid, r, w):
+        p, root = r['payload'], self.S.root
+        seen = set()
+        for st in p['steps']:
+            if st['id'] in seen:
+                self.add('error', 'duplicate-key', w, f'step {st["id"]} twice')
+            seen.add(st['id'])
+            for field, name in (('img', 'picture'), ('img2', 'second picture')):
+                fn = st.get(field)
+                if not fn:
+                    continue
+                path = p['imgBase'] + fn
+                if not os.path.isfile(os.path.join(root, path)):
+                    self.add('error', 'asset', w, f'step {st["id"]} {name} missing: {path}')
+            for k in [st['ok'], *st['distract']]:
+                path = p['imgBase'] + 'opts/' + k + '.jpg'
+                if not os.path.isfile(os.path.join(root, path)):
+                    self.add('error', 'asset', w, f'step {st["id"]} choice picture missing: {path}')
+
     def type_media(self, rid, r, w):
         if r['payload']['kind'] not in self.cap.get('mediaKinds', []):
             self.add('error', 'capability', w, f'media kind {r["payload"]["kind"]} unknown')
@@ -741,7 +785,10 @@ class Validator:
             for path, v in walk(r['payload'], 'payload'):
                 if not isinstance(v, str): continue
                 if re.match(r'^(img|voice|icons|fonts)/', v):
-                    if not os.path.isfile(os.path.join(root, v)):
+                    if v.endswith('/'):
+                        if not os.path.isdir(os.path.join(root, v)):
+                            self.add('error', 'missing-file', w, f'{path}: folder {v} does not exist')
+                    elif not os.path.isfile(os.path.join(root, v)):
                         self.add('error', 'missing-file', w, f'{path}: file {v} does not exist')
                     elif not any(v.startswith(x['prefix']) for x in rules):
                         self.add('error', 'rights', w, f'{path}: no rights rule covers {v} (content/src/rights.json)')
@@ -765,6 +812,7 @@ class Validator:
                 for t, lg in legacy.quiz_spoken(recs, ch): got.setdefault(t, ('core', lg))
                 for t, lg in legacy.search_spoken(recs, L, ch, seen, lcfg.get('sourceLocale', 'en')): got.setdefault(t, ('core', lg))
                 for t, lg in legacy.experience_spoken(recs, ch): got.setdefault(t, ('core', lg))
+                for t, lg in legacy.faith_spoken(recs, ch): got.setdefault(t, ('core', lg))
                 self.check_search_titles(recs, L, ch, lang)
                 uic = legacy.ui_strings(recs) if 'ew.ui.country-player' in recs else None
                 for r in recs.values():

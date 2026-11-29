@@ -6,6 +6,10 @@
   {"prefix": "img/world/guides/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Ari and Ezra concept-art crops (placeholder until final character art)."},
   {"prefix": "img/bible/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Bible Library illustrations made for Emmavengers."},
   {"prefix": "img/morning/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Mia's Day illustrations made for Emmavengers."},
+  {"prefix": "img/a/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Emmavengers House bathroom item photos already used in the live House game."},
+  {"prefix": "img/b/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Emmavengers House bedroom item photos already used in the live House game."},
+  {"prefix": "img/l/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Emmavengers House living-room item photos already used in the live House game."},
+  {"prefix": "img/f", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "owned", "credit": "Emmavengers House kitchen item photos (img/f01.jpg-f25.jpg) already used in the live House game."},
   {"prefix": "voice/", "owner": "Emmavengers / Emmanuel CLETUS", "licence": "generated", "credit": "Computer voice clips made with Kokoro TTS (Apache-2.0 model). Not human recordings."}
  ]
 }

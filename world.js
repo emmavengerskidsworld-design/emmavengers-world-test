@@ -236,6 +236,33 @@ function home6(W){const bg=m2(W.bg2,'');const S=LANDS.lands.find(l=>l.type==='li
 let studyFrom=null;
 const HOUSE_ALL=()=>[...ITEMS,...BEDROOM_ITEMS,...BATHROOM_ITEMS,...LIVING_ITEMS];
 const ROOM_NAME={kitchen:'Kitchen',bedroom:'Bedroom',bathroom:'Bathroom','living room':'Living Room'};
+/* Stage 5: when the draft library records are on this channel, use them; otherwise keep the hard-coded lists (live). */
+function hydrateModulesFromLib(){
+  if(!LANDS) return;
+  const H=LANDS.decks&&LANDS.decks.house;
+  if(H&&H.items&&H.items.length){
+    const bucket={kitchen:[],bedroom:[],bathroom:[],'living room':[]};
+    for(const it of H.items){
+      const parts=String(it.id||'').split('-');
+      const short=(parts.length>1?parts[parts.length-1]:String(it.id||'')).padStart(2,'0');
+      const img=it.img||'';
+      const m=img.match(/^img\/(.+\/)?f[^/]+\.jpe?g$/i);
+      const prefix=(m&&m[1])?m[1]:'';
+      const rec={name:it.name,use:it.text||it.fact||((it.say&&it.say[0])||''),id:short,room:it.room,prefix,img};
+      if(it.ask) rec.ask=it.ask;
+      if(bucket[rec.room]) bucket[rec.room].push(rec);
+    }
+    if(bucket.kitchen.length) ITEMS=bucket.kitchen;
+    if(bucket.bedroom.length) BEDROOM_ITEMS=bucket.bedroom;
+    if(bucket.bathroom.length) BATHROOM_ITEMS=bucket.bathroom;
+    if(bucket['living room'].length) LIVING_ITEMS=bucket['living room'];
+  }
+  if(LANDS.bible&&Object.keys(LANDS.bible).length) BIBLE=LANDS.bible;
+  if(LANDS.morning&&LANDS.morning.steps&&LANDS.morning.steps.length){
+    MORNING=LANDS.morning.steps;
+    if(LANDS.morning.imgBase) MORNING_IMG=LANDS.morning.imgBase;
+  }
+}
 function studyItems(s){const src=s.source||'';
  if(s.items)return s.items.map(it=>({label:it.name,img:it.img,thumb:it.img,text:it.text||'',say:it.say||[it.name]}));
  if(src==='house')return HOUSE_ALL().map(it=>({label:it.name[0].toUpperCase()+it.name.slice(1),img:full(it),thumb:crop(it),text:it.use,say:[it.use],group:ROOM_NAME[it.room]||it.room}));
@@ -295,9 +322,9 @@ function worldBgm(s){if(!WORLD_SCREENS.includes(s))return false;const L=landById
 /* --- boot: the content library (library.js) opens the verified copy on this device (or downloads the starter
    packs on the very first visit), then the world map opens. LANDS keeps the same shape as the old lands.json. --- */
 const map2Ready=fetch('img/world/map2/ready.json').then(r=>r.ok?r.json():[]).then(a=>{MAP2=new Set(a||[])}).catch(()=>{});
-(window.EWLib?EWLib.ready.then(L=>(window.EWi18n?EWi18n.ready:Promise.resolve()).catch(()=>{}).then(()=>L.legacy.lands())):Promise.reject(new Error('library.js missing'))).then(j=>map2Ready.then(()=>{LANDS=j;go('home')})).catch(e=>{console.warn('content library not available',e);go('house')});
+(window.EWLib?EWLib.ready.then(L=>(window.EWi18n?EWi18n.ready:Promise.resolve()).catch(()=>{}).then(()=>L.legacy.lands())):Promise.reject(new Error('library.js missing'))).then(j=>map2Ready.then(()=>{LANDS=j;hydrateModulesFromLib();go('home')})).catch(e=>{console.warn('content library not available',e);go('house')});
 /* language switched (i18n.js): re-read the world in the new language and redraw the screen the child is on */
-addEventListener('ewlang',()=>{if(!window.EWLib)return;LANDS=EWLib.legacy.lands();if(!WORLD_SCREENS.includes(screen)&&screen!=='home')return;if(screen==='qplay'||screen==='qdone')return; /* quiz.js redraws its own screens */if(typeof CT_SCREENS!=='undefined'&&CT_SCREENS.includes(screen))return;
+addEventListener('ewlang',()=>{if(!window.EWLib)return;LANDS=EWLib.legacy.lands();hydrateModulesFromLib();if(!WORLD_SCREENS.includes(screen)&&screen!=='home')return;if(screen==='qplay'||screen==='qdone')return; /* quiz.js redraws its own screens */if(typeof CT_SCREENS!=='undefined'&&CT_SCREENS.includes(screen))return;
  const a=state&&state.place?{l:state.land,p:state.place}:null;
  if(screen==='home'){worldGreeted=false;go('home')}else if(screen==='land')go('land',{id:curLand});
  else if(screen==='study')go('study');else if(screen==='ssec'&&state.sec)go('ssec',{s:state.sec});

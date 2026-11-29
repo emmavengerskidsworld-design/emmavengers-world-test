@@ -418,6 +418,11 @@
     "nameOf": {
      "$ref": "#/$defs/lt",
      "description": "The name as the object of \"of\" (\"of Cameroon\", \"du Cameroun\", \"de l'Afrique du Sud\"), for templates like \"Quel est le drapeau {nameOf} ?\"."
+    },
+    "room": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "House deck: kitchen, bedroom, bathroom or living room."
     }
    },
    "anyOf": [
@@ -3552,6 +3557,103 @@
      "type": "object",
      "additionalProperties": {
       "$ref": "#/$defs/lt"
+     }
+    }
+   }
+  },
+  "bibleBook": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["key", "title", "dir", "pages"],
+   "properties": {
+    "key": {"$ref": "#/$defs/key"},
+    "title": {"$ref": "#/$defs/lt"},
+    "dir": {
+     "type": "string",
+     "pattern": "^(img)/[A-Za-z0-9_./-]+/$",
+     "not": {"pattern": "\\.\\."},
+     "description": "Folder for page pictures, ending in / (e.g. img/bible/noah/)."
+    },
+    "order": {"type": "integer", "minimum": 1, "description": "Reading order in the Bible Library shelf."},
+    "done": {"$ref": "#/$defs/lt", "description": "Praise line at the end of the book quiz."},
+    "quiz": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 20,
+     "description": "Short quiz after the last page.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q", "a", "opts", "img"],
+      "properties": {
+       "q": {"$ref": "#/$defs/lt"},
+       "a": {"$ref": "#/$defs/lt"},
+       "opts": {"$ref": "common.schema.json#/$defs/localizedList", "minItems": 2, "maxItems": 6},
+       "img": {"type": "string", "maxLength": 40, "pattern": "^[A-Za-z0-9-]+$"}
+      }
+     }
+    },
+    "pages": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 100,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["img"],
+      "properties": {
+       "img": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9-]+$",
+        "description": "File stem inside dir (cover, open, p01, thumb, verse, prayer, quiz…)."
+       },
+       "text": {"$ref": "#/$defs/lt"},
+       "say": {"$ref": "common.schema.json#/$defs/localizedList"}
+      }
+     }
+    }
+   }
+  },
+  "routine": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["key", "title", "imgBase", "steps"],
+   "properties": {
+    "key": {"$ref": "#/$defs/key"},
+    "title": {"$ref": "#/$defs/lt"},
+    "imgBase": {
+     "type": "string",
+     "pattern": "^(img)/[A-Za-z0-9_./-]+/$",
+     "not": {"pattern": "\\.\\."},
+     "description": "Folder for step pictures and videos, ending in / (e.g. img/morning/)."
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "img", "ask", "wrong", "narr", "ok", "distract"],
+      "properties": {
+       "id": {"$ref": "#/$defs/key"},
+       "title": {"$ref": "#/$defs/lt"},
+       "img": {"type": "string", "maxLength": 80},
+       "img2": {"type": "string", "maxLength": 80},
+       "vid": {"type": "string", "maxLength": 80, "description": "Video stem next to img (webm/mp4)."},
+       "ask": {"$ref": "#/$defs/lt"},
+       "wrong": {"$ref": "#/$defs/lt"},
+       "narr": {"$ref": "#/$defs/lt"},
+       "prayer": {"$ref": "#/$defs/lt"},
+       "ok": {"type": "string", "maxLength": 40},
+       "distract": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {"type": "string", "maxLength": 40}
+       }
+      }
      }
     }
    }

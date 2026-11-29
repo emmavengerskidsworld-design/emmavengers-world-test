@@ -88,6 +88,15 @@ def lands(recs, locales, chain=('en',), seen=None):
         out['study'] = {'prompt': p['prompt'], 'sections': secs}
         if st.get('evidence', {}).get('note'):
             out['study']['_help'] = st['evidence']['note']
+    books = sorted((r for r in recs.values() if r.get('type') == 'bible-book'), key=lambda r: (r['payload'].get('order') or 0, r['id']))
+    if books:
+        out['bible'] = {}
+        for r in books:
+            bp = flat_en(r['payload'], locales)
+            out['bible'][bp['key']] = {'title': bp['title'], 'dir': bp['dir'], 'pages': bp['pages'], 'quiz': bp.get('quiz') or [], 'done': bp.get('done') or ''}
+    morning = recs.get('ew.routine.morning')
+    if morning:
+        out['morning'] = flat_en(morning['payload'], locales)
     return out
 
 
@@ -443,6 +452,33 @@ def experience_spoken(recs, chain):
         for f in ('title', 'intro'): pk(q.get(f))
         for v in q.get('steps', []) + q.get('talkAbout', []): pk(v)
     return list(dict.fromkeys(x for x in out if x[0]))
+
+
+def faith_spoken(recs, chain):
+    """(text, language) of House, Bible and Mia's Day lines now held as data (Stage 5). House item `say` is already
+    collected with the other decks in world_spoken; here we add the House 'which one' questions, Bible page say
+    lines, and Mia's narr / prayer / wrong lines. Skipped when those draft records are not on the channel."""
+    out = []
+    def pk(lt):
+        if not isinstance(lt, dict):
+            return
+        for l in chain:
+            if lt.get(l) is not None:
+                out.append((lt[l], l)); return
+    for r in recs.values():
+        if r.get('type') == 'bible-book':
+            for pg in r['payload'].get('pages') or []:
+                for s in pg.get('say') or []:
+                    pk(s)
+        elif r.get('type') == 'routine':
+            for st in r['payload'].get('steps') or []:
+                for f in ('narr', 'wrong', 'prayer'):
+                    pk(st.get(f))
+        elif r.get('type') == 'deck' and r.get('payload', {}).get('kind') == 'house':
+            for it in r['payload'].get('items') or []:
+                pk(it.get('ask'))
+    return out
+
 
 
 def search_titles(recs, L, chain):
