@@ -233,8 +233,8 @@ types = {}
 for r in S.records.values(): types[r['type']] = types.get(r['type'], 0) + 1
 ok(types.get('mission', 0) >= 1 and types.get('together', 0) >= 1 and types.get('settings') == 1, f'sample records load (mission {types.get("mission")}, together {types.get("together")}, settings {types.get("settings")})')
 ok(not [i for i in errors(iss) if i.where.startswith(('life/', 'core/settings'))], 'the samples and the settings record are valid')
-S0 = load_json(os.path.join(SRC, ST))['records'][0]['payload']
-ok(not any(S0[k].get('enabled') for k in ('missions', 'screenTime', 'bedtime', 'together')), 'every rule in ew.settings.app is switched off until the Parents\' Corner screens are built and approved')
+SR0 = load_json(os.path.join(SRC, ST))['records'][0]; S0 = SR0['payload']
+ok(not any(S0[k].get('enabled') for k in ('screenTime', 'bedtime')) and SR0.get('status') == 'draft', 'ew.settings.app stays a draft (test site only) and screen limit and bedtime are off until a parent sets them (Stage 5: missions and Together Time on for the test channel)')
 t = tmp_src(); s = os.path.join(t, 'src')
 S, V, iss = validate(s, 'live'); B = Build(S, V, None, channel='live').run(); B.write(os.path.join(t, 'lib'), os.path.join(t, 'lock.json'))
 cat, recs = hydrate.load(os.path.join(t, 'lib'))

@@ -194,6 +194,7 @@ function barHtml() { const e = E(), S = SET(), c = cotd(), list = e.landList && 
    ${S && S.together && S.together.enabled ? `<button class="s5chip" id="s5tog">💛 ${escS(W('togetherBtn'))}</button>` : ''}</div>
    ${c ? `<div class="s5cotd"><span class="s5cf">${c.flag ? `<img src="${escS(c.flag)}" alt="">` : '🌍'}</span><span class="s5ct"><small>${escS(W('cotdTitle'))}</small><b>${escS(c.name)}</b></span><button class="s5mini go" id="s5cgo">${escS(W('explore'))}</button><button class="s5mini" id="s5cno">${escS(W('notNow'))}</button></div>` : ''}` }
 function bindBar() { const b = id => document.getElementById(id);
+  const sb = b('ewsearch'), bar = document.querySelector('.s5bar'); if (sb && bar && sb.classList.contains('ewsearch-home')) { bar.prepend(sb); sb.classList.add('s5inbar') }  // keep the map clear: Search joins the bar
   b('s5tre') && (b('s5tre').onclick = () => { sfx.tap(); go('s5treasure') });
   b('s5list') && (b('s5list').onclick = () => { sfx.tap(); upd(o => { o.view = 'list' }); go('home') });
   b('s5tog') && (b('s5tog').onclick = () => { sfx.tap(); go('s5together') });

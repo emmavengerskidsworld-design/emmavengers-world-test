@@ -1,6 +1,7 @@
 /* Stage 5: family and home screens (stage5.js). Big targets (>=48px), strong contrast, calm colours. */
 .s5bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:720px;margin:0 0 6px}
-.s5chip{min-height:48px;border:none;border-radius:999px;padding:8px 14px;font:inherit;font-size:17px;background:#fff;color:#123a7a;box-shadow:0 4px 0 #9cc0f0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.s5chip{min-height:48px;border:none;border-radius:999px;padding:8px 12px;font:inherit;font-size:16px;background:#fff;color:#123a7a;box-shadow:0 4px 0 #9cc0f0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.s5bar .ewsearch.s5inbar{position:static;min-height:48px;min-width:0;padding:8px 14px;font-size:17px;box-shadow:0 4px 0 #9cc0f0}
 .s5chip b{background:#ffc400;color:#7a3a00;border-radius:999px;padding:1px 8px;font-size:14px}
 .s5cotd{display:flex;align-items:center;gap:8px;width:100%;max-width:720px;background:#fff;border:3px solid #ffc400;border-radius:20px;padding:6px 8px;margin:0 0 6px;box-shadow:0 4px 0 #c98a00}
 .s5cf img{height:34px;border-radius:6px;display:block}.s5cf{font-size:28px;flex:none}
