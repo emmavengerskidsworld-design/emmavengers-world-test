@@ -47,6 +47,6 @@ English wording is unchanged; French is not in these lists yet.
 
 ## Still open
 Learn / Play / Quiz / Stories is the full-screen pattern for Faith, Letter, Number, Nature and World Land on the test site (data in the draft experience record; empty modes say this will be ready as we add more; Cameroon keeps its own hub). Study Land is the library. On the test site it also shelves Prayers, Mia's Day, and Cameroon facts and stories, from the draft experience (live still has the original six shelves). Still open: one default
-family profile only; art pass (map, intro, Study Land art shows an owl); fluent French review; privacy
+family profile only; art pass (map, intro; Study Land island now shows Ari, Bible Stories shelf now shows Ezra); fluent French review; privacy
 operator/contact and legal review; a safeguarding read of missions and Together Time; the star shop is not built
 (decision pending).
