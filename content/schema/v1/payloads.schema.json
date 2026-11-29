@@ -2598,6 +2598,382 @@
      "type": "boolean"
     }
    }
+  },
+  "searchRules": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Kid-safe search (Stage 4, docs/search.md): settings, app words, reviewed synonyms, the gentle blocked-word list and the help route, as data. Search runs on the phone over the app's own checked library only (no web, no network, nothing typed is kept). A rule the running app does not know is ignored.",
+   "required": [
+    "key",
+    "enabled",
+    "lines",
+    "labels",
+    "kinds"
+   ],
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/key"
+    },
+    "enabled": {
+     "type": "boolean",
+     "description": "false = no search button anywhere"
+    },
+    "entry": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "where the big Search button shows",
+     "properties": {
+      "home": {
+       "type": "boolean"
+      },
+      "land": {
+       "type": "boolean"
+      },
+      "study": {
+       "type": "boolean"
+      }
+     }
+    },
+    "scope": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "default scope: from the home map all lands; from a land that land (the child can switch to All lands)",
+     "properties": {
+      "home": {
+       "enum": [
+        "all"
+       ]
+      },
+      "land": {
+       "enum": [
+        "land",
+        "all"
+       ]
+      }
+     }
+    },
+    "input": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "maxLength": {
+       "type": "integer",
+       "minimum": 10,
+       "maximum": 200,
+       "description": "characters kept from what is typed (blueprint 08: 80)"
+      },
+      "minPrefix": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5,
+       "description": "shortest word that matches the start of a title (shorter words must match exactly)"
+      },
+      "debounceMs": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2000
+      }
+     }
+    },
+    "fuzzy": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "typo help: one letter wrong from distance1From letters, two from distance2From (blueprint 08: never on 1-2 letter words)",
+     "properties": {
+      "enabled": {
+       "type": "boolean"
+      },
+      "distance1From": {
+       "type": "integer",
+       "minimum": 3,
+       "maximum": 20
+      },
+      "distance2From": {
+       "type": "integer",
+       "minimum": 5,
+       "maximum": 30
+      },
+      "suggest": {
+       "type": "boolean"
+      }
+     }
+    },
+    "maxResults": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "voice": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "per age band, like the quiz voice rule: 5-7 hears the prompt and results by itself; 8-13 taps the speaker or turns Read to me on",
+     "properties": {
+      "readPromptOnOpen": {
+       "$ref": "#/$defs/quizBandFlags"
+      },
+      "readResultsOnShow": {
+       "$ref": "#/$defs/quizBandFlags"
+      },
+      "readAloudToggle": {
+       "$ref": "#/$defs/quizBandFlags"
+      }
+     }
+    },
+    "lines": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "spoken lines (each needs a voice clip in every voiced language)",
+     "required": [
+      "prompt",
+      "found",
+      "noMatch",
+      "else",
+      "help"
+     ],
+     "properties": {
+      "prompt": {
+       "$ref": "#/$defs/lt"
+      },
+      "found": {
+       "$ref": "#/$defs/lt"
+      },
+      "noMatch": {
+       "$ref": "#/$defs/lt"
+      },
+      "else": {
+       "$ref": "#/$defs/lt"
+      },
+      "help": {
+       "$ref": "#/$defs/lt"
+      },
+      "needsInternet": {
+       "$ref": "#/$defs/lt"
+      }
+     }
+    },
+    "labels": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "words shown on the search screen (not spoken)",
+     "properties": {
+      "title": {
+       "$ref": "#/$defs/lt"
+      },
+      "button": {
+       "$ref": "#/$defs/lt"
+      },
+      "placeholder": {
+       "$ref": "#/$defs/lt"
+      },
+      "inputLabel": {
+       "$ref": "#/$defs/lt"
+      },
+      "clear": {
+       "$ref": "#/$defs/lt"
+      },
+      "allLands": {
+       "$ref": "#/$defs/lt"
+      },
+      "count": {
+       "$ref": "#/$defs/lt"
+      },
+      "didYouMean": {
+       "$ref": "#/$defs/lt"
+      },
+      "nothingInLand": {
+       "$ref": "#/$defs/lt"
+      },
+      "needsInternet": {
+       "$ref": "#/$defs/lt"
+      },
+      "helpButton": {
+       "$ref": "#/$defs/lt"
+      },
+      "pictures": {
+       "$ref": "#/$defs/lt"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/lt"
+      }
+     }
+    },
+    "kinds": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "the small label on a result card",
+     "properties": {
+      "land": {
+       "$ref": "#/$defs/lt"
+      },
+      "place": {
+       "$ref": "#/$defs/lt"
+      },
+      "shelf": {
+       "$ref": "#/$defs/lt"
+      },
+      "animal": {
+       "$ref": "#/$defs/lt"
+      },
+      "letter": {
+       "$ref": "#/$defs/lt"
+      },
+      "number": {
+       "$ref": "#/$defs/lt"
+      },
+      "flagcard": {
+       "$ref": "#/$defs/lt"
+      },
+      "country": {
+       "$ref": "#/$defs/lt"
+      },
+      "prayer": {
+       "$ref": "#/$defs/lt"
+      },
+      "thing": {
+       "$ref": "#/$defs/lt"
+      },
+      "bible": {
+       "$ref": "#/$defs/lt"
+      },
+      "story": {
+       "$ref": "#/$defs/lt"
+      },
+      "quiz": {
+       "$ref": "#/$defs/lt"
+      },
+      "game": {
+       "$ref": "#/$defs/lt"
+      },
+      "cards": {
+       "$ref": "#/$defs/lt"
+      }
+     }
+    },
+    "chips": {
+     "type": "array",
+     "maxItems": 24,
+     "description": "picture buttons for children who do not type yet: each shows every result of the listed kinds",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "key",
+       "icon",
+       "label",
+       "kinds"
+      ],
+      "properties": {
+       "key": {
+        "$ref": "#/$defs/key"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 16
+       },
+       "label": {
+        "$ref": "#/$defs/lt"
+       },
+       "kinds": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+         "enum": [
+          "land",
+          "place",
+          "shelf",
+          "animal",
+          "letter",
+          "number",
+          "flagcard",
+          "country",
+          "prayer",
+          "thing",
+          "bible",
+          "story",
+          "quiz",
+          "game",
+          "cards"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "synonyms": {
+     "type": "array",
+     "maxItems": 2000,
+     "description": "editor-reviewed groups of words that mean the same thing for search, comma separated, per language",
+     "items": {
+      "$ref": "#/$defs/lt"
+     }
+    },
+    "stopWords": {
+     "$ref": "#/$defs/lt"
+    },
+    "blocked": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "encoding",
+      "words"
+     ],
+     "description": "words that show the gentle 'Let's search for something else!' message instead of results (never echoed). Stored ROT13 so the file does not show them in plain text (tools/search_words.py). words = whole words per language (the app checks the languages of the child's chain); parts = strong words also caught inside other letters",
+     "properties": {
+      "encoding": {
+       "enum": [
+        "rot13"
+       ]
+      },
+      "words": {
+       "type": "object",
+       "additionalProperties": false,
+       "patternProperties": {
+        "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$": {
+         "type": "array",
+         "maxItems": 500,
+         "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+         }
+        }
+       }
+      },
+      "parts": {
+       "type": "array",
+       "maxItems": 200,
+       "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 40
+       }
+      }
+     }
+    },
+    "help": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "words or phrases that show the help line (trusted grown-up / urgent local help) above any results. Not a crisis detector and never logged or sent",
+     "properties": {
+      "words": {
+       "type": "object",
+       "additionalProperties": false,
+       "patternProperties": {
+        "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$": {
+         "type": "array",
+         "maxItems": 500,
+         "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+         }
+        }
+       }
+      }
+     }
+    }
+   }
   }
  }
 }

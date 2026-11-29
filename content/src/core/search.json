@@ -1,0 +1,612 @@
+{
+ "$schema": "../../schema/v1/source-file.schema.json",
+ "note": "Stage 4 kid-safe search (docs/search.md): search only inside the app's own checked library, on the phone. Every rule, word list and app word of the search screen is data here, so it changes with a content release, not an app rebuild.",
+ "records": [
+  {
+   "id": "ew.searchrules.default",
+   "type": "search-rules",
+   "status": "draft",
+   "sourceLanguage": "en",
+   "tags": {
+    "land": null,
+    "ageBands": [
+     "5-7",
+     "8-10",
+     "11-13"
+    ],
+    "modes": []
+   },
+   "l10n": {
+    "required": [
+     "en"
+    ],
+    "fr": {
+     "status": "machine-draft-pending-fluent-review"
+    }
+   },
+   "review": {
+    "ownerRole": "product-owner",
+    "note": "Stage 4 kid-safe search (blueprint 04 section 'Search path', 08 section 9). Draft for the test site: switch status to published when Emmanuel approves Stage 4 for live. The help line is the blueprint's draft wording and still needs a safeguarding review; French is a machine draft pending a fluent review. Blocked words are stored ROT13 (tools/search_words.py) so the file does not show them in plain text."
+   },
+   "evidence": {
+    "factual": false,
+    "note": "Search settings, app words and reviewed synonyms; no factual claims."
+   },
+   "payload": {
+    "key": "default",
+    "enabled": true,
+    "entry": {
+     "home": true,
+     "land": true,
+     "study": true
+    },
+    "scope": {
+     "home": "all",
+     "land": "land"
+    },
+    "input": {
+     "maxLength": 80,
+     "minPrefix": 2,
+     "debounceMs": 250
+    },
+    "fuzzy": {
+     "enabled": true,
+     "distance1From": 4,
+     "distance2From": 8,
+     "suggest": true
+    },
+    "maxResults": 24,
+    "voice": {
+     "readPromptOnOpen": {
+      "5-7": true,
+      "8-10": false,
+      "11-13": false
+     },
+     "readResultsOnShow": {
+      "5-7": true,
+      "8-10": false,
+      "11-13": false
+     },
+     "readAloudToggle": {
+      "5-7": false,
+      "8-10": true,
+      "11-13": true
+     }
+    },
+    "lines": {
+     "prompt": {
+      "en": "What would you like to find? Type a word or tap a picture!",
+      "fr": "Que veux-tu trouver ? Écris un mot ou touche une image !"
+     },
+     "found": {
+      "en": "Here is what I found!",
+      "fr": "Voici ce que j'ai trouvé !"
+     },
+     "noMatch": {
+      "en": "We couldn't find that in our library. Try a shorter word, or choose a land.",
+      "fr": "Nous n'avons pas trouvé cela dans notre bibliothèque. Essaie un mot plus court, ou choisis un pays."
+     },
+     "else": {
+      "en": "Let's search for something else!",
+      "fr": "Cherchons autre chose !"
+     },
+     "help": {
+      "en": "If something is worrying you, talk to a trusted grown-up. If you are in danger now, ask for urgent local help.",
+      "fr": "Si quelque chose t'inquiète, parles-en à un adulte de confiance. Si tu es en danger maintenant, demande de l'aide urgente près de chez toi."
+     },
+     "needsInternet": {
+      "en": "This one needs the internet. Ask a grown-up about downloads.",
+      "fr": "Il faut Internet pour celui-ci. Demande à un adulte pour les téléchargements."
+     }
+    },
+    "labels": {
+     "title": {
+      "en": "Search",
+      "fr": "Chercher"
+     },
+     "button": {
+      "en": "Search",
+      "fr": "Chercher"
+     },
+     "placeholder": {
+      "en": "Type a word…",
+      "fr": "Écris un mot…"
+     },
+     "inputLabel": {
+      "en": "Search our library",
+      "fr": "Chercher dans notre bibliothèque"
+     },
+     "clear": {
+      "en": "Clear",
+      "fr": "Effacer"
+     },
+     "allLands": {
+      "en": "All lands",
+      "fr": "Tous les pays"
+     },
+     "count": {
+      "en": "{n, plural, one {# thing found} other {# things found}}",
+      "fr": "{n, plural, one {# chose trouvée} other {# choses trouvées}}"
+     },
+     "didYouMean": {
+      "en": "Did you mean {name}?",
+      "fr": "Voulais-tu dire {name} ?"
+     },
+     "nothingInLand": {
+      "en": "Nothing in {name}. Here is what I found in all lands.",
+      "fr": "Rien dans {name}. Voici ce que j'ai trouvé dans tous les pays."
+     },
+     "needsInternet": {
+      "en": "Needs internet",
+      "fr": "Besoin d'Internet"
+     },
+     "helpButton": {
+      "en": "Need help staying safe?",
+      "fr": "Besoin d'aide pour être en sécurité ?"
+     },
+     "pictures": {
+      "en": "Or tap a picture",
+      "fr": "Ou touche une image"
+     },
+     "readAloud": {
+      "en": "Read aloud",
+      "fr": "Lire à voix haute"
+     }
+    },
+    "kinds": {
+     "land": {
+      "en": "Land",
+      "fr": "Pays"
+     },
+     "place": {
+      "en": "Place",
+      "fr": "Lieu"
+     },
+     "shelf": {
+      "en": "Shelf",
+      "fr": "Étagère"
+     },
+     "animal": {
+      "en": "Animal",
+      "fr": "Animal"
+     },
+     "letter": {
+      "en": "Letter",
+      "fr": "Lettre"
+     },
+     "number": {
+      "en": "Number",
+      "fr": "Nombre"
+     },
+     "flagcard": {
+      "en": "Country card",
+      "fr": "Carte de pays"
+     },
+     "country": {
+      "en": "Country",
+      "fr": "Pays"
+     },
+     "prayer": {
+      "en": "Prayer",
+      "fr": "Prière"
+     },
+     "thing": {
+      "en": "House thing",
+      "fr": "Objet de la maison"
+     },
+     "bible": {
+      "en": "Bible story",
+      "fr": "Histoire de la Bible"
+     },
+     "story": {
+      "en": "Story",
+      "fr": "Histoire"
+     },
+     "quiz": {
+      "en": "Quiz",
+      "fr": "Quiz"
+     },
+     "game": {
+      "en": "Game",
+      "fr": "Jeu"
+     },
+     "cards": {
+      "en": "Cards",
+      "fr": "Cartes"
+     }
+    },
+    "chips": [
+     {
+      "key": "animals",
+      "icon": "🦁",
+      "label": {
+       "en": "Animals",
+       "fr": "Animaux"
+      },
+      "kinds": [
+       "animal"
+      ]
+     },
+     {
+      "key": "countries",
+      "icon": "🌍",
+      "label": {
+       "en": "Countries",
+       "fr": "Pays du monde"
+      },
+      "kinds": [
+       "country",
+       "flagcard"
+      ]
+     },
+     {
+      "key": "letters",
+      "icon": "🔤",
+      "label": {
+       "en": "Letters",
+       "fr": "Lettres"
+      },
+      "kinds": [
+       "letter"
+      ]
+     },
+     {
+      "key": "numbers",
+      "icon": "🔢",
+      "label": {
+       "en": "Numbers",
+       "fr": "Nombres"
+      },
+      "kinds": [
+       "number"
+      ]
+     },
+     {
+      "key": "bible",
+      "icon": "📖",
+      "label": {
+       "en": "Bible stories",
+       "fr": "Histoires de la Bible"
+      },
+      "kinds": [
+       "bible"
+      ]
+     },
+     {
+      "key": "prayers",
+      "icon": "🙏",
+      "label": {
+       "en": "Prayers",
+       "fr": "Prières"
+      },
+      "kinds": [
+       "prayer"
+      ]
+     },
+     {
+      "key": "stories",
+      "icon": "📚",
+      "label": {
+       "en": "Stories",
+       "fr": "Histoires"
+      },
+      "kinds": [
+       "story"
+      ]
+     },
+     {
+      "key": "quizzes",
+      "icon": "❓",
+      "label": {
+       "en": "Quizzes",
+       "fr": "Quiz"
+      },
+      "kinds": [
+       "quiz"
+      ]
+     },
+     {
+      "key": "games",
+      "icon": "🧩",
+      "label": {
+       "en": "Games",
+       "fr": "Jeux"
+      },
+      "kinds": [
+       "game"
+      ]
+     },
+     {
+      "key": "home",
+      "icon": "🏠",
+      "label": {
+       "en": "Home things",
+       "fr": "Objets de la maison"
+      },
+      "kinds": [
+       "thing"
+      ]
+     }
+    ],
+    "synonyms": [
+     {
+      "en": "lion, lions, ari, big cat, cub, mane",
+      "fr": "lion, lions, ari, lionceau, crinière"
+     },
+     {
+      "en": "hippopotamus, hippo, hippos",
+      "fr": "hippopotame, hippo"
+     },
+     {
+      "en": "rhinoceros, rhino, rhinos",
+      "fr": "rhinocéros, rhino"
+     },
+     {
+      "en": "crocodile, croc, crocs, alligator",
+      "fr": "crocodile, croco, alligator"
+     },
+     {
+      "en": "animal, animals, creature, creatures, wild, zoo, safari, wildlife",
+      "fr": "animal, animaux, bête, bêtes, zoo, safari"
+     },
+     {
+      "en": "country, countries, nation, nations, world",
+      "fr": "pays, monde, nation"
+     },
+     {
+      "en": "flag, flags",
+      "fr": "drapeau, drapeaux"
+     },
+     {
+      "en": "letter, letters, abc, alphabet, phonics",
+      "fr": "lettre, lettres, abc, alphabet"
+     },
+     {
+      "en": "number, numbers, count, counting, maths, math, 123",
+      "fr": "nombre, nombres, chiffre, chiffres, compter, maths, 123"
+     },
+     {
+      "en": "bible, god, jesus, faith, scripture, lord",
+      "fr": "bible, dieu, jésus, foi, écriture, seigneur"
+     },
+     {
+      "en": "prayer, prayers, pray, praying, amen",
+      "fr": "prière, prières, prier, amen"
+     },
+     {
+      "en": "story, stories, book, books, read, reading",
+      "fr": "histoire, histoires, livre, livres, lire"
+     },
+     {
+      "en": "quiz, quizzes, test",
+      "fr": "quiz, test, devinette"
+     },
+     {
+      "en": "game, games, play, puzzle",
+      "fr": "jeu, jeux, jouer, puzzle"
+     },
+     {
+      "en": "house, home, room, rooms, kitchen, bedroom, bathroom, living room",
+      "fr": "maison, pièce, pièces, cuisine, chambre, salle de bain, salon"
+     },
+     {
+      "en": "noah, ark, flood, rainbow",
+      "fr": "noé, arche, déluge, arc-en-ciel"
+     },
+     {
+      "en": "creation, adam, eve, garden, eden",
+      "fr": "création, adam, ève, jardin, éden"
+     },
+     {
+      "en": "joseph, coat, colourful coat, colorful coat",
+      "fr": "joseph, manteau"
+     },
+     {
+      "en": "morning, wake up, routine, mia",
+      "fr": "matin, réveil, routine, mia"
+     },
+     {
+      "en": "hello, greeting, greetings, hi",
+      "fr": "bonjour, salut, salutation"
+     },
+     {
+      "en": "cameroon, cameroun",
+      "fr": "cameroun, cameroon"
+     }
+    ],
+    "stopWords": {
+     "en": "the, a, an, of, and, to, in, on, me, my, i, find, show, want, please, about",
+     "fr": "le, la, les, un, une, des, de, du, et, à, au, en, je, moi, mon, ma, trouve, montre, veux, sur"
+    },
+    "blocked": {
+     "encoding": "rot13",
+     "words": {
+      "en": [
+       "shpx",
+       "shpxf",
+       "shpxrq",
+       "shpxvat",
+       "shpxre",
+       "shpxref",
+       "zbgureshpxre",
+       "spx",
+       "sx",
+       "fgsh",
+       "jgs",
+       "fuvg",
+       "fuvgf",
+       "fuvggl",
+       "ohyyfuvg",
+       "ovgpu",
+       "ovgpurf",
+       "onfgneq",
+       "nffubyr",
+       "nffubyrf",
+       "nefrubyr",
+       "nefr",
+       "qvpx",
+       "qvpxurnq",
+       "pbpx",
+       "phag",
+       "chffl",
+       "gjng",
+       "jnaxre",
+       "jnax",
+       "cevpx",
+       "fyhg",
+       "juber",
+       "cvff",
+       "penc",
+       "qnza",
+       "obyybpxf",
+       "ohttre",
+       "frk",
+       "frkl",
+       "cbea",
+       "cbeab",
+       "cbeabtencul",
+       "ahqr",
+       "ahqrf",
+       "anxrq",
+       "obbo",
+       "obbof",
+       "gvgf",
+       "gvggvrf",
+       "cravf",
+       "intvan",
+       "qvyqb",
+       "betnfz",
+       "ubeal",
+       "uragnv",
+       "kkk",
+       "baylsnaf",
+       "oybjwbo",
+       "unaqwbo",
+       "znfgheongr",
+       "rebgvp",
+       "zvys",
+       "oqfz",
+       "afsj",
+       "tber",
+       "orurnqvat",
+       "pbpnvar",
+       "urebva",
+       "zrgu",
+       "znevwhnan",
+       "pnaanovf",
+       "incr",
+       "incvat",
+       "avttre",
+       "avttref",
+       "avttn",
+       "snttbg",
+       "snt",
+       "ergneq",
+       "ergneqrq",
+       "fcnfgvp",
+       "genaal",
+       "xvxr",
+       "puvax",
+       "fcvp",
+       "cnxv",
+       "pbba",
+       "qlxr"
+      ],
+      "fr": [
+       "zreqr",
+       "chgnva",
+       "chgr",
+       "fnybcr",
+       "fnynhq",
+       "pbaaneq",
+       "pbaanffr",
+       "raphyr",
+       "raphyre",
+       "ovgr",
+       "pbhvyyr",
+       "pbhvyyrf",
+       "puvre",
+       "sbhger",
+       "avdhr",
+       "avdhre",
+       "agz",
+       "sqc",
+       "obeqry",
+       "phy",
+       "frkr",
+       "cbeab",
+       "avpubaf",
+       "crqr",
+       "tbhvar",
+       "oenayre",
+       "oenayrggr",
+       "intva",
+       "qebthr",
+       "pbpnvar",
+       "obhtabhyr",
+       "onzobhyn"
+      ]
+     },
+     "parts": [
+      "shpx",
+      "fuvg",
+      "phag",
+      "cbea",
+      "sntt",
+      "qvyqb",
+      "ovgpu",
+      "nffubyr",
+      "zbgures",
+      "oybjwbo"
+     ]
+    },
+    "help": {
+     "words": {
+      "en": [
+       "help",
+       "help me",
+       "hurt me",
+       "hurting me",
+       "hit me",
+       "hits me",
+       "touched me",
+       "touching me",
+       "scared",
+       "afraid",
+       "abuse",
+       "abused",
+       "bully",
+       "bullied",
+       "bullying",
+       "unsafe",
+       "suicide",
+       "kill myself",
+       "want to die",
+       "run away",
+       "danger",
+       "emergency"
+      ],
+      "fr": [
+       "aide",
+       "aide moi",
+       "aidez moi",
+       "au secours",
+       "me frappe",
+       "me fait mal",
+       "peur",
+       "j'ai peur",
+       "harcelement",
+       "harcele",
+       "maltraitance",
+       "abus",
+       "suicide",
+       "me tuer",
+       "danger",
+       "urgence"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

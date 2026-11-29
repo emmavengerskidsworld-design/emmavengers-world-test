@@ -374,3 +374,67 @@ def quiz_spoken(recs, chain, seen=None):
                 if it.get('hunt') is False and g['kind'] == 'deck-pick': continue
                 pick(field(it, g['answerSay']))
     return list(dict.fromkeys(out))
+
+
+# ---------- kid-safe search (Stage 4): what the search screen can speak (mirrors search.js) ----------
+def search_rules(recs):
+    """The enabled search-rules record of this channel (None: no search button in the app)."""
+    rs = sorted((r for r in recs.values() if r['type'] == 'search-rules' and r['payload'].get('enabled')), key=lambda r: r['id'])
+    return rs[0] if rs else None
+
+
+def _pick(lt, chain):
+    if not isinstance(lt, dict): return None, None
+    lg = next((l for l in chain if lt.get(l) is not None), None)
+    if lg is None:
+        lg = next(iter(lt), None)
+    return (lt[lg], lg) if lg else (None, None)
+
+
+def search_spoken(recs, L, chain, seen=None, src='en'):
+    """(text, language) of every line the search screen can speak: its lines, the picture-button (chip) labels, and the
+    names it reads for results that are not spoken anywhere else - land, place and shelf names and country names.
+    Cards speak their first card line (already spoken), stories and games their title, Bible books their cover line."""
+    R = search_rules(recs)
+    if not R: return []
+    out = []
+    P = R['payload']
+    for k in sorted(P.get('lines', {})):
+        t, lg = _pick(P['lines'][k], chain)
+        if t: out.append((t, lg))
+    for c in P.get('chips', []):
+        t, lg = _pick(c['label'], chain)
+        if t: out.append((t, lg))
+    lang = lambda t: (seen or {}).get(t, src)
+    for Ld in L['lands']:
+        out.append((Ld['name'], lang(Ld['name'])))
+        for p in Ld['places']:
+            if p['type'] != 'country': out.append((p['name'], lang(p['name'])))
+    if L.get('study'):
+        for s in L['study']['sections']: out.append((s['name'], lang(s['name'])))
+    for r in sorted((r for r in recs.values() if r['type'] == 'country'), key=lambda r: r['id']):
+        t, lg = _pick(r['payload']['name'], chain)
+        if t: out.append((t, lg))
+    return list(dict.fromkeys(x for x in out if x[0]))
+
+
+def search_titles(recs, L, chain):
+    """Every name a child can find with search in this language (and the reviewed keywords): used by the validator to
+    make sure no title is caught by the blocked-word list (it would be unreachable)."""
+    out = []
+    for Ld in L['lands']:
+        out.append(Ld['name']); out += [p['name'] for p in Ld['places']]
+    if L.get('study'): out += [s['name'] for s in L['study']['sections']]
+    for D in L['decks'].values():
+        for it in D.get('items', []):
+            for k in ('name', 'word'):
+                if isinstance(it.get(k), str): out.append(it[k])
+    for r in recs.values():
+        p = r.get('payload', {})
+        for k in ('name', 'title'):
+            t, _ = _pick(p.get(k), chain)
+            if t: out.append(t)
+        for kw in r.get('tags', {}).get('keywords', []) or []:
+            t, _ = _pick(kw, chain)
+            if t: out.append(t)
+    return [t for t in dict.fromkeys(out) if t]

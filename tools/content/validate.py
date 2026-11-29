@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 from .common import chain_for, ID_RE, LOCALE_RE, is_lt, walk_lt, vh, canonical
 from . import legacy
+from . import search as srch
 
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
 
@@ -57,7 +58,8 @@ TYPE_PREFIX = {'world': ['world'], 'land': ['land'], 'deck': ['deck'], 'library'
                'character': ['character'], 'strings': ['ui', 'strings'], 'country': ['country'], 'topic': ['topic', 'region'],
                'source': ['source'], 'lesson': ['lesson'], 'learn-card': ['card'], 'activity': ['activity'],
                'quiz-bank': ['quizbank'], 'quiz-item': ['quiz'], 'story': ['story'], 'line': ['line'], 'media': ['media'],
-               'mission': ['mission'], 'together': ['together'], 'settings': ['settings'], 'quiz-rules': ['quizrules']}
+               'mission': ['mission'], 'together': ['together'], 'settings': ['settings'], 'quiz-rules': ['quizrules'],
+               'search-rules': ['searchrules']}
 # (record type, path regex) -> required target type(s). Paths use the walk() notation below.
 REF_TYPES = [
     ('*', r'^tags\.topics\[\d+\]$', {'country', 'topic'}),
@@ -536,6 +538,45 @@ class Validator:
             if key not in self.schemas['payloads']['$defs']['settings']['properties'].get(sec, {}).get('properties', {}):
                 self.add('error', 'settings', w, f'parentsMayChange {path!r} is not a setting')
 
+    # ---- kid-safe search (Stage 4, docs/search.md) ----
+    def type_search_rules(self, rid, r, w):
+        p = r['payload']
+        if sum(x['type'] == 'search-rules' for x in self.S.records.values()) > 1:
+            self.add('error', 'search', w, 'there is one search-rules record (ew.searchrules.default)')
+        fz = p.get('fuzzy') or {}
+        if fz.get('distance1From') and fz.get('distance2From') and fz['distance2From'] <= fz['distance1From']:
+            self.add('error', 'search', w, f'fuzzy.distance2From ({fz["distance2From"]}) must be above distance1From ({fz["distance1From"]})')
+        if (p.get('input') or {}).get('minPrefix', 2) < 2 and fz.get('enabled'):
+            self.add('warn', 'search', w, 'input.minPrefix 1: a single letter matches the start of many titles')
+        b = p.get('blocked') or {}
+        dec = srch.rot13 if b.get('encoding') == 'rot13' else (lambda x: x)
+        for lg, L in (b.get('words') or {}).items():
+            if lg not in self.locales: self.add('error', 'locale', w, f'blocked.words: unknown language {lg}')
+            for x in L:
+                if srch.normalize(dec(x)) != dec(x) or ' ' in dec(x):
+                    self.add('error', 'search', w, f'blocked.words.{lg}: entry #{L.index(x)} must be one lower-case word with no accents (ROT13: tools/search_words.py)')
+        for lg, L in (((p.get('help') or {}).get('words')) or {}).items():
+            if lg not in self.locales: self.add('error', 'locale', w, f'help.words: unknown language {lg}')
+            for x in L:
+                if not srch.normalize(x): self.add('error', 'search', w, f'help.words.{lg}: {x!r} has no letters')
+        for i, g in enumerate(p.get('synonyms', [])):
+            for lg, txt in g.items():
+                terms = [t.strip() for t in txt.split(',')]
+                if any(not srch.normalize(t) for t in terms):
+                    self.add('error', 'search', w, f'synonyms[{i}].{lg}: empty word in {txt[:60]!r}')
+                for t in terms:
+                    if srch.is_blocked(t, p, [lg]):
+                        self.add('error', 'search', w, f'synonyms[{i}].{lg}: a synonym is on the blocked list (entry #{terms.index(t)})')
+        self._no_web(r, w)
+
+    def check_search_titles(self, recs, L, chain, lang):
+        """A title, name or keyword caught by the blocked-word list could never be found: refuse it."""
+        R = legacy.search_rules(recs)
+        if not R: return
+        for t in legacy.search_titles(recs, L, chain):
+            if srch.is_blocked(t, R['payload'], chain):
+                self.add('error', 'search-blocked', R['id'], f'[{lang}] {t[:60]!r} is caught by the blocked-word list, so search could never find it: change the list')
+
     def type_lexicon(self, rid, r, w):
         pass  # checked against spoken lines in check_assets_and_voice
 
@@ -684,6 +725,8 @@ class Validator:
                 ui = legacy.ui_spoken(recs, ch, seen)
                 for t in legacy.world_spoken(L, seen, ui): got.setdefault(t, ('core', seen.get(t, lcfg.get('sourceLocale', 'en'))))
                 for t, lg in legacy.quiz_spoken(recs, ch): got.setdefault(t, ('core', lg))
+                for t, lg in legacy.search_spoken(recs, L, ch, seen, lcfg.get('sourceLocale', 'en')): got.setdefault(t, ('core', lg))
+                self.check_search_titles(recs, L, ch, lang)
                 uic = legacy.ui_strings(recs) if 'ew.ui.country-player' in recs else None
                 for r in recs.values():
                     if r['type'] == 'country':
