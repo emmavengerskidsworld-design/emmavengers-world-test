@@ -154,7 +154,7 @@ async def main():
             await pg.evaluate(f"go('land',{{id:'{land}'}})");await pg.click(f'.wplace[data-p="{place}"]');await pg.wait_for_function(f"screen==='{scr}'")
             R=await pg.evaluate(f"(()=>{{const p=placeById(landById('{land}'),'{place}');const R=wRules(p);return {{quiz:p.quiz,sel:R.selection,choices:EWQuiz.choicesFor(R),three:R.stars.three}}}})()")
             ok(R['quiz'] and R['sel']=='random' and R['choices']==3,f'{place}: rules come from its quiz bank {R}')
-            for k in range(12):
+            for k in range(40):
                 if await pg.evaluate('screen')=='wreward':break
                 n=await pg.evaluate("document.querySelectorAll(scr==='wcount'?'.wn':'[data-ok]').length".replace('scr',f"'{scr}'"))
                 ok(n==3,f'{place} q{k+1}: 3 answer buttons') if k==0 else None

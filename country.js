@@ -282,7 +282,7 @@ function ctBuildRound(name,practice){const Q=CT.cur.payload.quiz,pool=ctPool(nam
  const nPract=Math.min((EWQuiz.quizSizeFor?EWQuiz.quizSizeFor(R,band,Q.roundSize[name]):Q.roundSize[name])||Q.roundSize[name],pool.length);
  if(practice){const ids=EWQuiz.buildRound({pool:mapped,n:nPract,practice:true});return ids}
  if(EWQuiz.usesDailySet&&EWQuiz.usesDailySet(R)){
-  const ds=EWQuiz.dailySet({pool:mapped,rules:R,band,key:ctBankId()+':'+name,progress:EWQuiz.progress.get(),day:qs.day,today:EWQuiz.dayNum(),prev:qs.prevLearn&&qs.prevLearn[name]||[],profile:EWQuiz.progress.profile()});
+  const ds=EWQuiz.dailySet({pool:mapped,rules:R,band,key:ctBankId()+':'+name,progress:EWQuiz.progress.get(),day:qs.day,today:EWQuiz.dayNum(),prev:(qs.prevLearn&&qs.prevLearn[name])||qs.prev[name]||[],profile:EWQuiz.progress.profile()});
   qs.learn=qs.learn||{};qs.learn[name]=ds.learn;ctSaveQuiz(qs);
   const ids=EWQuiz.buildRound({pool:mapped,strategy:'daily-set',daily:ds,seen:qs.seen[name]||[]});
   if(!ids&&R.exhaustion==='reshuffle')return EWQuiz.buildRound({pool:mapped,n:nPract,practice:true});return ids}

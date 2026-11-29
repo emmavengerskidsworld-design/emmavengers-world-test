@@ -234,10 +234,14 @@ async def online(b,url,vw,vh):
           return {dup:out.dup,band:out.band,n:out.n,orders:out.orders.size}}""")
         ok(res['dup']==0 and res['band']==0,f"quiz engine: {res['n']} random rounds, no repeats inside a round, never outside the band")
         ok(res['orders']>=3,f"answer options are shuffled at display ({res['orders']} different orders in 40 renders)")
-        # day rollover: yesterday's items are avoided when possible
-        r=await pg.evaluate("""()=>{const P=JSON.parse(localStorage.emmaCtry||'{}');P.cameroon.quiz={day:'2000-01-01',seen:{big:['ew.quiz.pilot-cameroon-q03','ew.quiz.pilot-cameroon-q04','ew.quiz.pilot-cameroon-q12','ew.quiz.pilot-cameroon-q13','ew.quiz.pilot-cameroon-q14']},prev:{}};localStorage.emmaCtry=JSON.stringify(P);
-          return __ctBuildRound('big',false)}""")
-        ok(r is not None and len(r)==5 and not set(r)&{'ew.quiz.pilot-cameroon-q03','ew.quiz.pilot-cameroon-q04','ew.quiz.pilot-cameroon-q12','ew.quiz.pilot-cameroon-q13','ew.quiz.pilot-cameroon-q14'},f'new day: fresh round prefers items not seen last session {r}')
+        # day rollover: yesterday's items are avoided when the bank is large enough; a small bank still asks every item
+        yday=['ew.quiz.pilot-cameroon-q03','ew.quiz.pilot-cameroon-q04','ew.quiz.pilot-cameroon-q12','ew.quiz.pilot-cameroon-q13','ew.quiz.pilot-cameroon-q14']
+        r=await pg.evaluate("""(yday)=>{const P=JSON.parse(localStorage.emmaCtry||'{}');P.cameroon.quiz={day:'2000-01-01',seen:{big:yday},prev:{},learn:{big:yday}};localStorage.emmaCtry=JSON.stringify(P);
+          const q=JSON.parse(localStorage.emmaQuiz||'{}');if(q.profiles&&q.profiles.default)q.profiles.default.items={};localStorage.emmaQuiz=JSON.stringify(q);
+          return __ctBuildRound('big',false)}""",yday)
+        ok(r is not None and len(r)==10,f'new day: small bank still asks every big question {r}')
+        ok(not set(r[:5])&set(yday),f'new day: the first questions prefer items not in yesterday\'s set {r}')
+        ok(set(yday)<set(r),f'new day: yesterday\'s items are still included when the bank is smaller than the learn set')
         # every spoken Cameroon line (EN + FR) has a recorded clip
         miss=await pg.evaluate("async()=>{const m=[];for(const t of __ctryVoice()){const r=await fetch(voiceUrl(t),{method:'HEAD'});if(!r.ok)m.push(t)}return m}")
         ok(not miss,f'every Cameroon line has a voice clip ({len(miss)} missing {miss[:2]})')

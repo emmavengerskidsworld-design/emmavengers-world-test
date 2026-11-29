@@ -113,7 +113,7 @@ function dailySet(o) {
     else if (p.due != null && p.due <= today) due.push(it);
     else later.push(it) });
   const preferNew = arr => [...shuffle(arr.filter(it => !prev.has(it.id)), rnd), ...shuffle(arr.filter(it => prev.has(it.id)), rnd)];
-  const U = preferNew(unseen), Due = shuffle(due, rnd), Late = shuffle(later, rnd);
+  const U = preferNew(unseen), Due = shuffle(due, rnd), Late = preferNew(later);
   const cap = Math.min(learnN, pool.length), learn = [];
   const taken = id => learn.some(x => x.id === id);
   const take = (arr, n) => { for (let i = 0; i < arr.length && learn.length < n; i++) if (!taken(arr[i].id)) learn.push(arr[i]) };
