@@ -119,6 +119,14 @@ Edit `content/src/core/settings.json` (record `ew.settings.app`), run the routin
 refuses impossible combinations (a default mode that is not offered, firm missions without a grown-up check, a default
 outside min/max, a parent-changeable setting that does not exist, a second settings record).
 
+## Change search (synonyms, blocked words, help words, picture buttons, labels)
+
+Edit `content/src/core/search.json` (record `ew.searchrules.default`; see `docs/search.md`). Add a synonym group as
+`{"en": "lion, ari, big cat", "fr": "lion, ari, gros chat"}`. Blocked words are ROT13 - change them only with
+`python3 tools/search_words.py --add WORD [--lang fr]` / `--remove WORD`, and check a phrase with `--check "text"`.
+New spoken lines or picture-button names need clips (run the routine: `tools/voice_jobs.py` lists them). The validator
+refuses a blocked word that would hide a real title (e.g. "Nigeria"). New content needs no search change at all.
+
 ## Statuses and reviews
 
 `draft` (being written) → `checking` (sent to reviewers) → `changes-requested` → `reviewed` → `approved` (Emmanuel) →

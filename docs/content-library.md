@@ -108,8 +108,10 @@ the screens onto the query API and then the legacy adapter can be deleted.
   age band, difficulty, hint and explanation; quizzes are `quiz-bank` records (authored items or a generator that makes
   questions from a deck); every rule (round size, answer buttons, stars, hints, retry, spaced review, adaptive level,
   what the voice reads) is a `quiz-rules` record. One player (`quiz.js`) plays them all; progress stays on the phone.
-- **Stage 4 (kid-safe search)**: search only over records in the library (never the open web): `forEachText` gives
-  every text per language to build an index on the device.
+- **Stage 4 (kid-safe search)**: built (on the test site; the rules record is `draft`, so not on live yet) - see
+  `docs/search.md`. Searches only the library on the phone (never the open web), nothing typed is kept or sent; the
+  index is built on the device from the library each time search opens, so new content is searchable with no code
+  change; every rule, word list, synonym and label is the `search-rules` record `content/src/core/search.json`.
 - **Stage 5 (migration of the six lands, parents area, privacy page)**: screens switch from `LANDS` to the query API.
 
 ## Daily Ari Missions, Together Time and app settings (room made in Stage 2)
