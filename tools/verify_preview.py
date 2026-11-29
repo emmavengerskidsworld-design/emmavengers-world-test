@@ -40,6 +40,18 @@ def no_stage3(L):   # Stage 3 quiz engine: places gain a 'quiz' link to their qu
     l['places']=[p for p in l.get('places',[]) if p.get('type')!='bank']
     for p in l['places']:p.pop('quiz',None)
   return L
+def no_stage5(L):   # Stage 5 preview: House/Bible/Mia lists and the extra Study shelves live on LANDS; whole-number map positions may be ints
+  L=copy.deepcopy(L)
+  L.pop('bible',None); L.pop('morning',None)
+  if 'decks' in L: L['decks'].pop('house',None)
+  st=L.get('study') or {}
+  if 'sections' in st: st['sections']=st['sections'][:6]
+  def nums(o):
+    if isinstance(o,dict):
+      return {k:float(v) if k in ('sx','sy','x','y') and isinstance(v,(int,float)) else nums(v) for k,v in o.items()}
+    if isinstance(o,list): return [nums(v) for v in o]
+    return o
+  return nums(L)
 # 29 Nov 2026: Cameroon end screen is praise, not a daily limit (Play again is the main button)
 NEW_END={'exhausted':{'en':"Great job! You've done all the new Cameroon questions. Play again?",
                       'fr':"Bravo ! Tu as fait toutes les nouvelles questions sur le Cameroun. On rejoue ?"},
@@ -71,7 +83,7 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text+' @ '+str((m.location or {}).get('url',''))))
     await pg.goto(U,wait_until='load');await pg.wait_for_function('typeof LANDS!=="undefined"&&LANDS!==null&&screen==="home"&&window.CTRY_READY',timeout=60000)
     st=await pg.evaluate('EWLib.status()');ok(st['ready'] and st['source']=='network',f"online first visit: release {st['sequence']}, {len(st['fetched'])} files, {st['bytes']/1024:.0f} KB, storage {st['storage']}")
-    L=json.loads(await pg.evaluate('JSON.stringify(LANDS)'));ok(no_stage3(no_grammar(L))==json.load(open(F+'lands.json')),'LANDS identical to the pre-Stage-1 lands.json (+ Stage 2 nameDef/nameOf, Stage 3 quiz links / Quiz Time place only)')
+    L=json.loads(await pg.evaluate('JSON.stringify(LANDS)'));fix=no_stage5(json.load(open(F+'lands.json')));ok(no_stage5(no_stage3(no_grammar(L)))==fix,'LANDS identical to the pre-Stage-1 lands.json (+ Stage 2 nameDef/nameOf, Stage 3 quiz links / Quiz Time place only, Stage 5 library lists and Study shelves)')
     ok(all('nameDef' in i for i in L['decks']['animals']['items']),'Stage 2 grammar fields present on the animal deck')
     pk=json.loads(await pg.evaluate('JSON.stringify(CT.packs.cameroon)'));ok(golive(no_end_copy(pk))==golive(no_end_copy(no_fr(json.load(open(F+'cameroon.json'))))),'Cameroon pack (English) identical to the original, except the go-live approval fields and the 29 Nov end-screen wording')
     qe=pk['payload']['quiz']
@@ -169,6 +181,9 @@ async def main():
     if live: ok(not s5[1] and not s5[2],f'live: no Stage 5 home bar or experience record (record={s5[1]}, bar={s5[2]})')
     else:
       ok(s5[1] and s5[2],f'test site: Stage 5 experience record loaded and home bar shown ({s5})')
+      ids=[s.get('id') for s in (L.get('study') or {}).get('sections') or []]
+      ok(bool(L.get('bible')) and bool(L.get('morning')) and bool((L.get('decks') or {}).get('house')),'test site: House, Bible and Mia lists are on LANDS')
+      ok(ids[:6]==['animals','house','flags','letters','numbers','bible'] and ids[6:]==['prayers','morning','cameroon'],f'test site: Study Land has the extra shelves {ids}')
       await pg.evaluate("go('s5treasure')");await pg.wait_for_timeout(600)
       tr=await pg.evaluate("[screen,[...document.querySelectorAll('button,a')].some(x=>/shop|buy|spend/i.test(x.innerText))]")
       ok(tr[0]=='s5treasure' and not tr[1],f'OFFLINE: Treasure opens, no star shop ({tr})');await pg.screenshot(path='/tmp/test-stage5-treasure-offline.png')
