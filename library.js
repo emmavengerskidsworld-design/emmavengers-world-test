@@ -451,9 +451,17 @@ function create(opts) {
           Object.defineProperty(o, '_lt', { value: r.payload.items[i], enumerable: false }); return o }); out.decks[p.key] = D }
       const lex = R('ew.lexicon.letter-sounds'); if (lex) for (const e of lex.payload.entries) out.phonemes[e.text] = e.ipa;
       const st = R('ew.library.study');
-      if (st) { const p = flat(st.payload, ch); out.study = { prompt: p.prompt, sections: p.sections.map(s => { const o = {};
-          for (const [k, v] of Object.entries(s)) { if (k === 'key') o.id = v; else if (k === 'source') o[k] = v.deck ? 'deck:' + key(v.deck) : (v.module || ''); else o[k] = v } return o }) };
+      const mapSec = s => { const o = {};
+        for (const [k, v] of Object.entries(s)) { if (k === 'key') o.id = v; else if (k === 'source') o[k] = v.deck ? 'deck:' + key(v.deck) : (v.module || ''); else o[k] = v } return o };
+      if (st) { const p = flat(st.payload, ch); out.study = { prompt: p.prompt, sections: p.sections.map(mapSec) };
         if (st.evidence && st.evidence.note) out.study._help = st.evidence.note }
+      const exp = R('ew.experience.app');
+      const extra = exp && exp.payload && exp.payload.studyLibrary && exp.payload.studyLibrary.sections;
+      if (extra && extra.length && out.study) {
+        const have = new Set(out.study.sections.map(s => s.id));
+        const xs = flat({ sections: extra }, ch).sections || [];
+        xs.forEach(s => { const o = mapSec(s); if (o.id && !have.has(o.id)) out.study.sections.push(o) });
+      }
       const books = api.find({ type: 'bible-book' });
       if (books.length) {
         out.bible = {};

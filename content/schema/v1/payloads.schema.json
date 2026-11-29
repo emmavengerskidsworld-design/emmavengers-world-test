@@ -3117,6 +3117,15 @@
       "enabled": {"type": "boolean"}
      }
     },
+    "studyLibrary": {
+     "type": "object",
+     "description": "Extra Study Land shelves on a draft experience (preview/test only). Appended to the published library shelves so live Study Land stays unchanged. Used to bring every current learnable set into the library (prayers, Mia's Day, Cameroon facts and stories).",
+     "additionalProperties": false,
+     "required": ["sections"],
+     "properties": {
+      "sections": {"$ref": "#/$defs/library/properties/sections"}
+     }
+    },
     "lands": {
      "type": "object",
      "description": "per land key (taxonomy.lands): a short description for the land list and screen readers, and its sticker",

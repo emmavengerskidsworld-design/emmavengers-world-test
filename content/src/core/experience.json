@@ -1250,6 +1250,40 @@
     },
     "landHub": {
      "enabled": true
+    },
+    "studyLibrary": {
+     "sections": [
+      {
+       "key": "prayers",
+       "name": {"en": "Prayers", "fr": "Prières"},
+       "color": "#7c3aed",
+       "icon": "img/world/places/prayer.webp",
+       "source": {"deck": "ew.deck.prayers"},
+       "intro": {
+        "en": "Prayer Corner! Tap a prayer and let's pray together!",
+        "fr": "Le Coin prière ! Touche une prière et prions ensemble !"
+       }
+      },
+      {
+       "key": "morning",
+       "name": {"en": "Mia's Day", "fr": "La journée de Mia"},
+       "color": "#ff6fae",
+       "icon": "img/morning/card.jpg",
+       "source": {"module": "morning"},
+       "intro": {"en": "Mia's Day", "fr": "La journée de Mia"}
+      },
+      {
+       "key": "cameroon",
+       "name": {"en": "Cameroon", "fr": "Cameroun"},
+       "color": "#007a3d",
+       "icon": "img/world/countries/cameroon-flag.webp",
+       "source": {"module": "cameroon"},
+       "intro": {
+        "en": "We're in Cameroon! What shall we explore?",
+        "fr": "Nous sommes au Cameroun ! Qu'allons-nous découvrir ?"
+       }
+      }
+     ]
     }
    }
   }

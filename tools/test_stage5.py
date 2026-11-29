@@ -210,8 +210,15 @@ async def main():
         await ev("go('morning')"); await pg.wait_for_timeout(700)
         await ev("""(()=>{if(!document.querySelector('.s5toast')){const d=document.createElement('div');d.className='s5toast';d.textContent='Today\\u2019s goal';document.body.appendChild(d)}})()""")
         await pg.wait_for_timeout(200)
-        ov = await ev("""(()=>{const t=document.querySelector('.s5toast');if(!t)return 'no-toast';const tr=t.getBoundingClientRect();const hits=[...document.querySelectorAll('.mopt,.mstage img,button.mopt')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&tr.left<r.right&&r.left<tr.right&&tr.top<r.bottom&&r.top<tr.bottom});return hits.map(e=>(e.className||e.tagName)+'')})()""")
+        ov = await ev("""(()=>{const t=document.querySelector('.s5toast');if(!t)return 'no-toast';const tr=t.getBoundingClientRect();const hits=[...document.querySelectorAll('.mopt,.mstage img,button.mopt,.prompt,button.say')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&tr.left<r.right&&r.left<tr.right&&tr.top<r.bottom&&r.top<tr.bottom});return hits.map(e=>(e.className||e.tagName)+'')})()""")
         check(ov == [] or ov == 'no-toast', f"Today's goal toast does not cover Mia's morning pictures ({ov})")
+        await ev("document.querySelectorAll('.s5toast').forEach(e=>e.remove())")
+        await ev("go('ssec',{s:'cameroon'})")
+        await pg.wait_for_timeout(500)
+        await ev("(()=>{if(!document.querySelector('.s5toast')){const d=document.createElement('div');d.className='s5toast';d.textContent='Today\u2019s goal';document.body.appendChild(d)}})()")
+        await pg.wait_for_timeout(200)
+        ov2 = await ev("(()=>{const t=document.querySelector('.s5toast');if(!t)return 'no-toast';const tr=t.getBoundingClientRect();const hits=[...document.querySelectorAll('.prompt,button.say,.stile')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&tr.left<r.right&&r.left<tr.right&&tr.top<r.bottom&&r.top<tr.bottom});return hits.map(e=>(e.className||e.tagName)+'')})()")
+        check(ov2 == [] or ov2 == 'no-toast', f"Today's goal toast does not cover the Study shelf prompt ({ov2})")
         await ev("document.querySelectorAll('.s5toast').forEach(e=>e.remove())")
         # ---- French ----
         if 'fr' in await ev("EWi18n.offered().map(l=>l.tag)"):

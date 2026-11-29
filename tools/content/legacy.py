@@ -73,21 +73,31 @@ def lands(recs, locales, chain=('en',), seen=None):
     lex = recs.get('ew.lexicon.letter-sounds')
     if lex:
         out['phonemes'] = {e['text']: e['ipa'] for e in lex['payload']['entries']}
+    def _map_study_sec(s, recs):
+        o = {}
+        for k, v in s.items():
+            if k == 'key': o['id'] = v
+            elif k == 'source':
+                o[k] = 'deck:' + _key(recs, v['deck']) if 'deck' in v else v.get('module', '')
+            else: o[k] = v
+        return o
     st = recs.get('ew.library.study')
     if st:
         p = flat_en(st['payload'], locales)
-        secs = []
-        for s in p['sections']:
-            o = {}
-            for k, v in s.items():
-                if k == 'key': o['id'] = v
-                elif k == 'source':
-                    o[k] = 'deck:' + _key(recs, v['deck']) if 'deck' in v else v.get('module', '')
-                else: o[k] = v
-            secs.append(o)
+        secs = [_map_study_sec(s, recs) for s in p['sections']]
         out['study'] = {'prompt': p['prompt'], 'sections': secs}
         if st.get('evidence', {}).get('note'):
             out['study']['_help'] = st['evidence']['note']
+    exp = recs.get('ew.experience.app')
+    extra = ((exp or {}).get('payload') or {}).get('studyLibrary', {}).get('sections')
+    if extra and out.get('study'):
+        have = {s['id'] for s in out['study']['sections']}
+        xs = flat_en({'sections': extra}, locales).get('sections') or []
+        for s in xs:
+            o = _map_study_sec(s, recs)
+            if o.get('id') and o['id'] not in have:
+                out['study']['sections'].append(o)
+                have.add(o['id'])
     books = sorted((r for r in recs.values() if r.get('type') == 'bible-book'), key=lambda r: (r['payload'].get('order') or 0, r['id']))
     if books:
         out['bible'] = {}

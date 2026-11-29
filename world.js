@@ -309,6 +309,24 @@ function studyItems(s){const src=s.source||'';
  if(s.items)return s.items.map(it=>({label:it.name,img:it.img,thumb:it.img,text:it.text||'',say:it.say||[it.name]}));
  if(src==='house')return HOUSE_ALL().map(it=>({label:it.name[0].toUpperCase()+it.name.slice(1),img:full(it),thumb:crop(it),text:it.use,say:[it.use],group:ROOM_NAME[it.room]||it.room}));
  if(src==='bible')return Object.entries(BIBLE).map(([k,b])=>({label:b.title,img:bImg(b,'cover'),thumb:bImg(b,'thumb'),book:k}));
+ if(src==='morning'){const M=(typeof LANDS!=='undefined'&&LANDS.morning)||null;if(!M||!M.steps)return[];
+  const base=M.imgBase||'img/morning/';
+  return M.steps.map(st=>{const label=st.title||st.id||'';const img=base+(st.img||'');
+    const say=[st.narr,st.prayer].filter(Boolean);
+    return {label,img,thumb:img,text:st.narr||'',say}})}
+ if(src==='cameroon'){if(!window.EWLib||!EWLib.find)return[];
+  const flag='img/world/countries/cameroon-flag.webp';
+  const pick=lt=>{if(lt==null||lt==='')return '';if(typeof lt==='string')return lt;try{return (EWLib.pick?EWLib.pick(lt).text:lt.en)||''}catch(e){return lt.en||''}};
+  const cards=EWLib.find({type:'learn-card'}).filter(r=>(r.id||'').indexOf('cameroon')>=0)
+    .slice().sort((a,b)=>String((a.payload&&a.payload.key)||a.id).localeCompare(String((b.payload&&b.payload.key)||b.id)));
+  const out=cards.map(r=>{const text=pick(r.payload&&r.payload.text);const label=((text.split(/[.!?]/)[0])||'Cameroon').trim();
+    return {label,img:flag,thumb:flag,text,say:text?[text]:[]}});
+  const stories=EWLib.find({type:'story'}).filter(r=>(r.id||'').indexOf('cameroon')>=0)
+    .slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  stories.forEach(r=>{const title=pick(r.payload&&r.payload.title);const pages=(r.payload&&r.payload.pages)||{};
+    const arr=pages.big||pages.all||pages.little||[];const texts=arr.map(pg=>pick(pg&&pg.text)).filter(Boolean);
+    out.push({label:title||'Story',img:flag,thumb:flag,text:texts.join('\n\n'),say:[title].concat(texts).filter(Boolean)})});
+  return out}
  if(src.startsWith('deck:')){const D=wDeck(src.slice(5));if(!D)return[];return D.items.map(it=>{
   const img=D.kind==='country'?it.flag:it.img;
   const label=D.kind==='letter'?`${it.id} · ${it.word}`:D.kind==='number'?`${it.n} · ${it.word}`:it.name;
