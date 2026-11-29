@@ -36,6 +36,15 @@ def no_stage3(L):   # Stage 3 quiz engine: places gain a 'quiz' link to their qu
     l['places']=[p for p in l.get('places',[]) if p.get('type')!='bank']
     for p in l['places']:p.pop('quiz',None)
   return L
+# 29 Nov 2026: Cameroon end screen is praise, not a daily limit (Play again is the main button)
+NEW_END={'exhausted':{'en':"Great job! You've done all the new Cameroon questions. Play again?",
+                      'fr':"Bravo ! Tu as fait toutes les nouvelles questions sur le Cameroun. On rejoue ?"},
+         'practise':{'en':'Play again','fr':'Rejouer'}}
+def no_end_copy(x):
+  x=copy.deepcopy(x); q=(x.get('payload') or {}).get('quiz') or {}
+  for k in ('exhausted','practise'):
+    if k in q: q[k]=json.load(open(F+'cameroon.json'))['payload']['quiz'][k]
+  return x
 async def voice_tap(pg,lg):
   await pg.evaluate("go('clearn',{c:'cameroon',i:0})");await pg.wait_for_timeout(1500)
   await pg.evaluate('__ev=[];stopVoice()');await pg.wait_for_timeout(200);await pg.tap('#cnext');e=None
@@ -55,7 +64,8 @@ async def main():
     st=await pg.evaluate('EWLib.status()');ok(st['ready'] and st['source']=='network',f"online first visit: release {st['sequence']}, {len(st['fetched'])} files, {st['bytes']/1024:.0f} KB, storage {st['storage']}")
     L=json.loads(await pg.evaluate('JSON.stringify(LANDS)'));ok(no_stage3(no_grammar(L))==json.load(open(F+'lands.json')),'LANDS identical to the pre-Stage-1 lands.json (+ Stage 2 nameDef/nameOf, Stage 3 quiz links / Quiz Time place only)')
     ok(all('nameDef' in i for i in L['decks']['animals']['items']),'Stage 2 grammar fields present on the animal deck')
-    pk=json.loads(await pg.evaluate('JSON.stringify(CT.packs.cameroon)'));ok(golive(pk)==golive(no_fr(json.load(open(F+'cameroon.json')))),'Cameroon pack (English) identical to the original, except the go-live approval fields')
+    pk=json.loads(await pg.evaluate('JSON.stringify(CT.packs.cameroon)'));ok(golive(no_end_copy(pk))==golive(no_fr(json.load(open(F+'cameroon.json')))),'Cameroon pack (English) identical to the original, except the go-live approval fields and the 29 Nov end-screen wording')
+    qe=pk['payload']['quiz'];ok(qe['exhausted']==NEW_END['exhausted'] and qe['practise']==NEW_END['practise'] and 'for today' not in qe['exhausted']['en'].lower(),'Cameroon end screen: praise wording, Play again, not a daily limit')
     await pg.evaluate("go('land',{id:'world'})");await pg.wait_for_timeout(800)
     await pg.click('.wplace[data-p="cameroon"]');await pg.wait_for_timeout(1500)
     s=await pg.evaluate('screen');t=await pg.evaluate('document.querySelector("#main")?document.querySelector("#main").innerText.slice(0,120):document.body.innerText.slice(0,120)')
@@ -74,7 +84,8 @@ async def main():
     try: await pg.wait_for_function("EWi18n.lang==='fr'&&!document.querySelector('.clang[disabled]')&&(document.querySelector('.cmodes .cmode b')||{}).textContent==='Apprendre'",timeout=30000);fr=True
     except Exception: fr=False
     lab=await pg.evaluate("[...document.querySelectorAll('.cmodes .cmode b')].map(b=>b.textContent)");ok(fr and lab==['Apprendre','Jouer','Quiz','Histoires'],f'switch to French: labels {lab}')
-    pk=json.loads(await pg.evaluate('JSON.stringify(CT.packs.cameroon)'));ok(golive(pk)==golive(json.load(open(F+'cameroon.json'))),'French: Cameroon pack with French identical to the original')
+    pk=json.loads(await pg.evaluate('JSON.stringify(CT.packs.cameroon)'));ok(golive(no_end_copy(pk))==golive(json.load(open(F+'cameroon.json'))),'French: Cameroon pack with French identical to the original, except the 29 Nov end-screen wording')
+    ok(pk['payload']['quiz']['exhausted']['fr']==NEW_END['exhausted']['fr'] and pk['payload']['quiz']['practise']['fr']==NEW_END['practise']['fr'],'French end screen: praise wording (pending fluent review), Rejouer')
     e=await voice_tap(pg,'fr');ok(bool(e) and 'voice/' in e['src'] and 'TTS' not in e['all'],f"French tap plays a recorded clip ({e and e['src'].split('/')[-1]}, {e and e['ms']} ms)")
     await pg.evaluate("go('ctry',{c:'cameroon'})");await pg.wait_for_timeout(1200);await pg.click('.clang[data-lang="en"]')
     try: await pg.wait_for_function("EWi18n.lang==='en'&&(document.querySelector('.cmode[data-mode=learn] b')||{}).textContent==='Learn'",timeout=30000);en=True

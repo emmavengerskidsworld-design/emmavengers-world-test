@@ -2,7 +2,7 @@
 World Land -> Cameroon -> age choice -> hub with 4 full-screen modes (Learn / Play / Quiz / Stories) in BOTH age bands:
 every Learn card (L1-L6b little, B1a-B9 big) shows the exact pack text, all 7 Play activities are played to the end,
 quiz rounds draw only from the band's pool with no repeat inside a round, options are shuffled but the key stays bound
-to the option id, the pool-exhaustion rule (Finish / Practise again -> labelled practice repeat) works, stories page through,
+to the option id, the daily-set end screen (Play again as the main button, never worded as a limit; practice repeat is labelled) works, stories page through,
 English/French switch changes the text, Ari/Ezra lines are exactly the pack lines, back navigation, every spoken line has
 a recorded clip, no console errors; then one online visit -> OFFLINE reload -> Cameroon still works from the service worker.
 Phone screenshots go to shots_dir (default /workspace/cameroon-pilot-shots)."""
@@ -48,7 +48,7 @@ async def set_age(pg,age):
 async def answer_quiz_round(pg,tag,wrong_first=False):
     """answers every question of the current round; returns the item ids seen"""
     ids=[]
-    for _ in range(12):
+    for _ in range(40):
         s=await pg.evaluate('screen')
         if s!='cquiz' or not await pg.query_selector('.copt'):break
         q=await pg.evaluate('CT.qcur');ids.append(q['id'])
@@ -164,21 +164,22 @@ async def online(b,url,vw,vh):
             await pg.evaluate("go('cquiz',{c:'cameroon'})")
             if band=='big':await pg.wait_for_selector('[data-pool]');await shot(pg,'08-quiz-choose-big.png',vw);await pg.click(f'[data-pool="{pool}"]')
             await pg.wait_for_selector('.copt');await layout(pg,f'{tag} quiz {pool}');await shot(pg,f'09-quiz-question-{pool}.png',vw)
-            bands={'little':['5-7'],'big':['8-10'],'deep':['11-13']}[pool];n={'little':4,'big':5,'deep':5}[pool];poolsize=sum(1 for x in BANK['items'] if x['band'] in bands)
+            bands={'little':['5-7'],'big':['8-10'],'deep':['11-13']}[pool];poolsize=sum(1 for x in BANK['items'] if x['band'] in bands)
             ids=await answer_quiz_round(pg,f'{tag} quiz {pool}',wrong_first=True)
-            ok(len(ids)==n and len(set(ids))==n,f'{tag} quiz {pool}: round of {n} with no repeats {ids}')
+            ok(len(ids)==poolsize and len(set(ids))==poolsize,f'{tag} quiz {pool}: first sitting is every new question ({poolsize}) with no repeats {ids}')
             ok(all([x for x in BANK['items'] if x['id']==i][0]['band'] in bands for i in ids),f'{tag} quiz {pool}: only {bands} items')
             ok(await scr(pg,'cdone')=='cdone',f'{tag} quiz {pool}: round ends on done card')
             seen=set(ids)
-            while poolsize-len(seen)>=n:   # more fresh rounds while enough unseen items remain
-                await pg.click('#cagain2');await pg.wait_for_selector('.copt');r=await answer_quiz_round(pg,f'{tag} quiz {pool} r');ok(not seen&set(r),f'{tag} quiz {pool}: later round uses unseen items only');seen|=set(r)
             await pg.click('#cagain2');await pg.wait_for_timeout(200)
-            ok(await pg.is_visible('#cexh') and (await pg.text_content('#cexh')).strip()==PK['payload']['quiz']['exhausted']['en'],f'{tag} quiz {pool}: pool exhaustion message ({poolsize} items, {len(seen)} seen)')
-            ok(await pg.is_visible('#cfinish') and await pg.is_visible('#cpractise'),f'{tag} quiz {pool}: Finish + Practise again buttons')
+            msg=(await pg.text_content('#cexh')).strip();want=PK['payload']['quiz']['exhausted']['en']
+            ok(await pg.is_visible('#cexh') and msg==want and 'for today' not in msg.lower() and 'limit' not in msg.lower(),f'{tag} quiz {pool}: friendly end message after all new questions ({poolsize} items, {len(seen)} seen): {msg!r}')
+            ok(await pg.is_visible('#cfinish') and await pg.is_visible('#cpractise'),f'{tag} quiz {pool}: Play again + Finish buttons')
+            cls=(await pg.get_attribute('#cpractise','class')) or ''
+            ok('main' in cls,f'{tag} quiz {pool}: Play again is the main button ({cls})')
             if pool!='deep':await shot(pg,f'10-quiz-exhausted-{pool}.png',vw)
             await pg.click('#cpractise');await pg.wait_for_selector('.copt')
             ok('Practice repeat' in await pg.text_content('.cprog'),f'{tag} quiz {pool}: repeat round labelled "Practice repeat"')
-            r=await answer_quiz_round(pg,f'{tag} quiz {pool} practice');ok(len(r)==len(set(r))==min(n,poolsize),f'{tag} quiz {pool}: practice round has no repeats')
+            r=await answer_quiz_round(pg,f'{tag} quiz {pool} practice');ok(len(r)==len(set(r))==poolsize,f'{tag} quiz {pool}: practice round has every item once, no repeats')
             ev=await pg.evaluate("JSON.parse(localStorage.emmaCtry).events.filter(e=>e.repeat).length");ok(ev>=len(r),f'{tag} quiz {pool}: practice answers recorded as repeats')
             await pg.click('#cagain2');await pg.wait_for_timeout(150);await pg.click('#cfinish');ok(await scr(pg,'cdone')=='cdone','Finish -> done card')
         # ---- Stories

@@ -110,7 +110,7 @@ body.ctry main{padding-bottom:24px}
 .cstoryart{min-height:150px;padding-bottom:26px}.cstoryart .cscene{width:44%}.cstoryart .cgrid{width:min(100%,250px)}
 .cstoryimg{max-width:100%;max-height:200px;border-radius:14px}.cstoryimg.sm{max-height:150px}
 .cbigari{height:170px;width:auto;align-self:center}
-@media (min-width:700px){.cmodes:not(.one){grid-template-columns:repeat(4,1fr)}.cmodes.one{grid-template-columns:repeat(3,1fr)}.cexh .cmodes.one{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.cmodes:not(.one){grid-template-columns:repeat(4,1fr)}.cmodes.one{grid-template-columns:repeat(3,1fr)}.cexh .cmodes.one{grid-template-columns:1fr}}
 @media (max-width:359px){.cari{display:none}.cbub img{display:none}}
 .csettings{gap:8px}.csettings .cseg button,.csettings .cbtn2{font-size:15px;padding:6px 10px}
 .cstitle{margin:0;text-align:center;color:#fff;font-size:22px;text-shadow:0 2px 0 #0d3f6e}

@@ -159,8 +159,16 @@ const wQuizId=p=>p.quiz||('place:'+p.id);
    ages 8-13 hear nothing automatically: speaker button, tap an answer to hear its word, or turn "Read to me" on */
 const wVoice=R=>window.EWQuiz&&EWQuiz.voiceFor?EWQuiz.voiceFor(R,EWQuiz.childBand()):{question:true,answers:false,speakerAnswers:false,tap:false,toggle:false};
 const wTry=()=>(window.worldTry&&worldTry())||TRY[Math.random()*TRY.length|0];
-function wquiz(a){const L=landById(a.l),p=placeById(L,a.p),D=wDeck(p.deck);curLand=L.id;const pool=D.items.filter(it=>it.hunt!==false);const R=wRules(p);
- if(!a.r)wStart(a,p,Math.min(p.rounds||EWQuiz.roundSize(R,null,8),pool.length*2));
+function wquiz(a){const L=landById(a.l),p=placeById(L,a.p),D=wDeck(p.deck);curLand=L.id;let pool=D.items.filter(it=>it.hunt!==false);const R=wRules(p);
+ const itemId=it=>(D.kind?D.kind+':':'')+(it.id||it.n);
+ if(!a.r){let total=Math.min(p.rounds||EWQuiz.roundSize(R,null,8),Math.max(pool.length,1)*2);
+  if(window.EWQuiz&&EWQuiz.usesDailySet&&EWQuiz.usesDailySet(R)&&pool.length){
+   const ds=EWQuiz.dailySet({pool:pool.map(it=>({id:itemId(it)})),rules:R,band:EWQuiz.childBand(),key:wQuizId(p),progress:EWQuiz.progress.get(),expand:true,profile:EWQuiz.progress.profile()});
+   const keep=new Set(ds.learn);pool=pool.filter(it=>keep.has(itemId(it)));total=ds.quizCount}
+  wStart(a,p,total)}
+ else if(window.EWQuiz&&EWQuiz.usesDailySet&&EWQuiz.usesDailySet(R)&&pool.length){
+  const ds=EWQuiz.dailySet({pool:pool.map(it=>({id:itemId(it)})),rules:R,band:EWQuiz.childBand(),key:wQuizId(p),progress:EWQuiz.progress.get(),expand:true,profile:EWQuiz.progress.profile()});
+  const keep=new Set(ds.learn);pool=pool.filter(it=>keep.has(itemId(it)))}
  $('#title').textContent=p.name;
  const q=EWQuiz.deckQuestion(pool,state,R),t=q.target,ch=q.choices;const ask=wFill(p.ask,t);
  const VM=wVoice(R),AS=(EWQuiz.generator(p.quiz||null)||{}).answerSay,word=c=>AS?EWQuiz.deckSay(c,AS):null,answers=ch.map(word).filter(Boolean);
@@ -194,7 +202,7 @@ function wcount(a){const L=landById(a.l),p=placeById(L,a.p),NUM=wDeck(p.deck).it
 function wreward(a){const L=landById(a.l),p=placeById(L,a.p);curLand=L.id;const s=window.EWQuiz?EWQuiz.stars(state.miss||0,wRules(p)):starsForMiss(state.miss||0),n=state.score,tot=state.total;if(window.EWQuiz)EWQuiz.progress.finish(wQuizId(p),s);
  const sv=wSave();sv.best=sv.best||{};sv.best[p.id]=Math.max(s,sv.best[p.id]||0);wPut(sv);
  $('#title').textContent=T('greatJob');sfx.win();
- main.innerHTML=`<div class="reward"><h1>${esc(T('greatJob'))}</h1><div class="bigstars">${[0,1,2].map(i=>`<span style="${i<s?'':'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('')}</div><div class="prompt">${esc(T('finished',{name:p.name,n,total:tot}))}<br>${esc(T('totalStars',{stars}))}</div><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">${esc(T('playAgain'))}</button><button class="btn" id="tomap">${esc(T('backToMap'))}</button></div></div>`;
+ main.innerHTML=`<div class="reward"><h1>${esc(T('greatJob'))}</h1><div class="bigstars">${[0,1,2].map(i=>`<span style="${i<s?'':'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('')}</div><div class="prompt">${esc(T('finished',{name:p.name,n,total:tot}))}<br>${esc(T('totalStars',{stars}))}</div><div class="qendbtns"><button class="btn main" id="again">${esc(T('playAgain'))}</button><button class="btn secondary" id="tomap">${esc(T('backToMap'))}</button></div></div>`;
  say(T('levelComplete'),1);confetti(200);for(let i=0;i<4;i++)setTimeout(()=>burst(innerWidth*(.2+.2*i),innerHeight*.35),i*250);
  $('#again').onclick=()=>{sfx.tap();go(p.type==='count'?'wcount':'wquiz',{l:L.id,p:p.id})};
  $('#tomap').onclick=()=>{sfx.tap();go('land',{id:L.id})}}

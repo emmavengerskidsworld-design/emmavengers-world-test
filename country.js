@@ -268,18 +268,27 @@ function gInquiry(g){const bank=CT.banks[CT.cur.payload.slug],q5=bank.items.find
 /* ---- Quiz: finite bank by age band, no repeats in a round, "seen today" memory, pool-exhaustion rule ---- */
 function ctQ(it){const lk=CT.cur.payload.quiz.localeKeys;return it[lk[ctLang()]]||it.en}
 function ctQuizState(){const P=ctProg(),k=CT.cur.payload.slug;P[k]=P[k]||{};let q=P[k].quiz||{};const t=ctToday();
- if(q.day!==t){q={day:t,seen:{},prev:q.seen||q.prev||{}}}P[k].quiz=q;ctPutProg(P);return q}
+ if(q.day!==t){q={day:t,seen:{},prev:q.seen||q.prev||{},prevLearn:q.learn||q.prevLearn||{}}}P[k].quiz=q;ctPutProg(P);return q}
 function ctSaveQuiz(q){const P=ctProg(),k=CT.cur.payload.slug;P[k]=P[k]||{};P[k].quiz=q;ctPutProg(P)}
 function ctPool(name){const Q=CT.cur.payload.quiz,bands=Q.pools[name];return CT.banks[CT.cur.payload.slug].items.filter(it=>bands.includes(it.band)&&it.status!=='withdrawn')}
 /* Stage 3: the round is built by the quiz engine (quiz.js) with the bank's rules (ew.quizrules.country-classic:
-   selection fresh-today = only items not yet seen today, preferring ones not seen last time; null when exhausted ->
-   Finish / Practise again). Pools and round sizes stay in the country's quiz data. */
+   selection daily-set = today's learn set + mixed quiz, never-seen with due review; null when today's new questions
+   are all done -> Play again, never worded as a limit). Pools stay in the country's quiz data. */
 const ctBankId=()=>CT.banks[CT.cur.payload.slug].bank;
 const ctRules=()=>EWQuiz.rules(ctBankId());
 const CT_POOL_BAND={little:'5-7',big:'8-10',deep:'11-13'};
-function ctBuildRound(name,practice){const Q=CT.cur.payload.quiz,n=Q.roundSize[name],pool=ctPool(name),qs=ctQuizState(),R=ctRules();
- const ids=EWQuiz.buildRound({pool:pool.map(it=>({id:it.id})),n,practice,strategy:R.selection,seen:qs.seen[name]||[],prev:qs.prev[name]||[],progress:EWQuiz.progress.get()});
- if(!ids&&R.exhaustion==='reshuffle')return EWQuiz.buildRound({pool:pool.map(it=>({id:it.id})),n,practice:true});return ids}
+function ctBuildRound(name,practice){const Q=CT.cur.payload.quiz,pool=ctPool(name),qs=ctQuizState(),R=ctRules();
+ const band=CT_POOL_BAND[name]||'5-7',mapped=pool.map(it=>({id:it.id}));
+ const nPract=Math.min((EWQuiz.quizSizeFor?EWQuiz.quizSizeFor(R,band,Q.roundSize[name]):Q.roundSize[name])||Q.roundSize[name],pool.length);
+ if(practice){const ids=EWQuiz.buildRound({pool:mapped,n:nPract,practice:true});return ids}
+ if(EWQuiz.usesDailySet&&EWQuiz.usesDailySet(R)){
+  const ds=EWQuiz.dailySet({pool:mapped,rules:R,band,key:ctBankId()+':'+name,progress:EWQuiz.progress.get(),day:qs.day,today:EWQuiz.dayNum(),prev:qs.prevLearn&&qs.prevLearn[name]||[],profile:EWQuiz.progress.profile()});
+  qs.learn=qs.learn||{};qs.learn[name]=ds.learn;ctSaveQuiz(qs);
+  const ids=EWQuiz.buildRound({pool:mapped,strategy:'daily-set',daily:ds,seen:qs.seen[name]||[]});
+  if(!ids&&R.exhaustion==='reshuffle')return EWQuiz.buildRound({pool:mapped,n:nPract,practice:true});return ids}
+ const n=Q.roundSize[name];
+ const ids=EWQuiz.buildRound({pool:mapped,n,practice:false,strategy:R.selection,seen:qs.seen[name]||[],prev:qs.prev[name]||[],progress:EWQuiz.progress.get()});
+ if(!ids&&R.exhaustion==='reshuffle')return EWQuiz.buildRound({pool:mapped,n,practice:true});return ids}
 window.__ctBuildRound=ctBuildRound;
 function cquiz(a){if(ctRequire(a,cquiz))return;ctTop(UT('quiz'));const band=ctBand();
  if(!a.pool){if(band==='little'){go('cquiz',ctA({pool:'little'}));return}
@@ -310,9 +319,9 @@ function cquiz(a){if(ctRequire(a,cquiz))return;ctTop(UT('quiz'));const band=ctBa
  if(a.i+1<a.round.length){const nx=ctQ(bank.items.find(x=>x.id===a.round[a.i+1]));warmVoice([nx.prompt],1)}}
 function ctExhausted(a){const Q=CT.cur.payload.quiz;ctTop(UT('quiz'));
  main.innerHTML=`<div class="cscr cexh"><img class="cbigari" src="img/world/guides/ari-thumbs.webp" alt="Ari"><p class="ctext" id="cexh">${esc(LT(Q.exhausted))}</p>
-  <div class="cmodes one"><button class="cmode" id="cfinish"><i>🏁</i><b>${esc(LT(Q.finish))}</b></button><button class="cmode" id="cpractise"><i>🔁</i><b>${esc(LT(Q.practise))}</b></button></div>${GUIDE_HTML}</div>`;
- $('#cfinish').onclick=()=>{sfx.tap();go('cdone',ctA({mode:'quiz',pool:a.pool}))};
- $('#cpractise').onclick=()=>{sfx.tap();go('cquiz',ctA({pool:a.pool,practice:true}))};ctBind();ctSay([LT(Q.exhausted)])}
+  <div class="qendbtns"><button class="btn main" id="cpractise"><i aria-hidden="true">🔁</i> ${esc(LT(Q.practise))}</button><button class="btn secondary" id="cfinish">${esc(LT(Q.finish))}</button></div>${GUIDE_HTML}</div>`;
+ $('#cpractise').onclick=()=>{sfx.tap();go('cquiz',ctA({pool:a.pool,practice:true}))};
+ $('#cfinish').onclick=()=>{sfx.tap();go('cdone',ctA({mode:'quiz',pool:a.pool}))};ctBind();ctSay([LT(Q.exhausted)])}
 
 /* ---- Stories: page-by-page reader (Little = 5 pages, Big = 8 for S2), ungraded reflection, nothing saved ---- */
 function cstory(a){if(ctRequire(a,cstory))return;ctTop(UT('stories'));const S=CT.cur.payload.stories;

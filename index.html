@@ -39,6 +39,13 @@ header{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:ma
 .title{flex:1;text-align:center;color:#ffd21f;font-size:clamp(20px,4.2vw,40px);text-shadow:0 3px 0 #b8560a,0 6px 10px rgba(0,0,0,.3);letter-spacing:1px;line-height:1.05}
 .btn{border:none;cursor:pointer;font:inherit;border-radius:22px;padding:12px 20px;font-size:clamp(18px,3vw,28px);background:linear-gradient(#ffe45c,#ffb800);color:#7a3a00;box-shadow:0 6px 0 #c77800,0 10px 16px rgba(0,0,0,.25);transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c77800}
+.btn.main{font-size:clamp(22px,4.4vw,34px);padding:16px 28px;min-width:min(100%,280px);min-height:64px}
+.btn.secondary{background:linear-gradient(#fff8e7,#f0e0b8);color:#7a3a00;box-shadow:0 4px 0 #d2b07a,0 8px 12px rgba(0,0,0,.16);font-size:clamp(16px,3vw,24px)}
+.btn.secondary:active{box-shadow:0 2px 0 #d2b07a}
+.qendbtns{display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;width:100%;max-width:420px;margin:16px auto 0}
+.qendbtns .btn{width:100%}
+.cexh .qendbtns{margin-top:20px}
+.cexh .btn.main i{font-style:normal;margin-right:6px}
 .back{min-width:64px;min-height:56px;font-size:30px;padding:6px 16px}
 .pill{background:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(16px,2.6vw,26px);box-shadow:0 4px 0 #c9d9f2;white-space:nowrap}
 main{flex:1;overflow:auto;padding:10px 16px 20px;display:flex;flex-direction:column;align-items:center}

@@ -34,7 +34,7 @@ async def settle(pg,cond,tag,t=8000):
     except Exception:
         log('  DIAG',tag,await pg.evaluate(DIAG));raise
 async def play_quiz(pg,tag):
-    for _ in range(12):
+    for _ in range(40):
         if await pg.evaluate("screen")=='wreward':break
         await pg.wait_for_selector('[data-ok="1"]:not([disabled])',timeout=5000)
         await pg.click('[data-ok="1"]');await settle(pg,"screen==='wreward'||!document.querySelector('[data-ok=\"1\"][disabled]')",tag)
