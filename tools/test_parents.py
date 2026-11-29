@@ -2,6 +2,8 @@
 import asyncio, threading, functools, http.server, re
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 ROOT=Path(__file__).resolve().parents[1]; SHOT=Path('/workspace/app/shots'); SHOT.mkdir(parents=True,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -28,7 +30,7 @@ async def main():
         assert await pg.evaluate('emmaBack()') is True and await pg.query_selector('#ppanel') is None
         assert await pg.evaluate('emmaBack()') is False  # home screen -> app exits
         # world map -> Faith Land -> Bible Land; back goes Bible -> Faith Land -> world map -> exit
-        await pg.click('.wsignb[data-l="faith"]'); await pg.click('.wplace[data-p="bible"]'); assert await pg.evaluate('screen')=='bible'
+        await pg.click('.wsignb[data-l="faith"]'); await wait_land(pg); await open_place(pg,'bible'); assert await pg.evaluate('screen')=='bible'
         assert await pg.evaluate('emmaBack()') is True; await pg.wait_for_timeout(300); assert await pg.evaluate('screen')=='land'
         assert await pg.evaluate('emmaBack()') is True; await pg.wait_for_timeout(300); assert await pg.evaluate('screen')=='home'
         assert await pg.evaluate('emmaBack()') is False

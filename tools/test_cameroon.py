@@ -9,6 +9,8 @@ Phone screenshots go to shots_dir (default /workspace/cameroon-pilot-shots)."""
 import asyncio,threading,functools,http.server,sys,json,os,re
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1] if len(sys.argv)>1 else '/workspace/cameroon-pilot-shots');OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT/'tools'))
 from content import hydrate,legacy  # the expected text comes from the content library (hash-verified), in the legacy pack shape
@@ -72,10 +74,10 @@ async def online(b,url,vw,vh):
     await pg.wait_for_function('LANDS!==null&&screen==="home"&&window.CTRY_READY',timeout=20000)
     # World Land shows the Cameroon place (data-driven from the content library) and the old activities still exist
     await pg.click('.wsignb[data-l="world"]');await scr(pg,'land')
-    ok(await pg.is_visible('.wplace[data-p="cameroon"]'),f'{vw}: World Land has a Cameroon place')
-    ok(await pg.is_visible('.wplace[data-p="countries"]') and await pg.is_visible('.wplace[data-p="flagquiz"]'),f'{vw}: Country Cards + Flag Quiz still there')
+    ok(await place_visible(pg,'cameroon'),f'{vw}: World Land has a Cameroon place')
+    ok(await place_visible(pg,'countries') and await place_visible(pg,'flagquiz'),f'{vw}: Country Cards + Flag Quiz still there')
     await shot(pg,'01-world-land.png',vw)
-    await pg.click('.wplace[data-p="cameroon"]');ok(await scr(pg,'ctry')=='ctry',f'{vw}: Cameroon opens')
+    await open_place(pg,'cameroon');ok(await scr(pg,'ctry')=='ctry',f'{vw}: Cameroon opens')
     ok(await pg.is_visible('.cage[data-age="little"]') and await pg.is_visible('.cage[data-age="big"]'),f'{vw}: first visit asks Little 5-7 / Big 8-13')
     await shot(pg,'02-age-choice.png',vw)
     await pg.click('.cage[data-age="little"]');await scr(pg,'ctry');await pg.wait_for_selector('.cmode[data-mode="learn"]')
@@ -224,7 +226,7 @@ async def online(b,url,vw,vh):
     await pg.click('#backBtn');ok(await scr(pg,'cplay')=='cplay','header back: game -> play list')
     await pg.evaluate('emmaBack()');ok(await scr(pg,'ctry')=='ctry','emmaBack: play list -> Cameroon hub')
     await pg.go_back();ok(await scr(pg,'land')=='land' and await pg.evaluate('curLand')=='world','browser back: hub -> World Land')
-    await pg.click('.wplace[data-p="cameroon"]');await scr(pg,'ctry')
+    await open_place(pg,'cameroon');await scr(pg,'ctry')
     bubs=await pg.evaluate("[...document.querySelectorAll('#cguide .cbub')].map(b=>b.dataset.line)");ok(bubs==['ezra.fly','ari.cm.arrive-again'],f'later visit says "Welcome back" {bubs}')
     if vw==390:
         res=await pg.evaluate("""()=>{const out={dup:0,band:0,n:0,orders:new Set()};const bank=CT.banks.cameroon.items;

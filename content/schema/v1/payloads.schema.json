@@ -3108,6 +3108,15 @@
       }
      }
     },
+    "landHub": {
+     "type": "object",
+     "description": "When enabled on a draft experience (preview/test only), each land opens on a Learn / Play / Quiz / Stories full-screen hub instead of the place map.",
+     "additionalProperties": false,
+     "required": ["enabled"],
+     "properties": {
+      "enabled": {"type": "boolean"}
+     }
+    },
     "lands": {
      "type": "object",
      "description": "per land key (taxonomy.lands): a short description for the land list and screen readers, and its sticker",
@@ -3144,6 +3153,18 @@
         "minimum": 1,
         "maximum": 20,
         "description": "different places opened in this land before its sticker is found"
+       },
+       "hub": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Place keys from this land, grouped into the four full-screen modes. A missing or empty mode shows an honest coming-later message. Keys that are not on the channel (for example a draft quiz) are skipped.",
+        "properties": {
+         "learn": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+         "play": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+         "quiz": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+         "stories": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+         "visit": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}, "description": "Countries shown on the land hub itself (they have their own Learn / Play / Quiz / Stories)."}
+        }
        }
       }
      }

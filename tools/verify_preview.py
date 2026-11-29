@@ -8,6 +8,10 @@ go-live approval on 2026-11-10: status, editorial.approvalRef, locales.en.status
 full French pack, back to English), and the English voice: a tap plays a clip from voice/ whose bytes are exactly the
 repo's (Stage 2 voice fix: af_aoede E3) clip, with no browser text-to-speech fallback."""
 import asyncio,json,sys,hashlib,copy
+from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 from playwright.async_api import async_playwright
 U=sys.argv[1] if len(sys.argv)>1 else 'https://emmavengerskidsworld-design.github.io/emmavengers-world-preview/'
 import os;R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixtures','legacy-v0')+'/'
@@ -75,8 +79,8 @@ async def main():
       ok(qe.get('exhausted',{}).get('en')==LIVE_END['exhausted']['en'] and qe.get('practise',{}).get('en')==LIVE_END['practise']['en'],'live unchanged: Cameroon end screen still says “for today” / Practise again (praise wording is test-only until approved)')
     else:
       ok(qe.get('exhausted',{}).get('en')==NEW_END['exhausted']['en'] and qe.get('practise',{}).get('en')==NEW_END['practise']['en'] and 'for today' not in qe.get('exhausted',{}).get('en','').lower(),'Cameroon end screen: praise wording, Play again, not a daily limit')
-    await pg.evaluate("go('land',{id:'world'})");await pg.wait_for_timeout(800)
-    await pg.click('.wplace[data-p="cameroon"]');await pg.wait_for_timeout(1500)
+    await pg.evaluate("go('land',{id:'world'})");await wait_land(pg)
+    await open_place(pg,'cameroon');await pg.wait_for_timeout(1500)
     s=await pg.evaluate('screen');t=await pg.evaluate('document.querySelector("#main")?document.querySelector("#main").innerText.slice(0,120):document.body.innerText.slice(0,120)')
     ok(s in('ctry',) or 'Cameroon' in t,f'online: Cameroon opens (screen {s}: {t[:60]!r})');await pg.screenshot(path='/tmp/live-cameroon-online.png')
     # ---- English voice: the tapped line plays the repo's (en.voice in locales.json) clip from voice/, no text-to-speech
@@ -110,12 +114,12 @@ async def main():
     if live:
       ok(not ident[0] and not ident[1] and 'TEST' not in ident[2],f'live identity: no TEST flag/badge/name (EW_TEST={ident[0]}, badge={ident[1]}, title={ident[2]!r})')
     ok(await pg.evaluate('!!window.EWQuiz&&!!EWLib.get("ew.quizrules.default")'),'quiz engine loaded with its rules records')
-    await pg.evaluate("go('land',{id:'number'})");await pg.wait_for_timeout(900)
-    qt=await pg.is_visible('.wplace[data-p="quiztime"]')
+    await pg.evaluate("go('land',{id:'number'})");await wait_land(pg)
+    qt=await place_visible(pg,'quiztime')
     if live:
       ok(not qt,'live: Quiz Time is hidden on Number Land')
     elif qt:
-      await pg.click('.wplace[data-p="quiztime"]');await pg.wait_for_timeout(1500)
+      await open_place(pg,'quiztime');await pg.wait_for_timeout(1500)
       q=await pg.evaluate("[screen,(document.querySelector('#qprompt')||{}).textContent||'',document.querySelectorAll('#qplay [data-o],[data-o]').length]")
       ok(q[0]=='qplay' and q[1].strip() and q[2]>=2,f'Quiz Time opens: {q[1].strip()[:50]!r}, {q[2]} answer buttons')
       await pg.evaluate('__ev=[];stopVoice();window.__t0=performance.now()');await pg.tap('#qsay');e=None
@@ -145,7 +149,7 @@ async def main():
     await ctx.set_offline(True);await pg.reload(wait_until='load')
     await pg.wait_for_function('typeof LANDS!=="undefined"&&LANDS!==null&&screen==="home"&&window.CTRY_READY',timeout=30000)
     st=await pg.evaluate('EWLib.status()');ok(st['source']=='device' and not st['fetched'],f"OFFLINE reload: content from device copy, release {st['sequence']}")
-    await pg.evaluate("go('land',{id:'world'})");await pg.wait_for_timeout(800);await pg.click('.wplace[data-p="cameroon"]');await pg.wait_for_timeout(1500)
+    await pg.evaluate("go('land',{id:'world'})");await wait_land(pg);await open_place(pg,'cameroon');await pg.wait_for_timeout(1500)
     s=await pg.evaluate('screen');ok(s=='ctry',f'OFFLINE: Cameroon opens (screen {s})');await pg.screenshot(path='/tmp/live-cameroon-offline.png')
     # Stage 4 kid-safe search: the rules record is draft until approved, so live has no Search button; test/preview do,
     # and it works offline (only the app's own library; nothing typed is kept)

@@ -2,6 +2,10 @@
 and parts of multi-part lines must follow with gaps <=120 ms.
 usage: python3 tools/test_quick_tap.py URL   (serve repo e.g. with tools/throttle_server.py <repo> 8602 0)"""
 import asyncio,sys,json
+from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 from playwright.async_api import async_playwright
 sys.argv+=[] ;URL=sys.argv[1]
 INIT=open(__file__.replace('test_quick_tap.py','test_voice_latency.py')).read().split('INIT="""')[1].split('"""')[0]
@@ -33,6 +37,7 @@ async def main():
             await pg.wait_for_timeout(wait)
         # world map -> Letter Land -> ABC cards: rapid card taps
         await step('Letter Land sign','.wsignb[data-l="letter"]',check=False)
+        await step('Learn mode','.lmodebtn[data-mode="learn"]',check=False)
         await step('ABC Sounds','.wplace[data-p="abc"]',check=False)
         for i in range(5):
             await pg.evaluate("document.querySelectorAll('.pop').forEach(x=>x.remove())")
@@ -41,7 +46,8 @@ async def main():
         if any(x>120 for x in g):fails.append(f'gap>120ms {g}')
         await pg.evaluate("document.querySelectorAll('.pop').forEach(x=>x.remove());emmaBack()");await pg.wait_for_timeout(600)
         # quiz: tap wrong answers quickly then right
-        await step('Letter quiz place','.wplace[data-p]',1,check=False)
+        await step('Quiz mode','.lmodebtn[data-mode="quiz"]',check=False)
+        await step('Letter quiz place','.wplace[data-p="hunt"]',check=False)
         n=await pg.evaluate("document.querySelectorAll('[data-ok]').length")
         for i in range(n):
             ok=await pg.evaluate(f"document.querySelectorAll('[data-ok]')[{i}].dataset.ok")

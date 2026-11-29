@@ -5,6 +5,8 @@ then one online visit -> offline reload -> world map + lands + activities still 
 import asyncio,threading,functools,http.server,sys,json,os
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1] if len(sys.argv)>1 else '/workspace/world-shots');OUT.mkdir(parents=True,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -37,7 +39,7 @@ async def play_quiz(pg,tag):
     for _ in range(40):
         if await pg.evaluate("screen")=='wreward':break
         await pg.wait_for_selector('[data-ok="1"]:not([disabled])',timeout=5000)
-        await pg.click('[data-ok="1"]');await settle(pg,"screen==='wreward'||!document.querySelector('[data-ok=\"1\"][disabled]')",tag)
+        await pg.click('[data-ok="1"]');await settle(pg,"screen==='wreward'||!document.querySelector('[data-ok=\"1\"][disabled]')",tag,20000)
     ok(await pg.evaluate("screen")=='wreward',f'{tag}: quiz did not reach reward')
 async def run(b,url,vw,vh):
     log(f'--- {vw}x{vh}')
@@ -51,14 +53,14 @@ async def run(b,url,vw,vh):
     await check(pg,'world map',f'world-map-{vw}.png')
     # every land opens its inner map with Back to Map
     for L in ['faith','letter','number','nature','world']:
-        await pg.click(f'.wsignb[data-l="{L}"]');s=await wait_scr(pg,'land');ok(s=='land',f'{L}: land opens')
+        await pg.click(f'.wsignb[data-l="{L}"]');s=await wait_land(pg);ok(s in ('land','lhub'),f'{L}: land opens (got {s})')
         ok(await pg.is_visible('#wback'),f'{L}: Back to Map visible')
         await check(pg,f'land {L}',f'{L}-land-{vw}.png')
         await pg.click('#wback');ok(await wait_scr(pg,'home')=='home',f'{L}: Back to Map returns home')
     # Faith Land links into the existing game
-    await pg.click('.wsignb[data-l="faith"]');await wait_scr(pg,'land')
+    await pg.click('.wsignb[data-l="faith"]');await wait_land(pg)
     for place,scr in [('house','house'),('bible','bible'),('mia','morning')]:
-        await pg.click(f'.wplace[data-p="{place}"]');s=await wait_scr(pg,scr);ok(s==scr,f'Faith Land {place} -> {scr} (got {s})')
+        await open_place(pg,place);s=await wait_scr(pg,scr);ok(s==scr,f'Faith Land {place} -> {scr} (got {s})')
         if place=='house':
             await check(pg,'house',f'house-{vw}.png')
             await pg.click('.room[data-k="kitchen"]');ok(await wait_scr(pg,'levelmap')=='levelmap','house -> kitchen level map')
@@ -68,13 +70,13 @@ async def run(b,url,vw,vh):
             await pg.evaluate('emmaBack()');ok(await wait_scr(pg,'land')=='land','emmaBack: Bible -> Faith Land')
         else:
             await pg.wait_for_timeout(600);await pg.click('#backBtn');ok(await wait_scr(pg,'land')=='land','header back: Mia -> Faith Land')
-    await pg.click('.wplace[data-p="prayer"]');await wait_scr(pg,'wcards');await pg.click('.wtile[data-i="0"]');await pg.wait_for_selector('.wcard')
+    await open_place(pg,'prayer');await wait_scr(pg,'wcards');await pg.click('.wtile[data-i="0"]');await pg.wait_for_selector('.wcard')
     await check(pg,'prayer card',f'prayer-{vw}.png');await pg.click('#wdone')
     await pg.go_back();ok(await wait_scr(pg,'land')=='land','browser back: Prayer Corner -> Faith Land')
     await pg.go_back();ok(await wait_scr(pg,'home')=='home','browser back: Faith Land -> world map')
     st=await pg.evaluate('history.state');ok(st and st.get('emma')=='root',f'at map the next back leaves the app (state {st})')
     # Letter Land: ABC cards + Letter Hunt
-    await pg.click('.wsignb[data-l="letter"]');await wait_scr(pg,'land');await pg.click('.wplace[data-p="abc"]');await wait_scr(pg,'wcards')
+    await pg.click('.wsignb[data-l="letter"]');await wait_land(pg);await open_place(pg,'abc');await wait_scr(pg,'wcards')
     await check(pg,'abc grid',f'abc-grid-{vw}.png')
     s0=await pg.evaluate('stars');await pg.click('.wtile[data-i="0"]');await pg.wait_for_selector('.wcard img.hero')
     await pg.wait_for_timeout(700);await check(pg,'abc card A',f'abc-activity-{vw}.png')
@@ -83,13 +85,18 @@ async def run(b,url,vw,vh):
     for i in range(25): await pg.click('#wnext');await pg.wait_for_timeout(40)
     ok(await pg.evaluate("JSON.parse(localStorage.emmaWorld).seen.letters.length")==26,'all 26 letters seen')
     ok(await pg.evaluate("document.querySelectorAll('.wtile.seen').length")==26,'26 tiles starred')
-    await pg.click('#wdone');await pg.click('#backBtn');await wait_scr(pg,'land')
-    await pg.click('.wplace[data-p="hunt"]');await wait_scr(pg,'wquiz');await check(pg,'letter hunt',f'letter-hunt-{vw}.png');await play_quiz(pg,'letter hunt')
-    await check(pg,'reward',f'reward-{vw}.png');await pg.click('#tomap');ok(await wait_scr(pg,'land')=='land','reward Back to Map -> land')
-    st=await pg.text_content('.wplace[data-p="hunt"]');ok('⭐' in st,'best stars shown on the place')
+    await pg.click('#wdone');await pg.click('#backBtn');await wait_land(pg)
+    await open_place(pg,'hunt');await wait_scr(pg,'wquiz');await check(pg,'letter hunt',f'letter-hunt-{vw}.png');await play_quiz(pg,'letter hunt')
+    await check(pg,'reward',f'reward-{vw}.png');await pg.click('#tomap');s=await wait_land(pg);ok(s in ('land','lhub'),'reward Back to Map -> land')
+    await open_place(pg,'hunt');await wait_scr(pg,'wquiz');await pg.click('#backBtn');await wait_land(pg)
+    # stars are on the Letter Hunt button once we open the Quiz mode list
+    if await on_hub(pg):
+        await pg.click('.lmodebtn[data-mode="quiz"]');await wait_scr(pg,'lmode')
+    st=await pg.text_content('[data-p="hunt"]');ok(st and '⭐' in st,'best stars shown on the place')
+    if await pg.evaluate("screen==='lmode'"): await pg.click('#backBtn');await wait_land(pg)
     await pg.click('#wback');await wait_scr(pg,'home')
     # Number Land: counting game
-    await pg.click('.wsignb[data-l="number"]');await wait_scr(pg,'land');await pg.click('.wplace[data-p="count"]');await wait_scr(pg,'wcount')
+    await pg.click('.wsignb[data-l="number"]');await wait_land(pg);await open_place(pg,'count');await wait_scr(pg,'wcount')
     await check(pg,'count',f'count-{vw}.png')
     for r in range(8):
         await pg.wait_for_selector('.wobj',timeout=5000);n=await pg.evaluate("document.querySelectorAll('.wobj').length")
@@ -97,20 +104,20 @@ async def run(b,url,vw,vh):
         ok(await pg.evaluate("document.querySelectorAll('.wobj.counted').length")==n,'tap-to-count marks every object')
         await pg.click(f'.wn[data-n="{n}"]');await settle(pg,f"screen==='wreward'||document.querySelectorAll('.wn[disabled]').length===0",'count')
     ok(await wait_scr(pg,'wreward')=='wreward','counting reaches reward')
-    await pg.click('#tomap');await wait_scr(pg,'land');await pg.click('#wback');await wait_scr(pg,'home')
+    await pg.click('#tomap');await wait_land(pg);await pg.click('#wback');await wait_scr(pg,'home')
     # Nature Land: animal cards + quiz
-    await pg.click('.wsignb[data-l="nature"]');await wait_scr(pg,'land');await pg.click('.wplace[data-p="safari"]');await wait_scr(pg,'wcards')
+    await pg.click('.wsignb[data-l="nature"]');await wait_land(pg);await open_place(pg,'safari');await wait_scr(pg,'wcards')
     await pg.click('.wtile[data-i="2"]');await pg.wait_for_selector('.wcard .fact');ok('tallest' in await pg.text_content('.wcard .fact'),'giraffe fun fact');await check(pg,'animal card',f'animal-card-{vw}.png');await pg.click('#wdone')
-    await pg.click('#backBtn');await wait_scr(pg,'land');await pg.click('.wplace[data-p="animalquiz"]');await wait_scr(pg,'wquiz');await play_quiz(pg,'animal quiz')
-    await pg.click('#tomap');await wait_scr(pg,'land');await pg.click('#wback');await wait_scr(pg,'home')
+    await pg.click('#backBtn');await wait_land(pg);await open_place(pg,'animalquiz');await wait_scr(pg,'wquiz');await play_quiz(pg,'animal quiz')
+    await pg.click('#tomap');await wait_land(pg);await pg.click('#wback');await wait_scr(pg,'home')
     # World Land: country cards + flag quiz
-    await pg.click('.wsignb[data-l="world"]');await wait_scr(pg,'land');await pg.click('.wplace[data-p="countries"]');await wait_scr(pg,'wcards')
+    await pg.click('.wsignb[data-l="world"]');await wait_land(pg);await open_place(pg,'countries');await wait_scr(pg,'wcards')
     await pg.click('.wtile[data-i="0"]');await pg.wait_for_selector('.wcard .greet');ok('Bonjour' in await pg.text_content('.wcard'),'Cameroon greeting');await check(pg,'country card',f'country-card-{vw}.png');await pg.click('#wdone')
-    await pg.click('#backBtn');await wait_scr(pg,'land');await pg.click('.wplace[data-p="flagquiz"]');await wait_scr(pg,'wquiz');await check(pg,'flag quiz',f'flag-quiz-{vw}.png');await play_quiz(pg,'flag quiz')
-    await pg.click('#tomap');await wait_scr(pg,'land')
+    await pg.click('#backBtn');await wait_land(pg);await open_place(pg,'flagquiz');await wait_scr(pg,'wquiz');await check(pg,'flag quiz',f'flag-quiz-{vw}.png');await play_quiz(pg,'flag quiz')
+    await pg.click('#tomap');await wait_land(pg)
     # Android back chain from an activity: activity -> land -> map -> exit
-    await pg.click('.wplace[data-p="countries"]');await wait_scr(pg,'wcards')
-    ok(await pg.evaluate('emmaBack()') is True and await wait_scr(pg,'land')=='land','emmaBack activity -> land')
+    await open_place(pg,'countries');await wait_scr(pg,'wcards')
+    ok(await pg.evaluate('emmaBack()') is True and (await wait_land(pg)) in ('land','lhub'),'emmaBack activity -> land')
     ok(await pg.evaluate('emmaBack()') is True and await wait_scr(pg,'home')=='home','emmaBack land -> map')
     await pg.click('.wsignb[data-l="study"]');s=await wait_scr(pg,'study');ok(s=='study','study: Study Land library opens')
     await pg.evaluate('emmaBack()');s=await wait_scr(pg,'home');ok(s=='home','study: back returns to world map')

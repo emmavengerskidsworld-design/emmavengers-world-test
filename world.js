@@ -9,7 +9,7 @@
    Languages: every word on these screens comes from the content (in the chosen language, with fallback) or from the
    app words record ew.ui.app via T(key) (i18n.js). Switching language redraws the current screen. */
 let LANDS=null,curLand=null,worldGreeted=false;
-const WORLD_SCREENS=['land','wcards','wquiz','wcount','wreward','study','ssec'];
+const WORLD_SCREENS=['land','lhub','lmode','wcards','wquiz','wcount','wreward','study','ssec'];
 const landById=id=>LANDS&&LANDS.lands.find(l=>l.id===id);
 const placeById=(L,id)=>L&&L.places.find(p=>p.id===id);
 const wDeck=id=>LANDS.decks[id];
@@ -90,7 +90,15 @@ function home(){curLand=null;state={};if(!LANDS){go('house');return}const W=LAND
  warmVoice(LANDS.lands.map(L=>L.intro),1);homeClips()}
 
 /* --- A land's inner map: places are tappable; "Back to Map" returns to the world map --- */
-function land(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}if(L.type==='library'){go('study');return}curLand=L.id;state={land:L.id};$('#title').textContent=L.name;
+function expPay(){try{if(!window.EWLib||!EWLib.find)return null;const r=EWLib.find({type:'experience'}).filter(x=>x.payload&&x.payload.enabled)[0];return r?r.payload:null}catch(e){return null}}
+function hubTxt(lt){if(!lt)return '';if(typeof lt==='string')return lt;try{if(window.EWLib&&EWLib.pick){const r=EWLib.pick(lt);if(r&&r.text)return r.text}if(window.EWi18n&&EWi18n.pick){const r=EWi18n.pick(lt);if(r&&r.text)return r.text}}catch(err){}return lt.en||''}
+function hubW(k){const e=expPay(),lt=e&&e.strings&&e.strings[k];return lt?hubTxt(lt):k}
+function landHubEnabled(L){if(!L)return false;const e=expPay();return !!(e&&e.landHub&&e.landHub.enabled&&e.lands&&e.lands[L.id]&&e.lands[L.id].hub)}
+function landHubSpec(L){const e=expPay();return (e&&e.lands[L.id]&&e.lands[L.id].hub)||{}}
+function hubPlaceList(L,mode){return (landHubSpec(L)[mode]||[]).map(k=>placeById(L,k)).filter(Boolean)}
+function land(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}if(L.type==='library'){go('study');return}
+ if(landHubEnabled(L)&&!(a&&a.map)){lhubDraw(L);return}
+ curLand=L.id;state={land:L.id};$('#title').textContent=L.name;
  const best=wSave().best||{};
  main.innerHTML=`<button class="btn wback" id="wback">${esc(T('backToMap'))}</button><div class="wmap" id="wmap" style="background-image:url('${L.img}')">${L.places.map(p=>{const st=best[p.id];
   return `<button class="wplace" data-p="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}"><span class="ic">${p.photo?`<i style="background-image:url('${p.icon}');background-position:${p.pos||'center'}"></i>`:`<img src="${p.icon}" alt="">`}</span><span class="wsign" style="--c:${L.color}">${esc(p.name)}</span>${st?`<span class="wst">${'⭐'.repeat(st)+'☆'.repeat(3-st)}</span>`:''}</button>`}).join('')}<button class="say wsay" aria-label="${esc(T('readAloud'))}">🔊</button>${typeof searchBtnHtml==='function'?searchBtnHtml('land'):''}</div>`;
@@ -106,6 +114,40 @@ function land(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}i
 function openPlace(L,p){if(!p)return;const a={l:L.id,p:p.id};
  if(p.type==='link'){go(p.go);return}
  if(p.type==='cards')go('wcards',a);else if(p.type==='quiz')go('wquiz',a);else if(p.type==='count')go('wcount',a);else if(p.type==='country')go('ctry',{c:p.country,from:'land'});else if(p.type==='bank')go('qplay',{l:L.id,p:p.id,b:p.quiz,fresh:1})}
+const HUB_MODES=[['learn','📖','hubLearn'],['play','🧩','hubPlay'],['quiz','❓','hubQuiz'],['stories','📚','hubStories']];
+function hubBtn(p,L){const best=(wSave().best||{})[p.id];
+  const ic=p.photo?`<i style="background-image:url('${p.icon}');background-position:${p.pos||'center'}"></i>`:`<img src="${p.icon}" alt="">`;
+  return `<button class="wplace lplace" data-p="${p.id}" aria-label="${esc(p.name)}"><span class="ic">${ic}</span><span class="wsign" style="--c:${L.color}">${esc(p.name)}</span>${best?`<span class="wst">${'⭐'.repeat(best)+'☆'.repeat(3-best)}</span>`:''}</button>`}
+function lhub(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}if(landHubEnabled(L)){lhubDraw(L);return}go('land',{id:L.id,map:1})}
+function lhubDraw(L){
+ curLand=L.id;state={land:L.id};$('#title').textContent=L.name;
+ const visit=hubPlaceList(L,'visit');
+ const modes=HUB_MODES.map(([k,ic,sk])=>`<button class="lmodebtn" data-mode="${k}"><i>${ic}</i><b>${esc(hubW(sk))}</b></button>`).join('');
+ const ex=expPay(),about=hubTxt(ex&&ex.lands[L.id]&&ex.lands[L.id].about);
+ main.innerHTML=`<button class="btn wback" id="wback">${esc(T('backToMap'))}</button><div class="lhub"><p class="lhubabout">${esc(about)}</p><div class="prompt"><span>${esc(hubW('hubPick'))}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div><div class="lmodes">${modes}</div>${visit.length?`<h3 class="lhubsub">${esc(hubW('hubVisit'))}</h3><div class="lplaces">${visit.map(p=>hubBtn(p,L)).join('')}</div>`:''}${typeof searchBtnHtml==='function'?`<div class="lhubsearch">${searchBtnHtml('land')}</div>`:''}</div>`;
+ $('#wback').onclick=()=>{sfx.tap();go('home')};
+ if(typeof bindSearchBtn==='function')bindSearchBtn({s:'land',id:L.id});
+ main.querySelector('.say').onclick=()=>say(L.intro);
+ main.querySelectorAll('.lmodebtn').forEach(b=>b.onclick=()=>{sfx.tap();go('lmode',{id:L.id,mode:b.dataset.mode})});
+ main.querySelectorAll('.lplace').forEach(b=>b.onclick=()=>{sfx.tap();state.hubMode='visit';openPlace(L,placeById(L,b.dataset.p))});
+ say(L.intro);
+ warmVoice([L.intro,...visit.map(p=>p.intro||p.name)].filter(Boolean),1)}
+function lmode(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}if(!landHubEnabled(L)){go('land',{id:L.id,map:1});return}
+ const mode=a&&a.mode;if(!HUB_MODES.some(m=>m[0]===mode)){go('land',{id:L.id});return}
+ curLand=L.id;state={land:L.id,hubMode:mode};const meta=HUB_MODES.find(m=>m[0]===mode);
+ $('#title').textContent=hubW(meta[2])+' · '+L.name;
+ const places=hubPlaceList(L,mode);
+ const later=hubW('hubComingLater');
+ let body;
+ if(!places.length){body=`<div class="lcoming"><p>${esc(later)}</p></div>`}
+ else body=`<div class="lplaces">${places.map(p=>hubBtn(p,L)).join('')}</div>`;
+ main.innerHTML=`<div class="lhub lhubmode"><div class="prompt"><span>${esc(hubW('hubPick'))}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div>${body}${typeof searchBtnHtml==='function'?`<div class="lhubsearch">${searchBtnHtml('land')}</div>`:''}</div>`;
+ if(typeof bindSearchBtn==='function')bindSearchBtn({s:'land',id:L.id});
+ const said=places.length?places.map(p=>p.intro||p.name).filter(Boolean):[later];
+ main.querySelector('.say').onclick=()=>say(said.length?said:later);
+ main.querySelectorAll('.lplace').forEach(b=>b.onclick=()=>{sfx.tap();state.hubMode=mode;openPlace(L,placeById(L,b.dataset.p))});
+ say(said.length?said:later);
+ warmVoice(said,1)}
 
 /* --- cards: tap a tile to open its big card (voice + 3D picture). First look at each card = 1 star. --- */
 const LCOL=['#e8261c','#2f86e8','#1f8a2b','#ff8c00','#a855f7','#e83e8c'];
@@ -326,6 +368,6 @@ const map2Ready=fetch('img/world/map2/ready.json').then(r=>r.ok?r.json():[]).the
 /* language switched (i18n.js): re-read the world in the new language and redraw the screen the child is on */
 addEventListener('ewlang',()=>{if(!window.EWLib)return;LANDS=EWLib.legacy.lands();hydrateModulesFromLib();if(!WORLD_SCREENS.includes(screen)&&screen!=='home')return;if(screen==='qplay'||screen==='qdone')return; /* quiz.js redraws its own screens */if(typeof CT_SCREENS!=='undefined'&&CT_SCREENS.includes(screen))return;
  const a=state&&state.place?{l:state.land,p:state.place}:null;
- if(screen==='home'){worldGreeted=false;go('home')}else if(screen==='land')go('land',{id:curLand});
+ if(screen==='home'){worldGreeted=false;go('home')}else if(screen==='land')go('land',{id:curLand});else if(screen==='lhub')go('land',{id:curLand});else if(screen==='lmode')go('lmode',{id:curLand,mode:state.hubMode});
  else if(screen==='study')go('study');else if(screen==='ssec'&&state.sec)go('ssec',{s:state.sec});
  else if(screen==='wcards'&&a)go('wcards',a);else if(a)go(screen==='wreward'?'land':screen,screen==='wreward'?{id:curLand}:a);else go('home')});

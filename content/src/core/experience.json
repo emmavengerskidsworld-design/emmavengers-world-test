@@ -78,7 +78,20 @@
         "fr": "Colombe"
        }
       },
-      "stickerAfter": 2
+      "stickerAfter": 2,
+      "hub": {
+       "learn": [
+        "prayer"
+       ],
+       "play": [
+        "house",
+        "mia"
+       ],
+       "quiz": [],
+       "stories": [
+        "bible"
+       ]
+      }
      },
      "letter": {
       "about": {
@@ -92,7 +105,17 @@
         "fr": "ABC"
        }
       },
-      "stickerAfter": 2
+      "stickerAfter": 2,
+      "hub": {
+       "learn": [
+        "abc"
+       ],
+       "play": [],
+       "quiz": [
+        "hunt"
+       ],
+       "stories": []
+      }
      },
      "number": {
       "about": {
@@ -106,7 +129,18 @@
         "fr": "Étoile du calcul"
        }
       },
-      "stickerAfter": 2
+      "stickerAfter": 2,
+      "hub": {
+       "learn": [
+        "numbers"
+       ],
+       "play": [],
+       "quiz": [
+        "count",
+        "quiztime"
+       ],
+       "stories": []
+      }
      },
      "study": {
       "about": {
@@ -134,7 +168,17 @@
         "fr": "Girafe"
        }
       },
-      "stickerAfter": 2
+      "stickerAfter": 2,
+      "hub": {
+       "learn": [
+        "safari"
+       ],
+       "play": [],
+       "quiz": [
+        "animalquiz"
+       ],
+       "stories": []
+      }
      },
      "world": {
       "about": {
@@ -148,7 +192,20 @@
         "fr": "Globe"
        }
       },
-      "stickerAfter": 2
+      "stickerAfter": 2,
+      "hub": {
+       "learn": [
+        "countries"
+       ],
+       "play": [],
+       "quiz": [
+        "flagquiz"
+       ],
+       "stories": [],
+       "visit": [
+        "cameroon"
+       ]
+      }
      }
     },
     "comfort": {
@@ -1161,7 +1218,38 @@
      "draftNote": {
       "en": "DRAFT for review — not yet a legal notice.",
       "fr": "BROUILLON à relire — pas encore un avis juridique."
+     },
+     "hubPick": {
+      "en": "What would you like to do?",
+      "fr": "Que veux-tu faire ?"
+     },
+     "hubLearn": {
+      "en": "Learn",
+      "fr": "Apprendre"
+     },
+     "hubPlay": {
+      "en": "Play",
+      "fr": "Jouer"
+     },
+     "hubQuiz": {
+      "en": "Quiz",
+      "fr": "Quiz"
+     },
+     "hubStories": {
+      "en": "Stories",
+      "fr": "Histoires"
+     },
+     "hubComingLater": {
+      "en": "This will be ready as we add more.",
+      "fr": "Ce sera prêt au fur et à mesure que nous en ajoutons davantage."
+     },
+     "hubVisit": {
+      "en": "Visit a country",
+      "fr": "Visiter un pays"
      }
+    },
+    "landHub": {
+     "enabled": true
     }
    }
   }

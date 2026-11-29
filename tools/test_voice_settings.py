@@ -2,6 +2,8 @@
 import asyncio, sys, threading, functools, http.server
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOT = Path('/workspace/voice-settings-deliverables')
@@ -78,7 +80,7 @@ async def run(url, tag='local'):
         }''')
         await pg.click('#vClose')
         await pg.click('.wsignb[data-l="faith"]')
-        await pg.click('.wplace[data-p="mia"]')
+        await open_place(pg,'mia')
         await pg.wait_for_selector('.mstage')
         await pg.wait_for_timeout(1500)
         # Confirm voice pack path would be used

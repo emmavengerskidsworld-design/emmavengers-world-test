@@ -14,6 +14,8 @@ Phone portrait 390x844, preview content (drafts). Checks:
 import asyncio,threading,functools,http.server,sys,json,os,re
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1] if len(sys.argv)>1 else '/tmp/ew-tests/quiz-shots');OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT/'tools'))
 from content import hydrate
@@ -101,11 +103,11 @@ async def main():
         await pg.wait_for_function('LANDS!==null&&screen==="home"&&window.CTRY_READY&&window.EWQuiz',timeout=30000)
         await pg.evaluate(HOOK)
         # Number Land -> Quiz Time (draft place, preview only)
-        await pg.evaluate("go('land',{id:'number'})");await pg.wait_for_function("screen==='land'")
-        ok(await pg.is_visible('.wplace[data-p="quiztime"]'),'Number Land shows the Quiz Time place (preview)')
-        ok(await pg.is_visible('.wplace[data-p="count"]'),'Count It! still there')
+        await pg.evaluate("go('land',{id:'number'})");await wait_land(pg)
+        ok(await place_visible(pg,'quiztime'),'Number Land shows the Quiz Time place (preview)')
+        ok(await place_visible(pg,'count'),'Count It! still there')
         await pg.screenshot(path=str(OUT/'number-land.png'))
-        await pg.click('.wplace[data-p="quiztime"]');await pg.wait_for_function("screen==='qplay'",timeout=5000)
+        await open_place(pg,'quiztime');await pg.wait_for_function("screen==='qplay'",timeout=5000)
         st=await pg.evaluate("(()=>{const s=EWQuiz._state();return {n:s.ids.length,band:s.band,sel:s.R.selection,level:s.level,ids:s.ids}})()")
         ok(st['n']==4 and st['band']=='5-7' and st['sel']=='leitner',f'Quiz Time: a round of 4 for ages 5-7 with spaced review (rules from data) {st}')
         diffs=[RECS[i]['tags'].get('difficulty') for i in st['ids']]
@@ -151,7 +153,7 @@ async def main():
         ok(await pg.evaluate('screen')=='qplay' and (await pg.text_content('#qprompt span')).strip()==T(ITEMS[0]['payload']['prompt']),'switching language mid-quiz redraws the same question in English')
         # land quizzes on the engine
         for land,place,scr in [('letter','hunt','wquiz'),('nature','animalquiz','wquiz'),('world','flagquiz','wquiz'),('number','count','wcount')]:
-            await pg.evaluate(f"go('land',{{id:'{land}'}})");await pg.click(f'.wplace[data-p="{place}"]');await pg.wait_for_function(f"screen==='{scr}'")
+            await pg.evaluate(f"go('land',{{id:'{land}'}})");await wait_land(pg);await open_place(pg,place);await pg.wait_for_function(f"screen==='{scr}'")
             R=await pg.evaluate(f"(()=>{{const p=placeById(landById('{land}'),'{place}');const R=wRules(p);return {{quiz:p.quiz,sel:R.selection,choices:EWQuiz.choicesFor(R),three:R.stars.three}}}})()")
             ok(R['quiz'] and R['sel']=='random' and R['choices']==3,f'{place}: rules come from its quiz bank {R}')
             for k in range(40):

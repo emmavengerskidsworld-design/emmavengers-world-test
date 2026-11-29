@@ -3,6 +3,10 @@ One online visit -> waits for core precache AND background prefetch of every Bib
 then goes fully offline, reloads, opens Home, the Bible Library, and reads each chosen book cover-to-end
 (pages + narration), then answers its quiz. Passes only if every image/voice came from the service worker."""
 import sys,os,asyncio,threading,http.server,functools,json,re
+from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def serve():
@@ -42,7 +46,7 @@ async def main(url,want_books):
         lands=await pg.evaluate("()=>document.querySelectorAll('.wland').length");print('offline home (world map): lands shown',lands)
         if not lands: bad.append(('HOME','no lands'))
         await pg.click('.wsignb[data-l="faith"]');await pg.wait_for_timeout(600)
-        await pg.click('.wplace[data-p="bible"]');await pg.wait_for_timeout(800)
+        await open_place(pg,'bible');await pg.wait_for_timeout(800)
         shelf=await pg.evaluate("()=>[...document.querySelectorAll('.book[data-b]')].map(e=>[e.dataset.b,e.querySelector('img').naturalWidth>0])")
         print('offline library shelf:',shelf); bad+=[('COVER',k) for k,ok in shelf if not ok]
         books=want_books or [k for k,_ in shelf]

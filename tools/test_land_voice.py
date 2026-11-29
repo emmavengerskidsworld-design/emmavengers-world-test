@@ -8,6 +8,10 @@ Guards the bugs Emmanuel recorded on his phone (Stage 2 preview, 15 Nov 2026):
 A clip counts as cut when its buffer source is stopped (or the media element paused) before its end, other than by
 the child's own next tap. Prints a JSON timeline on failure."""
 import asyncio,sys,json,statistics,subprocess,os,socket,time,argparse
+from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap=argparse.ArgumentParser();ap.add_argument('--budget',type=float,default=400);ap.add_argument('--rate',default='200000');A=ap.parse_args()
@@ -88,7 +92,7 @@ async def main():
             tl=await expect_lines(pg,t0,[L['nIntro']],'Number Land intro');lat['enter number']=tl[0]['t'] if tl else None
             # 2. number cards 1, 2, 4
             cards=[x for x in L['places'] if x['type']=='cards'][0];count=[x for x in L['places'] if x['type']=='count'][0]
-            await pg.tap(f'.wplace[data-p="{cards["id"]}"]');await pg.wait_for_function("screen==='wcards'");await wait_quiet(pg)
+            await open_place(pg, cards["id"]);await pg.wait_for_function("screen==='wcards'");await wait_quiet(pg)
             say=await pg.evaluate("LANDS.decks[placeById(landById('number'),'%s').deck].items.map(it=>it.say)"%cards['id'])
             taps=[]
             for i in (0,1,3):
@@ -99,8 +103,8 @@ async def main():
             lat['card taps']=taps
             await pg.evaluate("document.querySelectorAll('.pop').forEach(x=>x.remove());stopVoice()")
             # 3. Count It!
-            await pg.evaluate("go('land',{id:'number'})");await wait_quiet(pg);await pg.evaluate('stopVoice();__ev=[]')
-            t0=await pg.evaluate('performance.now()');await pg.tap(f'.wplace[data-p="{count["id"]}"]');await pg.wait_for_function("screen==='wcount'")
+            await pg.evaluate("go('land',{id:'number'})");await wait_land(pg);await wait_quiet(pg);await pg.evaluate('stopVoice();__ev=[]')
+            t0=await pg.evaluate('performance.now()');await open_place(pg, count["id"]);await pg.wait_for_function("screen==='wcount'")
             ask=await pg.evaluate("document.querySelector('.prompt span').textContent")
             await expect_lines(pg,t0,[count['intro'],ask],'Count It! first round: intro then question')
             await pg.evaluate('__ev=[]');t0=await pg.evaluate('performance.now()');await pg.tap('.prompt .say')

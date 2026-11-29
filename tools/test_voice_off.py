@@ -4,6 +4,8 @@ usage: python3 tools/test_voice_off.py [shots_dir]"""
 import asyncio,threading,functools,http.server,sys
 from pathlib import Path
 from playwright.async_api import async_playwright
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hubnav import open_place, wait_land, place_visible, on_hub
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1] if len(sys.argv)>1 else '/workspace/voice-off-shots');OUT.mkdir(parents=True,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -45,7 +47,7 @@ async def main():
         check(not await pg.query_selector('main .say:visible'),'read-aloud buttons hidden on world map')
         # world map -> Letter Land -> ABC card
         await pg.tap('.wsignb[data-l="letter"]');await pg.wait_for_timeout(700)
-        await pg.tap('.wplace[data-p="abc"]');await pg.wait_for_timeout(900)
+        await open_place(pg,'abc');await pg.wait_for_timeout(900)
         await pg.tap('.wtile[data-i="0"]');await pg.wait_for_timeout(1200)
         bub=await pg.evaluate("document.querySelector('#bub').textContent")
         check('apple' in bub.lower(),f'ABC card bubble text still shows ({bub[:30]})')

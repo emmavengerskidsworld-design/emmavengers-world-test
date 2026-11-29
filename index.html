@@ -435,6 +435,23 @@ body.wmapmode main.enter>*{animation:none}
 @media (prefers-reduced-motion:reduce){.wsign,.wplace .ic,.wland::after{animation:none!important}}
 .wsay{position:absolute;right:3%;bottom:2%;z-index:4;width:48px;height:48px}
 .wback{flex:none;margin:0 0 6px;min-height:46px;font-size:clamp(17px,4.6vw,24px);padding:8px 18px}
+.lhub{width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:4px 8px 18px;color:#17324d}
+.lhubabout{margin:0;font-size:clamp(15px,3.8vw,18px);line-height:1.35;text-align:center}
+.lmodes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lmodebtn{min-height:96px;border:none;border-radius:24px;background:#145da0;color:#fff;font:inherit;font-size:clamp(20px,5.2vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;box-shadow:0 6px 0 #0d3f6e;cursor:pointer}
+.lmodebtn i{font-style:normal;font-size:clamp(34px,9vw,46px);line-height:1}
+.lmodebtn:active{transform:translateY(3px);box-shadow:0 3px 0 #0d3f6e}
+.lmodebtn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #145da0}
+.lhubsub{margin:8px 0 0;text-align:center;font-size:clamp(16px,4.2vw,20px)}
+.lplaces{display:flex;flex-direction:column;gap:10px}
+.lhub .wplace,.lhubmode .wplace{position:static;transform:none;width:100%;flex-direction:row;gap:12px;background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 4px 0 #c9d6ea;text-align:left;color:#123a7a}
+.lhub .wplace .ic,.lhubmode .wplace .ic{width:64px;min-width:64px;animation:none;box-shadow:0 0 0 3px #ffc400,0 4px 8px rgba(0,0,0,.2)}
+.lhub .wplace .wsign,.lhubmode .wplace .wsign{font-size:clamp(18px,5vw,24px);text-align:left}
+.lcoming{background:#fff;border-radius:20px;padding:22px 16px;text-align:center;font-size:clamp(18px,5vw,24px);line-height:1.4;box-shadow:0 4px 0 #c9d6ea}
+.lhubsearch{display:flex;justify-content:center;margin:8px 0 0}
+.lhub .ewsearch,.lhubmode .ewsearch{position:static;margin:0}
+
+
 .wplace{position:absolute;transform:translate(-50%,-50%);width:38%;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:0;cursor:pointer;font:inherit;z-index:2;color:#123a7a}
 .wplace .ic{width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#fff8d6 60%,#ffe49a 100%);border:4px solid #fff;box-shadow:0 0 0 4px #ffc400,0 8px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:wfloat 3.2s ease-in-out infinite}
 .wplace:nth-child(2n) .ic{animation-delay:1s}
@@ -830,11 +847,12 @@ function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<c
 /* extra screens registered by country.js (XSCREENS) and their back targets (XBACK) */
 const XSCREENS={},XBACK={};
 function go(s,arg){if(s==='living room')s='living';screen=s;window.__lastGo=[s,arg];stopVoice();if(typeof mPauseVids==='function')mPauseVids();document.querySelectorAll('.pop').forEach(p=>p.remove());
- document.body.classList.toggle('onmap',s==='levelmap');document.body.classList.toggle('wmapmode',s==='home'||s==='land');document.body.classList.toggle('l4',L4_SCREENS.includes(s));$('#backBtn').classList.toggle('hidden',s==='home');if(s!=='reader')document.body.classList.remove('reading');document.body.classList.toggle('ctry',!!XSCREENS[s]);if(!XSCREENS[s])main.removeAttribute('lang');(({home,house,land,study,ssec,wcards,wquiz,wcount,wreward,kitchen,bedroom,bathroom,living,levelmap,learnmenu,learn,find,use,room,spell,find2,used3,mix4,settable,bedhunt,bubbles,tidy,reward,fail,bible,reader,bquiz,bdone,morning,mstep,mwin,morningAsk})[s]||XSCREENS[s])(arg);bgmFor(screen);document.body.classList.toggle('morning',['morning','mstep','mwin','morningAsk'].includes(s));if(s!=='mstep'&&typeof mTok!=='undefined')mTok++;if(typeof histSync==='function')histSync(s);main.scrollTop=0;main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')}
+ document.body.classList.toggle('onmap',s==='levelmap');document.body.classList.toggle('wmapmode',s==='home'||(s==='land'&&!(typeof landHubEnabled==='function'&&landHubEnabled(landById((arg&&arg.id)||(typeof curLand!=='undefined'?curLand:null))))));document.body.classList.toggle('l4',L4_SCREENS.includes(s));$('#backBtn').classList.toggle('hidden',s==='home');if(s!=='reader')document.body.classList.remove('reading');document.body.classList.toggle('ctry',!!XSCREENS[s]);if(!XSCREENS[s])main.removeAttribute('lang');(({home,house,land,lhub,lmode,study,ssec,wcards,wquiz,wcount,wreward,kitchen,bedroom,bathroom,living,levelmap,learnmenu,learn,find,use,room,spell,find2,used3,mix4,settable,bedhunt,bubbles,tidy,reward,fail,bible,reader,bquiz,bdone,morning,mstep,mwin,morningAsk})[s]||XSCREENS[s])(arg);bgmFor(screen);document.body.classList.toggle('morning',['morning','mstep','mwin','morningAsk'].includes(s));if(s!=='mstep'&&typeof mTok!=='undefined')mTok++;if(typeof histSync==='function')histSync(s);main.scrollTop=0;main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')}
 $('#backBtn').onclick=()=>{sfx.tap();
   if(screen==='home')return;
   if(XBACK[screen]){XBACK[screen]();return}
-  if(screen==='land'||screen==='study'){go('home');return}
+  if(screen==='lmode'){go('land',{id:curLand});return}
+  if(screen==='land'||screen==='lhub'||screen==='study'){go('home');return}
   if(screen==='ssec'){go('study');return}
   if(['reader','bquiz','bdone'].includes(screen)&&typeof studyFrom!=='undefined'&&studyFrom){const f=studyFrom;go('ssec',f);return}
   if(['wcards','wquiz','wcount','wreward'].includes(screen)){go('land',{id:curLand});return}
