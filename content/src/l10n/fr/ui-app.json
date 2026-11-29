@@ -83,7 +83,8 @@
    "payload.strings.quizFinished": "Tu as fini {name} !",
    "payload.strings.quizReadToMe": "Lis-moi : {state}",
    "payload.strings.quizOn": "Oui",
-   "payload.strings.quizOff": "Non"
+   "payload.strings.quizOff": "Non",
+   "payload.strings.allNewDone": "Bravo ! Tu as fait toutes les nouvelles questions : {name}. On rejoue ?"
   }
  }
 }

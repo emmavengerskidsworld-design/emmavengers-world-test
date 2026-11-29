@@ -2267,9 +2267,10 @@
      "enum": [
       "random",
       "fresh-today",
-      "leitner"
+      "leitner",
+      "daily-set"
      ],
-     "description": "random = any question; fresh-today = not yet seen today first (then not seen last time), finish-or-practice when used up; leitner = spaced review: due questions first"
+     "description": "random = any question; fresh-today = not yet seen today first (then not seen last time), finish-or-practice when used up; leitner = spaced review: due questions first; daily-set = a fresh learn set each day (default 15 items) and a mixed quiz (default 20-30) from those items, mixing never-seen items with due reviews. Deterministic per day and profile. Practice is never blocked. A small bank uses every item and may repeat in practice, without calling it a limit."
     },
     "roundSize": {
      "type": "object",
@@ -2346,6 +2347,86 @@
       "finish-or-practice",
       "reshuffle"
      ]
+    },
+    "dailySet": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "Daily learn set and mixed quiz (Emmanuel, 16/29 Nov 2026). Numbers live in data so they can change without a rebuild as banks grow (target about 1000 facts per country; 50 new checked items each Monday). selection: daily-set also turns this on.",
+     "properties": {
+      "enabled": {
+       "type": "boolean"
+      },
+      "learnSize": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "default": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 200
+        },
+        "byAgeBand": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "5-7": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 200
+          },
+          "8-10": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 200
+          },
+          "11-13": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 200
+          }
+         }
+        }
+       }
+      },
+      "quizSize": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "default": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 30
+        },
+        "byAgeBand": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "5-7": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 30
+          },
+          "8-10": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 30
+          },
+          "11-13": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 30
+          }
+         }
+        }
+       }
+      },
+      "reviewShare": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1,
+       "description": "Share of the learn set reserved for due spaced-review items when any are due (default 0.3)."
+      }
+     }
     },
     "retry": {
      "type": "object",

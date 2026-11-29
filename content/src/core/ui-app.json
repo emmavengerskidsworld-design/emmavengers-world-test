@@ -86,6 +86,9 @@
      "playAgain": {
       "en": "Play Again"
      },
+     "allNewDone": {
+      "en": "Great job! You've done all the new {name} questions. Play again?"
+     },
      "toLearn": {
       "en": "{n, plural, one {# to learn} other {# to learn}}"
      },

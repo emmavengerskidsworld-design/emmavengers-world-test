@@ -217,16 +217,16 @@
       "deep": 5
      },
      "exhausted": {
-      "en": "You've answered every Cameroon question for today!",
-      "fr": "Tu as répondu à toutes les questions sur le Cameroun pour aujourd'hui !"
+      "en": "Great job! You've done all the new Cameroon questions. Play again?",
+      "fr": "Bravo ! Tu as fait toutes les nouvelles questions sur le Cameroun. On rejoue ?"
      },
      "finish": {
       "en": "Finish",
       "fr": "Terminer"
      },
      "practise": {
-      "en": "Practise again (repeat questions)",
-      "fr": "Revoir (questions déjà vues)"
+      "en": "Play again",
+      "fr": "Rejouer"
      },
      "practiceLabel": {
       "en": "Practice repeat",

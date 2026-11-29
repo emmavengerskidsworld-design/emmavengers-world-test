@@ -19,7 +19,7 @@
    },
    "review": {
     "ownerRole": "product-owner",
-    "note": "Stage 3: the gentle default rules for new quizzes (docs/quiz-engine.md section 1): spaced review (Leitner), simple adaptive difficulty, hint and Skip after one miss, every answer read aloud for ages 5-7, no timers, no lives. Pending Emmanuel's approval with Stage 3. Voice rule approved by Emmanuel on 2026-11-16: ages 5-7 hear the question and every answer (pictures too) automatically; ages 8-13 hear nothing automatically, have the speaker button, hear an answer's word when they tap it, and can turn 'Read to me' on (it stays on until they turn it off)."
+    "note": "Stage 3: the gentle default rules for new quizzes (docs/quiz-engine.md section 1): spaced review (Leitner), simple adaptive difficulty, hint and Skip after one miss, every answer read aloud for ages 5-7, no timers, no lives. Pending Emmanuel's approval with Stage 3. Voice rule approved by Emmanuel on 2026-11-16: ages 5-7 hear the question and every answer (pictures too) automatically; ages 8-13 hear nothing automatically, have the speaker button, hear an answer's word when they tap it, and can turn 'Read to me' on (it stays on until they turn it off). Daily set sizes (15 to learn, 20-30 quiz) are in this record as data, switched off here so the Quiz Time sampler stays a short try-out; country and land quizzes turn it on."
    },
    "payload": {
     "key": "default",
@@ -104,6 +104,21 @@
     },
     "progress": {
      "keepItems": 2000
+    },
+    "dailySet": {
+     "enabled": false,
+     "learnSize": {
+      "default": 15
+     },
+     "quizSize": {
+      "default": 25,
+      "byAgeBand": {
+       "5-7": 20,
+       "8-10": 25,
+       "11-13": 30
+      }
+     },
+     "reviewShare": 0.3
     }
    }
   },
@@ -124,7 +139,7 @@
    },
    "review": {
     "ownerRole": "product-owner",
-    "note": "Stage 3: the rules the already-live quizzes always used, now written as data (no change for children except the approved voice rule below). Ships with Stage 3 only after Emmanuel approves it. Voice rule approved by Emmanuel on 2026-11-16: ages 5-7 hear the question and every answer (pictures too) automatically; ages 8-13 hear nothing automatically, have the speaker button, hear an answer's word when they tap it, and can turn 'Read to me' on (it stays on until they turn it off)."
+    "note": "Stage 3 land quiz rules, plus the daily set for deck quizzes (Animal Quiz, Flag Quiz, Letter Hunt): each day a fresh set of cards (default 15) and a mixed quiz (default 20-30) from those cards. Count It! does not use a learn set (it is a number range). A small deck uses every card and may repeat questions after each has been asked. Voice rule approved 2026-11-16."
    },
    "payload": {
     "key": "land-classic",
@@ -183,6 +198,9 @@
      "praise": "app",
      "confetti": true,
      "sound": true
+    },
+    "dailySet": {
+     "enabled": true
     }
    }
   },
@@ -203,12 +221,12 @@
    },
    "review": {
     "ownerRole": "product-owner",
-    "note": "Stage 3: the rules the already-live quizzes always used, now written as data (no change for children except the approved voice rule below). Ships with Stage 3 only after Emmanuel approves it. Voice rule approved by Emmanuel on 2026-11-16: ages 5-7 hear the question and every answer (pictures too) automatically; ages 8-13 hear nothing automatically, have the speaker button, hear an answer's word when they tap it, and can turn 'Read to me' on (it stays on until they turn it off)."
+    "note": "Stage 3 country quiz rules, plus the daily set (Emmanuel, 16/29 Nov 2026): each day a fresh learn set (default 15) and a mixed quiz (default 20-30) from those items, never-seen mixed with due review. A small bank (Cameroon today) uses every question, then offers Play again; the wording must never sound like a daily limit. Voice rule approved 2026-11-16."
    },
    "payload": {
     "key": "country-classic",
     "enabled": true,
-    "selection": "fresh-today",
+    "selection": "daily-set",
     "shuffleOptions": true,
     "noRepeatInRound": true,
     "exhaustion": "finish-or-practice",
@@ -250,6 +268,9 @@
      "praise": "lines",
      "confetti": false,
      "sound": true
+    },
+    "dailySet": {
+     "enabled": true
     }
    }
   },
