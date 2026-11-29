@@ -30,7 +30,8 @@ const BUILTIN = {
   spaced: { intervalsDays: [0, 1, 3, 7, 14, 30] },
   voice: { readQuestionOnShow: true, readAnswersOnShow: {}, speakerReadsAnswers: false, pictureAnswers: false, tapReadsAnswer: {}, readAloudToggle: {} },
   feedback: { praise: 'app', confetti: true, sound: true },
-  progress: { keepItems: 2000 }
+  progress: { keepItems: 2000 },
+  dailySet: { enabled: false, learnSize: { default: 15, byAgeBand: {} }, quizSize: { default: 25, byAgeBand: { '5-7': 20, '8-10': 25, '11-13': 30 } }, reviewShare: 0.3 }
 };
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -80,16 +81,73 @@ const pickN = (arr, n, ex, rnd) => shuffle(arr.filter(x => !(ex || []).includes(
 /* ---------- days (local calendar day numbers, for spaced review) ---------- */
 const dayNum = d => { d = d || new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5) };
 
+/* ---------- daily set (docs/quiz-engine.md)
+   Each day, per profile and per bank/land/country, pick a fresh learn set (default 15 items) and a mixed quiz
+   (default 20-30 questions from those items). Never-seen items are mixed with spaced-review items that are due.
+   The pick is deterministic for that day and profile (same child, same day, same set). Practice is never blocked.
+   A small bank uses every item and, for generator quizzes, may repeat after each has been asked; the wording
+   never calls this a limit. Numbers live in quiz-rules.dailySet so banks can grow (toward ~1000 facts, 50 new
+   checked items each Monday) with no code change. */
+const usesDailySet = R => !!(R && (R.selection === 'daily-set' || (R.dailySet && R.dailySet.enabled)));
+function dailyCfg(R) {
+  const base = clone(BUILTIN.dailySet), own = R && R.dailySet;
+  return own ? merge(base, own) : base;
+}
+const learnSizeFor = (R, band, fallback) => pickBand(dailyCfg(R).learnSize, band, fallback == null ? 15 : fallback);
+const quizSizeFor = (R, band, fallback) => pickBand(dailyCfg(R).quizSize, band, fallback == null ? 25 : fallback);
+/* FNV-1a 32-bit: a stable seed from profile + bank + calendar day (same inputs => same set). */
+function hashSeed(s) { let h = 2166136261; s = String(s || ''); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return (h >>> 0) || 1 }
+function dailySet(o) {
+  o = o || {};
+  const R = o.rules || BUILTIN, C = dailyCfg(R), pool = (o.pool || []).slice();
+  const today = o.today == null ? dayNum() : o.today;
+  const day = o.day != null ? String(o.day) : String(today);
+  const band = o.band, pid = o.profile || profileId(), key = o.key || 'default';
+  const learnN = Math.max(1, learnSizeFor(R, band, 15));
+  const quizN = Math.max(1, quizSizeFor(R, band, 25));
+  const rnd = o.rnd || rng(hashSeed(pid + '\n' + key + '\n' + day));
+  const items = (o.progress && o.progress.items) || {}, prev = new Set(o.prev || []);
+  const unseen = [], due = [], later = [];
+  pool.forEach(it => { const p = items[it.id];
+    if (!p || !p.seen) unseen.push(it);
+    else if (p.due != null && p.due <= today) due.push(it);
+    else later.push(it) });
+  const preferNew = arr => [...shuffle(arr.filter(it => !prev.has(it.id)), rnd), ...shuffle(arr.filter(it => prev.has(it.id)), rnd)];
+  const U = preferNew(unseen), Due = shuffle(due, rnd), Late = shuffle(later, rnd);
+  const cap = Math.min(learnN, pool.length), learn = [];
+  const taken = id => learn.some(x => x.id === id);
+  const take = (arr, n) => { for (let i = 0; i < arr.length && learn.length < n; i++) if (!taken(arr[i].id)) learn.push(arr[i]) };
+  /* reserve a share of the set for due reviews when any are due; a new child (none due) gets all new items */
+  const reviewSlots = Due.length ? Math.min(Due.length, Math.round(cap * (C.reviewShare == null ? 0.3 : C.reviewShare))) : 0;
+  take(Due, reviewSlots); take(U, cap); take(Due, cap); take(Late, cap);
+  /* authored questions: the "new" quiz is every unique item in the learn set, up to quizSize (never pad with
+     repeats here — practice does that, and the end screen offers Play again). Generator quizzes (expand) may
+     ask quizSize questions from a smaller learn set, repeating a card only after every card has been asked. */
+  const quiz = learn.map(x => x.id).slice(0, Math.min(quizN, learn.length));
+  const quizCount = o.expand ? quizN : quiz.length;
+  return { learn: learn.map(x => x.id), quiz, quizCount, day, today, small: pool.length < learnN };
+}
+function dailyRemain(ds, seen) { const did = new Set(seen || []); return (ds && ds.quiz || []).filter(id => !did.has(id)) }
+
 /* ---------- rounds ----------
-   pool: [{id, difficulty?}]; strategy: random | fresh-today | leitner.
-   fresh-today (the Cameroon rule): only questions not seen today, preferring ones not seen last time; null when fewer
-   than n are left (the screen then offers Finish / Practise again). practice: any n questions, labelled as practice.
+   pool: [{id, difficulty?}]; strategy: random | fresh-today | leitner | daily-set.
+   fresh-today (kept for older content): only questions not seen today, preferring ones not seen last time; null when
+   fewer than n are left. daily-set: next chunk of today's quiz (all remaining, or n if given); a short last chunk is
+   used when fewer than n remain, so no new question is skipped; null only when today's new questions are all done
+   (the screen then offers Play again). practice: any n questions, labelled as practice, never blocked.
    leitner: due reviews first (lowest box first), then new questions, then the rest; with adaptive on, questions of the
    child's level come first inside each group. */
 function buildRound(o) {
   const rnd = o.rnd || Math.random, pool = o.pool || [], n = Math.min(o.n || pool.length, pool.length);
   const strategy = o.strategy || 'random';
   if (o.practice) return shuffle(pool, rnd).slice(0, n).map(x => x.id);
+  if (strategy === 'daily-set') {
+    const ds = o.daily || dailySet(o);
+    const remain = dailyRemain(ds, o.seen);
+    if (!remain.length) return null;
+    const take = Math.min(o.n == null ? remain.length : Math.max(1, o.n), remain.length);
+    return remain.slice(0, take);
+  }
   if (strategy === 'fresh-today') {
     const seen = new Set(o.seen || []), prev = new Set(o.prev || []);
     const fresh = pool.filter(it => !seen.has(it.id)); if (fresh.length < (o.n || pool.length)) return null;
@@ -196,7 +254,7 @@ function bindToggle(root, VM, onOn) {
     b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); b.querySelector('span').innerHTML = readLabel(on);
     if (typeof sfx !== 'undefined' && sfx.tap) sfx.tap();
     if (on) { if (onOn) onOn() } else if (typeof stopVoice === 'function') stopVoice() } }
-const API = { BUILTIN, LEVELS, BANDS, rules, stars: starsFor, choicesFor, roundSize, readAnswersOnShow, voiceFor, childBand, ageNow, deckSay, bandVal, toggleHtml, bindToggle, rng, shuffle, buildRound, deckQuestion,
+const API = { BUILTIN, LEVELS, BANDS, rules, stars: starsFor, choicesFor, roundSize, readAnswersOnShow, voiceFor, childBand, ageNow, deckSay, bandVal, toggleHtml, bindToggle, rng, shuffle, hashSeed, usesDailySet, dailyCfg, learnSizeFor, quizSizeFor, dailySet, dailyRemain, buildRound, deckQuestion,
   countQuestion, countOptions, generator, progress, dayNum, merge };
 G.EWQuiz = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
@@ -341,7 +399,7 @@ function qdone(a) {
   if (QS.a.p && typeof wSave === 'function') { const sv = wSave(); sv.best = sv.best || {}; sv.best[QS.a.p] = Math.max(s, sv.best[QS.a.p] || 0); wPut(sv) }
   curLand = QS.a.l; $q('#title').textContent = TQ('greatJob'); sfx.win();
   const l = pickLine((QS.B.payload.lines || {}).done);
-  main.innerHTML = `<div class="reward qdone"><h1>${escq(TQ('greatJob'))}</h1><div class="bigstars">${[0, 1, 2].map(k => `<span style="${k < s ? '' : 'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('')}</div><div class="prompt">${escq(TQ('finished', { name, n, total: tot }))}<br>${escq(TQ('totalStars', { stars: (typeof stars === 'number' ? stars : 0) }))}</div><div class="cguide hide" id="qguide" aria-live="polite"></div><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn" id="qagain">${escq(TQ('playAgain'))}</button><button class="btn" id="qtomap">${escq(TQ('backToMap'))}</button></div></div>`;
+  main.innerHTML = `<div class="reward qdone"><h1>${escq(TQ('greatJob'))}</h1><div class="bigstars">${[0, 1, 2].map(k => `<span style="${k < s ? '' : 'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('')}</div><div class="prompt">${escq(TQ('finished', { name, n, total: tot }))}<br>${escq(TQ('totalStars', { stars: (typeof stars === 'number' ? stars : 0) }))}</div><div class="cguide hide" id="qguide" aria-live="polite"></div><div class="qendbtns"><button class="btn main" id="qagain">${escq(TQ('playAgain'))}</button><button class="btn secondary" id="qtomap">${escq(TQ('backToMap'))}</button></div></div>`;
   guide([l]); sayQ([l ? l.text : TQ('levelComplete')]); if (QS.R.feedback.confetti) { confetti(200); for (let k = 0; k < 4; k++) setTimeout(() => burst(innerWidth * (.2 + .2 * k), innerHeight * .35), k * 250) }
   $q('#qagain').onclick = () => { sfx.tap(); go('qplay', Object.assign({}, QS.a, { fresh: 1 })) };
   $q('#qtomap').onclick = () => { sfx.tap(); go('land', { id: QS.a.l }) }

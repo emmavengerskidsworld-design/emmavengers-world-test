@@ -26,12 +26,14 @@ const rNone = Q.rules({ id: 'x', payload: {} });
 ok(rNone.selection === def.payload.selection && rNone.retry.hintAfterTries === def.payload.retry.hintAfterTries, 'bank with no rules -> ew.quizrules.default on top of built-in');
 const lc = Q.rules({ id: 'x', payload: { rules: 'ew.quizrules.land-classic' } });
 ok(lc.selection === 'random' && Q.roundSize(lc, '5-7') === 8 && Q.choicesFor(lc, '11-13') === 3, 'land-classic = the old land quiz behaviour (random, 8 questions, 3 choices)');
+ok(Q.usesDailySet(lc) && Q.learnSizeFor(lc) === 15 && Q.quizSizeFor(lc, '5-7') === 20 && Q.quizSizeFor(lc, '8-10') === 25 && Q.quizSizeFor(lc, '11-13') === 30, 'land-classic daily set: 15 to learn, 20-30 quiz by age (defaults from built-in)');
+ok(!Q.usesDailySet(Q.rules({ id: 'x', payload: {} })), 'default rules leave the daily set off (Quiz Time stays a short sampler)');
 ok(!lc.adaptive.enabled && lc.retry.hintAfterTries === 0, 'land-classic does not inherit hints/adaptive from the default record');
 const ov = Q.rules({ id: 'x', payload: { rules: 'ew.quizrules.land-classic', ruleOverrides: { choices: { default: 4 }, stars: { three: 0 } } } });
 ok(Q.choicesFor(ov, '5-7') === 4 && ov.stars.three === 0 && ov.stars.two === lc.stars.two, 'ruleOverrides win and merge deeply');
 ok(Q.rules('ew.quizbank.count-it').selection === 'random', 'rules(bankId) looks the bank up in the library');
 const cbank = Object.values(RECS).find(r => r.type === 'quiz-bank' && r.payload.rules === 'ew.quizrules.country-classic');
-{ const R = Q.rules(cbank || {}); ok(!!cbank && R.selection === 'fresh-today' && R.exhaustion === 'finish-or-practice' && R.retry.hintButton === true, 'Cameroon bank -> country-classic rules (fresh-today, finish-or-practice, hint button)') }
+{ const R = Q.rules(cbank || {}); ok(!!cbank && R.selection === 'daily-set' && Q.usesDailySet(R) && R.exhaustion === 'finish-or-practice' && R.retry.hintButton === true, 'Cameroon bank -> country-classic rules (daily-set, finish-or-practice, hint button)') }
 ok(Q.choicesFor({ choices: { default: 9 } }) === 6 && Q.choicesFor({ choices: { default: 1 } }) === 2, 'choices are clamped to 2..6');
 const dR = Q.rules({ id: 'x', payload: {} });
 ok(Q.roundSize(dR, '5-7') === 4 && Q.roundSize(dR, '11-13') === 6 && Q.roundSize(dR, 'nope') === 5, 'round size per age band, default for unknown band');
@@ -96,6 +98,40 @@ const ad = Q.buildRound({ pool, n: 3, strategy: 'leitner', progress: { items: {}
 ok(ad.every(id => pool.find(p => p.id === id).difficulty === 'stretch'), 'adaptive: a stretch child gets stretch questions first ' + ad);
 const ad2 = Q.buildRound({ pool, n: 5, strategy: 'leitner', progress: { items: {} }, today, level: 'starter', rnd: Q.rng(5) });
 ok(ad2.slice(0, 4).every(id => pool.find(p => p.id === id).difficulty === 'starter') && pool.find(p => p.id === ad2[4]).difficulty === 'core', 'adaptive: starter first, then the next level (one step) ' + ad2);
+
+/* ---- daily set ---- */
+const big = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH'.split('').map(id => ({ id })); /* 40 items */
+const dailyR = Q.merge(JSON.parse(JSON.stringify(Q.BUILTIN)), { selection: 'daily-set', dailySet: { enabled: true, learnSize: { default: 15 }, quizSize: { default: 25, byAgeBand: { '5-7': 20, '8-10': 25, '11-13': 30 } }, reviewShare: 0.3 } });
+const ds1 = Q.dailySet({ pool: big, rules: dailyR, band: '8-10', key: 'bankA', profile: 'kidA', day: '2026-11-29', today, progress: { items: {} } });
+const ds1b = Q.dailySet({ pool: big, rules: dailyR, band: '8-10', key: 'bankA', profile: 'kidA', day: '2026-11-29', today, progress: { items: {} } });
+ok(ds1.learn.length === 15 && ds1.quiz.length === 15 && ds1.quizCount === 15, 'daily set, large bank, no history: 15 new items (quiz is unique items, not padded)');
+ok(eq(ds1.learn, ds1b.learn) && eq(ds1.quiz, ds1b.quiz), 'daily set is deterministic for the same profile, bank and day');
+const ds2 = Q.dailySet({ pool: big, rules: dailyR, band: '8-10', key: 'bankA', profile: 'kidB', day: '2026-11-29', today, progress: { items: {} } });
+ok(!eq(ds1.learn, ds2.learn), 'a different profile gets a different set');
+const ds3 = Q.dailySet({ pool: big, rules: dailyR, band: '8-10', key: 'bankA', profile: 'kidA', day: '2026-11-30', today: today + 1, progress: { items: {} }, prev: ds1.learn });
+ok(ds3.learn.every(id => !ds1.learn.includes(id)), 'the next day prefers items not in yesterday\'s learn set');
+const dueProg = { items: {} };
+ds1.learn.slice(0, 6).forEach(id => { dueProg.items[id] = { box: 1, seen: 1, due: today } });
+/* 10 other items already seen and not due, so due + unseen are both available */
+big.slice(0, 10).forEach(it => { if (!dueProg.items[it.id]) dueProg.items[it.id] = { box: 2, seen: 1, due: today + 10 } });
+const dsDue = Q.dailySet({ pool: big, rules: dailyR, band: '8-10', key: 'bankA', profile: 'kidA', day: '2026-12-01', today, progress: dueProg });
+const dueIds = Object.keys(dueProg.items).filter(id => dueProg.items[id].due === today);
+const nDue = dsDue.learn.filter(id => dueIds.includes(id)).length;
+ok(nDue >= 4 && nDue <= 6, 'daily set mixes due reviews into the learn set (~30% of 15) ' + nDue);
+const smallPool = 'abcdefg'.split('').map(id => ({ id }));
+const dsS = Q.dailySet({ pool: smallPool, rules: dailyR, band: '5-7', key: 'cm:little', profile: 'kidA', day: '2026-11-29', today, progress: { items: {} } });
+ok(dsS.learn.length === 7 && dsS.quiz.length === 7 && dsS.quizCount === 7 && dsS.small, 'small bank: the learn set and the new quiz are every item (no "limit" padding)');
+const exp = Q.dailySet({ pool: smallPool, rules: dailyR, band: '5-7', key: 'animals', profile: 'kidA', day: '2026-11-29', today, progress: { items: {} }, expand: true });
+ok(exp.learn.length === 7 && exp.quizCount === 20, 'generator quizzes may ask the configured quiz size from a smaller learn set (repeats after every card)');
+const r1 = Q.buildRound({ pool: smallPool, strategy: 'daily-set', daily: dsS, seen: [] });
+ok(eq(r1, dsS.quiz), 'daily-set round: the first sitting is every new question (nothing left behind)');
+const r2 = Q.buildRound({ pool: smallPool, strategy: 'daily-set', daily: dsS, seen: dsS.quiz });
+ok(r2 === null, 'daily-set: null only when every new question of the day is done (Play again, not a limit)');
+const chunk = Q.buildRound({ pool: smallPool, strategy: 'daily-set', daily: dsS, seen: dsS.quiz.slice(0, 4), n: 5 });
+ok(eq(chunk, dsS.quiz.slice(4)), 'daily-set: a short last chunk asks the leftover questions (does not stop at n)');
+const prac = Q.buildRound({ pool: smallPool, n: 7, strategy: 'daily-set', seen: dsS.quiz, practice: true, rnd: Q.rng(9) });
+ok(prac && prac.length === 7 && new Set(prac).size === 7, 'daily-set practice is never blocked, even after every new question');
+ok(Q.hashSeed('a') === Q.hashSeed('a') && Q.hashSeed('a') !== Q.hashSeed('b'), 'hashSeed is stable and changes with the input');
 
 /* ---- deck generator ---- */
 const deck = 'ABCDE'.split(''), st = {}; const asked = [];
