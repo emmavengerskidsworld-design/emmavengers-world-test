@@ -175,7 +175,7 @@ function afterHome() { const e = E(); if (!e) return;
   if ((st().view || (e.landList && e.landList.defaultView)) === 'list' && e.landList && e.landList.enabled) { landList(true); return finishHome() }
   if (mapSampleOn()) mapSample();
   const wm = document.getElementById('wmap'); if (!wm && !mapSampleOn()) return;
-  if (mapSampleOn()) { main.insertAdjacentHTML('afterbegin', barHtml()); bindBar(); return finishHome() }
+  if (mapSampleOn()) { main.insertAdjacentHTML('afterbegin', barHtml()); if (typeof G.searchBtnHtml === 'function' && !document.getElementById('ewsearch')) { main.insertAdjacentHTML('afterbegin', G.searchBtnHtml('home')); G.bindSearchBtn && G.bindSearchBtn('home') } bindBar(); return finishHome() }
   wm.insertAdjacentHTML('beforebegin', barHtml()); bindBar(); if (typeof fitMap === 'function') fitMap(); finishHome() }
 function finishHome() { const S = SET();
   if (!announce() && S && S.missions && S.missions.enabled && S.missions.showOnOpen && !openShown && !missionDoneToday() && missionToday() && !automated()) { openShown = true; setTimeout(() => { if (screen === 'home') go('s5mission', { why: 'open' }) }, 400) } }
@@ -204,10 +204,10 @@ function bindBar() { const b = id => document.getElementById(id);
 /* ---------- accessible land list: the lands straight from the library records (world order) ---------- */
 function landRecords() { const w = reco('ew.world.home'); return w ? w.payload.lands.map(id => reco(id)).filter(Boolean) : [] }
 function landList(asHome) { const e = E(); $('#title').textContent = W('landsTitle'); const o = st();
-  const items = landRecords().map(r => { const p = r.payload, k = p.key, ex = (e.lands || {})[k] || {}, art = (p.layout && p.layout.m6 && p.layout.m6.art) || p.img;
-    const n = (p.places || []).length || ((G.LANDS && LANDS.study && p.landType === 'library') ? LANDS.study.sections.length : 0);
+  const items = landRecords().map(r => { const p = r.payload, k = p.key, ex = (e.lands || {})[k] || {}, art = (p.layout && p.layout.m6 && p.layout.m6.art) || null;  // Study Land has no small island art yet: its sticker emoji stands in
+    const n = (p.places || []).length || ((typeof LANDS !== 'undefined' && LANDS && LANDS.study && p.landType === 'library') ? LANDS.study.sections.length : 0);
     const got = (o.stickers || {})[k];
-    return `<li><button class="s5land" data-l="${escS(k)}" style="--c:${escS(p.color || '#2f86e8')}"><span class="s5li">${art ? `<img src="${escS(art)}" alt="">` : '🏝️'}</span><span class="s5lt"><b>${escS(X(p.name))}</b><span>${escS(X(ex.about))}</span><small>${escS(W('places', { n }))}${got ? ' · ' + escS(ex.sticker.emoji) : ''}</small></span></button></li>` }).join('');
+    return `<li><button class="s5land" data-l="${escS(k)}" style="--c:${escS(p.color || '#2f86e8')}"><span class="s5li">${art ? `<img src="${escS(art)}" alt="">` : `<i class="s5lemo" aria-hidden="true">${escS((ex.sticker && ex.sticker.emoji) || '🏝️')}</i>`}</span><span class="s5lt"><b>${escS(X(p.name))}</b><span>${escS(X(ex.about))}</span><small>${escS(W('places', { n }))}${got ? ' · ' + escS(ex.sticker.emoji) : ''}</small></span></button></li>` }).join('');
   main.innerHTML = `${asHome ? barHtml().replace(`📋 ${escS(W('listBtn'))}`, `🗺️ ${escS(W('mapBtn'))}`).replace('aria-pressed="false"', 'aria-pressed="true"') : ''}<div class="prompt"><span>${escS(LN('landList'))}</span><button class="say" aria-label="${escS(T('readAloud'))}">🔊</button></div><ul class="s5lands" aria-label="${escS(W('landsTitle'))}">${items}</ul>`;
   main.querySelector('.say').onclick = () => speak(LN('landList'));
   main.querySelectorAll('.s5land').forEach(b => b.onclick = () => { sfx.tap(); const L = landById(b.dataset.l); if (L && L.type === 'library') go('study'); else go('land', { id: b.dataset.l }) });
@@ -337,7 +337,7 @@ function mapSample() { const e = E(), M = e.samples.map, Wd = reco('ew.world.hom
   main.innerHTML = `<div class="s5mapbox"><span class="s5sample">${escS(W('sampleBadge'))}</span>${deco.has('sign') ? `<div class="s5sign">${escS(X(Wd.payload.title))}</div>` : ''}${deco.has('sun') ? '<i class="s5sun" aria-hidden="true">☀️</i>' : ''}
    <div class="s5mapwrap" id="s5mapwrap"><div class="s5map" id="s5map"><img class="s5world" src="img/world/sample/world-land.svg" alt=""><svg class="s5paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>
    ${['whale', 'boat'].filter(k => deco.has(k)).map(k => { const at = (M.decoAt || {})[k]; return `<i class="s5${k}" aria-hidden="true"${at ? ` style="left:${at[0]}%;top:${at[1]}%"` : ''}>${k === 'whale' ? '🐋' : '⛵'}</i>` }).join('')}
-   ${lands.map(r => { const p = r.payload, [x, y] = pos(p.key), art = (p.layout && p.layout.m6 && p.layout.m6.art) || p.img;
+   ${lands.map(r => { const p = r.payload, [x, y] = pos(p.key), art = (p.layout && p.layout.m6 && p.layout.m6.art) || null;
       return `<button class="s5pin" data-l="${escS(p.key)}" style="left:${x}%;top:${y}%;--c:${escS(p.color || '#2f86e8')}" aria-label="${escS(X(p.name))}"><span class="s5pi">${art ? `<img src="${escS(art)}" alt="">` : '📚'}</span><span class="s5pl">${escS(X(p.name))}</span></button>` }).join('')}</div>
    </div><p class="s5swipe" aria-hidden="true">⟵ 👆 ⟶</p><button class="say wsay" aria-label="${escS(T('readAloud'))}">🔊</button></div>`;
   const wrap = document.getElementById('s5mapwrap'), map = document.getElementById('s5map');
