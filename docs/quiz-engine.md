@@ -59,8 +59,9 @@ Animal Quiz / Flag Quiz, `{kind: "count", min, max, near}` for Count It!), plus 
 ### `quiz-rules` (engine settings) - `ew.quizrules.<name>`
 
 Every rule has its switch and numbers here (see `content/src/core/quiz.json`):
-`enabled`, `selection` (`random` | `fresh-today` | `leitner`), `roundSize` (default + per age band), `choices`
+`enabled`, `selection` (`random` | `fresh-today` | `leitner` | `daily-set`), `roundSize` (default + per age band), `choices`
 (answer buttons per age band), `shuffleOptions`, `noRepeatInRound`, `exhaustion` (`finish-or-practice` | `reshuffle`),
+`dailySet` (`enabled`, `learnSize`, `quizSize`, `reviewShare`),
 `retry` (`untilCorrect`, `disableWrong`, `hintAfterTries`, `skipAfterTries`, `hintButton`), `stars` (`basis: mistakes`,
 `three` = most mistakes for 3 stars, `two` = for 2 stars), `adaptive` (`enabled`, `start`, `upAfter`, `downAfter`),
 `spaced` (`intervalsDays`), `voice` (`readQuestionOnShow`, `readAnswersOnShow`, `tapReadsAnswer`, `readAloudToggle`
@@ -71,16 +72,27 @@ phones never break on new rules. Timers, lives, streaks and leaderboards do not 
 for them.
 
 Records shipped now: `ew.quizrules.default` (the new gentle rules: Leitner review, adaptive on, hints, answers read
-for 5-7), `ew.quizrules.land-classic` (Letter Hunt, Animal Quiz, Flag Quiz, Count It! exactly as before) and
-`ew.quizrules.country-classic` (the Cameroon quiz exactly as before: fresh-today rounds, finish-or-practice,
-Little/Big pools).
+for 5-7; daily-set sizes are in the record but switched off, so the Quiz Time sampler stays short),
+`ew.quizrules.land-classic` (Letter Hunt, Animal Quiz, Flag Quiz, Count It! with the same retry and star rules as
+before, plus the daily set for deck quizzes) and `ew.quizrules.country-classic` (the Cameroon quiz: daily-set,
+finish-or-practice, Little/Big pools).
 
 ## 3. Engine (`quiz.js`, `window.EWQuiz`)
 
 - `rules(bank)` merged rules; `rng(seed)` + `shuffle` (Fisher-Yates); `choicesFor(rules, band)`; `stars(miss, rules)`.
-- `buildRound({pool, n, practice, strategy, seen, prev, progress, level})` - `fresh-today` is the Cameroon algorithm
-  (unseen today first, then not seen last time; `null` when exhausted -> Finish / Practise again), `leitner` puts due
-  questions first and then new ones, `random` for deck quizzes; adaptive level filters by difficulty when items have it.
+- `dailySet({pool, rules, band, key, profile, day, today, progress, prev, expand})` picks today's learn set and quiz.
+  Default sizes (all data, changeable without a rebuild): 15 items to learn, 20 / 25 / 30 quiz questions for ages
+  5-7 / 8-10 / 11-13. The pick is deterministic for that profile, bank and calendar day: never-seen items are mixed
+  with due Leitner reviews (`reviewShare`, default 0.3). The next day prefers items that were not in yesterday's
+  set. A small bank uses every item (and a generator quiz may repeat a card only after every card has been asked);
+  practice is never blocked, and the end screen never calls this a limit. Banks can grow toward about 1,000 facts
+  per country, with 50 new checked items added each Monday, with no code change. `usesDailySet(rules)` is true when
+  `selection` is `daily-set` or `dailySet.enabled` is true.
+- `buildRound({pool, n, practice, strategy, seen, prev, progress, level, daily, key, day})` - `daily-set` is the
+  Cameroon and land-quiz rule (today's new questions, a short last chunk if fewer than `n` remain, `null` only when
+  they are all done -> Play again). `fresh-today` is kept for older content (unseen today first; `null` when fewer
+  than `n` are left). `leitner` puts due questions first and then new ones, `random` for quizzes that do not use a
+  daily set; adaptive level filters by difficulty when items have it.
 - Deck generators: `deckTarget`/`distractors` (Letter Hunt / Animal / Flag), `countRound`/`countOptions` (Count It!).
 - `view(record)` turns a `quiz-item` into what the screen needs in the child's language (fallback chain, every text
   marked with its language so the right voice folder plays it).
@@ -125,3 +137,8 @@ rules record keeps the old behaviour (question read, no switch). Tests: `tools/t
   picture, which is the point for pre-readers; for ages 8-13 it is their choice (switch or speaker).
 - The sampler quiz ("Quiz Time" in Number Land) is a draft for the preview site only; its French is machine-drafted
   and needs a fluent review.
+- The daily set is live in the engine and on the country and land quizzes on the test site. Cameroon, the animal
+  deck (10) and the flag deck (5) are still smaller than 15 items, so today's set is the whole bank and the first
+  sitting asks every new question once; Animal / Flag / Letter Hunt then go on to the configured 20-30 questions by
+  asking a card again only after every card in today's set has been asked. Count It! does not use a learn set. The
+  new French end-screen lines are a machine draft pending a fluent review.
