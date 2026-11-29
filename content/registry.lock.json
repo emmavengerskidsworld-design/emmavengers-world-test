@@ -804,6 +804,11 @@
    "rev": 1,
    "hash": "6135e225a29ed07149a3f28f80bd2107f611ab597bcea691027db5a39e28887c",
    "type": "quiz-item"
+  },
+  "ew.searchrules.default": {
+   "rev": 1,
+   "hash": "4dde0113466ce7e444d09baefa8d6574bc22071e4bf06ac8fd8ce568d935f7ed",
+   "type": "search-rules"
   }
  },
  "retired": {},

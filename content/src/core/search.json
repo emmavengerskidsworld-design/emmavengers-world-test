@@ -52,7 +52,7 @@
     "fuzzy": {
      "enabled": true,
      "distance1From": 4,
-     "distance2From": 8,
+     "distance2From": 7,
      "suggest": true
     },
     "maxResults": 24,

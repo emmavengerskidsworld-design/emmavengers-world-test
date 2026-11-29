@@ -48,7 +48,7 @@ def blocked_words(rules, langs):
 def is_blocked(text, rules, langs=None):
     """A query (or a content word) that the search answers with "Let's search for something else!"."""
     words, parts = blocked_words(rules, langs)
-    raw = str(text or '').replace('@', 'a').replace('$', 's')
+    raw = str(text or '').replace('@', 'a').replace('$', 's').replace('!', 'i').replace('|', 'i')
     toks = normalize(raw).split()
     toks = [t.translate(LEET) if re.search(r'[^\W\d_]', t) else t for t in toks]
     sq = [_squash(t) for t in toks]

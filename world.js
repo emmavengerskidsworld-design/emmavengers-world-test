@@ -93,9 +93,10 @@ function home(){curLand=null;state={};if(!LANDS){go('house');return}const W=LAND
 function land(a){const L=landById((a&&a.id)||curLand);if(!L){go('home');return}if(L.type==='library'){go('study');return}curLand=L.id;state={land:L.id};$('#title').textContent=L.name;
  const best=wSave().best||{};
  main.innerHTML=`<button class="btn wback" id="wback">${esc(T('backToMap'))}</button><div class="wmap" id="wmap" style="background-image:url('${L.img}')">${L.places.map(p=>{const st=best[p.id];
-  return `<button class="wplace" data-p="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}"><span class="ic">${p.photo?`<i style="background-image:url('${p.icon}');background-position:${p.pos||'center'}"></i>`:`<img src="${p.icon}" alt="">`}</span><span class="wsign" style="--c:${L.color}">${esc(p.name)}</span>${st?`<span class="wst">${'⭐'.repeat(st)+'☆'.repeat(3-st)}</span>`:''}</button>`}).join('')}<button class="say wsay" aria-label="${esc(T('readAloud'))}">🔊</button></div>`;
+  return `<button class="wplace" data-p="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}"><span class="ic">${p.photo?`<i style="background-image:url('${p.icon}');background-position:${p.pos||'center'}"></i>`:`<img src="${p.icon}" alt="">`}</span><span class="wsign" style="--c:${L.color}">${esc(p.name)}</span>${st?`<span class="wst">${'⭐'.repeat(st)+'☆'.repeat(3-st)}</span>`:''}</button>`}).join('')}<button class="say wsay" aria-label="${esc(T('readAloud'))}">🔊</button>${typeof searchBtnHtml==='function'?searchBtnHtml('land'):''}</div>`;
  fitMap();
  $('#wback').onclick=()=>{sfx.tap();go('home')};
+ if(typeof bindSearchBtn==='function')bindSearchBtn({s:'land',id:L.id});
  main.querySelector('.wsay').onclick=()=>say(L.intro);
  main.querySelectorAll('.wplace').forEach(b=>b.onclick=()=>{sfx.tap();openPlace(L,placeById(L,b.dataset.p))});
  say(L.intro);
@@ -222,10 +223,11 @@ function home6(W){const bg=m2(W.bg2,'');const S=LANDS.lands.find(l=>l.type==='li
   ${bg?'':'<span class="w6deco" aria-hidden="true"><i class="sun">☀️</i><i class="c1">☁️</i><i class="c2">☁️</i><i class="c3">☁️</i><i class="boat">⛵</i><i class="whale">🐳</i></span>'}
   <svg class="w6paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>
   <div class="w6title">${esc(W.title)}</div>
-  ${LANDS.lands.map(isle).join('')}<button class="say wsay" aria-label="${esc(T('readAloud'))}">🔊</button></div>`;
+  ${LANDS.lands.map(isle).join('')}<button class="say wsay" aria-label="${esc(T('readAloud'))}">🔊</button>${typeof searchBtnHtml==='function'?searchBtnHtml('home'):''}</div>`;
  fitMap();
  main.querySelector('.wsay').onclick=()=>say(W.intro);
  main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sfx.tap();const L=landById(b.dataset.l);if(L&&L.type==='library')go('study');else go('land',{id:b.dataset.l})});
+ if(typeof bindSearchBtn==='function')bindSearchBtn({s:'home'});
  if(!worldGreeted){worldGreeted=true;say(W.intro)}
  warmVoice(LANDS.lands.map(L=>L.intro),1);homeClips()}
 
@@ -245,10 +247,11 @@ function studyItems(s){const src=s.source||'';
   return {label,img,thumb:wThumb(img),text,say:it.say,big:D.kind==='letter'?it.id:D.kind==='number'?String(it.n):''}})}
  return []}
 function study(){const S=LANDS.lands.find(l=>l.type==='library'),ST=LANDS.study;curLand=S.id;state={land:S.id};studyFrom=null;$('#title').textContent='📚 '+S.name;
- main.innerHTML=`<div class="prompt"><span>${esc(ST.prompt)}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div><div class="sshelves">${ST.sections.map(s=>
+ main.innerHTML=`<div class="prompt"><span>${esc(ST.prompt)}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div>${typeof searchBtnHtml==='function'?searchBtnHtml('study'):''}<div class="sshelves">${ST.sections.map(s=>
   `<button class="ssec" data-s="${s.id}" style="--c:${s.color||'#2f86e8'}"><span class="si"><img src="${m2(s.icon2,s.icon)}"${m2(s.icon2,"")?' class="art"':''} alt=""></span><span class="sn">${esc(s.name)}</span><span class="sc">${esc(T('toLearn',{n:studyItems(s).length}))}</span></button>`).join('')}</div>`;
  main.querySelector('.say').onclick=()=>say(S.intro);say(S.intro);
  main.querySelectorAll('.ssec').forEach(b=>b.onclick=()=>{sfx.tap();go('ssec',{s:b.dataset.s})});
+ if(typeof bindSearchBtn==='function')bindSearchBtn({s:'study'});
  warmVoice(ST.sections.map(s=>s.intro),1)}
 function ssec(a){const S=LANDS.lands.find(l=>l.type==='library'),s=LANDS.study.sections.find(x=>x.id===a.s);if(!s){go('study');return}curLand=S.id;state={land:S.id,sec:s.id};
  const items=studyItems(s);$('#title').textContent=s.name;let grp=null;

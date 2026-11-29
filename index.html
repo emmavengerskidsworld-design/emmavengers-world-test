@@ -531,6 +531,7 @@ body.wmapmode main.enter>*{animation:none}
 .scard .hero{max-height:42vh;object-fit:contain}
 </style>
 <link rel="stylesheet" href="country.css">
+<link rel="stylesheet" href="search.css">
 </head><body>
 <div id="app">
 <header>
@@ -1541,6 +1542,7 @@ setScore();
 <script src="world.js"></script>
 <script src="quiz.js"></script>
 <script src="country.js"></script>
+<script src="search.js"></script>
 <script>/* offline: service worker (see README) */
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
  // A new version downloaded in the background last time: switch to it now, as the game opens.
