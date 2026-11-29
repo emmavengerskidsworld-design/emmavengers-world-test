@@ -124,7 +124,7 @@ function lhubDraw(L){
  const visit=hubPlaceList(L,'visit');
  const modes=HUB_MODES.map(([k,ic,sk])=>`<button class="lmodebtn" data-mode="${k}"><i>${ic}</i><b>${esc(hubW(sk))}</b></button>`).join('');
  const ex=expPay(),about=hubTxt(ex&&ex.lands[L.id]&&ex.lands[L.id].about);
- main.innerHTML=`<button class="btn wback" id="wback">${esc(T('backToMap'))}</button><div class="lhub"><p class="lhubabout">${esc(about)}</p><div class="prompt"><span>${esc(hubW('hubPick'))}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div><div class="lmodes">${modes}</div>${visit.length?`<h3 class="lhubsub">${esc(hubW('hubVisit'))}</h3><div class="lplaces">${visit.map(p=>hubBtn(p,L)).join('')}</div>`:''}${typeof searchBtnHtml==='function'?`<div class="lhubsearch">${searchBtnHtml('land')}</div>`:''}</div>`;
+ main.innerHTML=`<button class="btn wback" id="wback">${esc(T('backToMap'))}</button><div class="lhubart" id="wmap" style="background-image:url('${L.img}')" role="img" aria-hidden="true"></div><div class="lhub"><p class="lhubabout">${esc(about)}</p><div class="prompt"><span>${esc(hubW('hubPick'))}</span><button class="say" aria-label="${esc(T('readAloud'))}">🔊</button></div><div class="lmodes">${modes}</div>${visit.length?`<h3 class="lhubsub">${esc(hubW('hubVisit'))}</h3><div class="lplaces">${visit.map(p=>hubBtn(p,L)).join('')}</div>`:''}${typeof searchBtnHtml==='function'?`<div class="lhubsearch">${searchBtnHtml('land')}</div>`:''}</div>`;
  $('#wback').onclick=()=>{sfx.tap();go('home')};
  if(typeof bindSearchBtn==='function')bindSearchBtn({s:'land',id:L.id});
  main.querySelector('.say').onclick=()=>say(L.intro);

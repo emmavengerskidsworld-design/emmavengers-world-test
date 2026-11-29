@@ -46,7 +46,10 @@ async def expect_lines(pg,since,texts,tag):
     """the lines play in this order, each started and finished, none cut"""
     await wait_quiet(pg,since=since)
     tl=await timeline(pg,since);want=[await vh(pg,t)+'.mp3' for t in texts]
-    got=[e['src'] for e in tl]
+    got=[]
+    for e in tl:
+        s=(e.get('src') or '').split('/')[-1]
+        if s and (not got or got[-1]!=s): got.append(s)
     ok(got[:len(want)]==want,f'{tag}: plays {texts}',tl)
     cut=[e for e in tl if e['cut'] or e['end'] is None]
     ok(not cut,f'{tag}: no line cut off',tl)
