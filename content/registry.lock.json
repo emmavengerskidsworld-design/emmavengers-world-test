@@ -91,8 +91,8 @@
    "type": "world"
   },
   "ew.country.cameroon": {
-   "rev": 1,
-   "hash": "94a7cdbf41af744be2b5fe240d9551c40d29e1c1cce81f4cc2ab451aabb92074",
+   "rev": 2,
+   "hash": "9d3354b9044655f9090f46afc90908e8f4d7669e1bda997ab668d946e89bb814",
    "type": "country"
   },
   "ew.lesson.pilot-cameroon": {
@@ -616,8 +616,8 @@
    "type": "story"
   },
   "ew.ui.app": {
-   "rev": 4,
-   "hash": "706cf6e71848e59f592189ffded83f800b7419c2bb66dd1b6c8322d2b17cc3a1",
+   "rev": 5,
+   "hash": "3a6c6794f13f340d75eb6958828737abc14cb26b3c9d2ef8116f3861aab68ecb",
    "type": "strings"
   },
   "ew.settings.app": {
@@ -686,18 +686,18 @@
    "type": "together"
   },
   "ew.quizrules.default": {
-   "rev": 2,
-   "hash": "9ebb5baf85bfeb4db19a83bf9c4dc587143526f76f41f0ed9f29b11145c215c4",
+   "rev": 3,
+   "hash": "0fdc4215c0a70f67c7cad03aca28a9e78acd13f43d02eefc43af62ff9af6da62",
    "type": "quiz-rules"
   },
   "ew.quizrules.land-classic": {
-   "rev": 2,
-   "hash": "453095f1f54661d6ec1bd0372d82e77edf97464dc24f143c48c0b51bc62cdb79",
+   "rev": 3,
+   "hash": "78da9dbaf6e9b96d53b7f91f1a1dd1b9d0aa9b49bd8e1bb7bba1dcc98ba8d54a",
    "type": "quiz-rules"
   },
   "ew.quizrules.country-classic": {
-   "rev": 2,
-   "hash": "6a8d939ea04c9fa1d5cca33930a7491f34ff7ab919c63c36ca8b2096cc634c99",
+   "rev": 3,
+   "hash": "4935e0d4735f88653878e33d4b3bf43ab0b30be9045e13633ae72ea30dae8747",
    "type": "quiz-rules"
   },
   "ew.line.quiz-ari-correct-1": {
@@ -809,35 +809,15 @@
  "retired": {},
  "packs": {
   "core": {
-   "rev": 7,
-   "hash": "c940f52970ed4dc7f25ca0695392a7cde64e91d07ee728602c459bd37522cdcb"
+   "rev": 8,
+   "hash": "bd01b0e6029a0a0c78e6f21e83622545715483ad1afc55268d385410735a99fc"
   },
   "country.cameroon": {
-   "rev": 3,
-   "hash": "80c0b9e82bed0fd5b796d883ac5d9616e469bb24eb2cbf9c5697cf449153151a"
+   "rev": 4,
+   "hash": "33bda48cd3121bfdf352750e07dda8e1dab67ec7a4402d11b2c2287440bf0346"
   }
  },
  "releases": [
-  {
-   "sequence": 9,
-   "issued": "2026-11-16T05:52:16Z",
-   "channel": "live",
-   "contentHash": "9212da45f9ee920f0259dc1988d12669b8f70834f302532566e6ba3fd3126b22",
-   "catalogSha256": "2f06e903970d80d82c6a9596ec0d4583767b94fe2f6d857a508b464d042ca382",
-   "files": [
-    "catalog.json",
-    "indexes/core.b7c44c26eae51136.json",
-    "indexes/countries.africa.06e15fdb74923f72.json",
-    "packs/core.assets.369571fe4280050c.json",
-    "packs/core.ffd84773a75525ad.json",
-    "packs/core@en.f72351b243a051a2.json",
-    "packs/core@fr.75e052ab51ac5aa2.json",
-    "packs/country.cameroon.assets.e32b2fd3f2cb9a64.json",
-    "packs/country.cameroon.d6f422180521c4cc.json",
-    "packs/country.cameroon@en.8d2d9960258089bb.json",
-    "packs/country.cameroon@fr.b63ed55ede9ff186.json"
-   ]
-  },
   {
    "sequence": 10,
    "issued": "2026-11-16T05:54:16Z",
@@ -857,7 +837,27 @@
     "packs/country.cameroon@en.8d2d9960258089bb.json",
     "packs/country.cameroon@fr.b63ed55ede9ff186.json"
    ]
+  },
+  {
+   "sequence": 11,
+   "issued": "2026-11-29T14:52:08Z",
+   "channel": "live",
+   "contentHash": "a533fd32305f5973ab5578b003a882066d2284bd70c4af124a70ba81f8add663",
+   "catalogSha256": "76dd733a7868a498ca73bf384e10a6ca1ba513a944a54746c71742bf18158351",
+   "files": [
+    "catalog.json",
+    "indexes/core.d0b15cdfb08379a5.json",
+    "indexes/countries.africa.1360483c2128a6ea.json",
+    "packs/core.assets.369571fe4280050c.json",
+    "packs/core.e2d14fdd384be549.json",
+    "packs/core@en.11f1a00a885816ab.json",
+    "packs/core@fr.d67b0cb688876f8e.json",
+    "packs/country.cameroon.28a957fbd78cb72d.json",
+    "packs/country.cameroon.assets.b6417c3559e06c2f.json",
+    "packs/country.cameroon@en.bb018d2093e603d5.json",
+    "packs/country.cameroon@fr.ad7f910e245b53ab.json"
+   ]
   }
  ],
- "sequence": 10
+ "sequence": 11
 }

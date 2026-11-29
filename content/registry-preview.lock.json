@@ -91,8 +91,8 @@
    "type": "world"
   },
   "ew.country.cameroon": {
-   "rev": 1,
-   "hash": "94a7cdbf41af744be2b5fe240d9551c40d29e1c1cce81f4cc2ab451aabb92074",
+   "rev": 2,
+   "hash": "9d3354b9044655f9090f46afc90908e8f4d7669e1bda997ab668d946e89bb814",
    "type": "country"
   },
   "ew.lesson.pilot-cameroon": {
@@ -616,8 +616,8 @@
    "type": "story"
   },
   "ew.ui.app": {
-   "rev": 4,
-   "hash": "8d5016994b18f3645c37204ef7311a3e26dbd0b3c73f5166de3a8faefb6076d6",
+   "rev": 5,
+   "hash": "332bf7f32ef8e6ab3d5d12ea76412243dc3affdb39a619271c9538c51d952088",
    "type": "strings"
   },
   "ew.settings.app": {
@@ -686,18 +686,18 @@
    "type": "together"
   },
   "ew.quizrules.default": {
-   "rev": 2,
-   "hash": "9ebb5baf85bfeb4db19a83bf9c4dc587143526f76f41f0ed9f29b11145c215c4",
+   "rev": 3,
+   "hash": "0fdc4215c0a70f67c7cad03aca28a9e78acd13f43d02eefc43af62ff9af6da62",
    "type": "quiz-rules"
   },
   "ew.quizrules.land-classic": {
-   "rev": 2,
-   "hash": "453095f1f54661d6ec1bd0372d82e77edf97464dc24f143c48c0b51bc62cdb79",
+   "rev": 3,
+   "hash": "78da9dbaf6e9b96d53b7f91f1a1dd1b9d0aa9b49bd8e1bb7bba1dcc98ba8d54a",
    "type": "quiz-rules"
   },
   "ew.quizrules.country-classic": {
-   "rev": 2,
-   "hash": "6a8d939ea04c9fa1d5cca33930a7491f34ff7ab919c63c36ca8b2096cc634c99",
+   "rev": 3,
+   "hash": "4935e0d4735f88653878e33d4b3bf43ab0b30be9045e13633ae72ea30dae8747",
    "type": "quiz-rules"
   },
   "ew.line.quiz-ari-correct-1": {
@@ -809,12 +809,12 @@
  "retired": {},
  "packs": {
   "core": {
-   "rev": 9,
-   "hash": "acf01c4937314ba0f0d859c88a74c5186cec6995dacdc34f1e9787ea59934f49"
+   "rev": 10,
+   "hash": "509e4888f5a2507f95404f95665905c788c8264550a806c0acadfdb07e3fe194"
   },
   "country.cameroon": {
-   "rev": 3,
-   "hash": "80c0b9e82bed0fd5b796d883ac5d9616e469bb24eb2cbf9c5697cf449153151a"
+   "rev": 4,
+   "hash": "33bda48cd3121bfdf352750e07dda8e1dab67ec7a4402d11b2c2287440bf0346"
   },
   "life": {
    "rev": 1,
@@ -822,31 +822,6 @@
   }
  },
  "releases": [
-  {
-   "sequence": 14,
-   "issued": "2026-11-16T05:52:16Z",
-   "channel": "preview",
-   "contentHash": "8aff2babaefd45f83d7b2eab3194231fc7499645af8eba4b61537785b9e3377c",
-   "catalogSha256": "b84e5c0810c565136d3d671b1e0635902eb56c3bfb9ba8dcc618dd404d2946bd",
-   "files": [
-    "catalog.json",
-    "indexes/core.6fbf6724203a50db.json",
-    "indexes/countries.africa.ed666325028257c3.json",
-    "indexes/life.d315a88a004476bd.json",
-    "packs/core.assets.c196b235616b078b.json",
-    "packs/core.d50801b504355571.json",
-    "packs/core@en.4d483f302af3b423.json",
-    "packs/core@fr.c6c173ce25de4632.json",
-    "packs/country.cameroon.assets.ed6b4c467b5b7f17.json",
-    "packs/country.cameroon.d6f422180521c4cc.json",
-    "packs/country.cameroon@en.8d2d9960258089bb.json",
-    "packs/country.cameroon@fr.b63ed55ede9ff186.json",
-    "packs/life.3ec743214fab8c24.json",
-    "packs/life.assets.3a1a45d5de980648.json",
-    "packs/life@en.62bf8a3ff77c29b9.json",
-    "packs/life@fr.af634c1edfe0d27a.json"
-   ]
-  },
   {
    "sequence": 15,
    "issued": "2026-11-16T05:54:16Z",
@@ -871,7 +846,32 @@
     "packs/life@en.62bf8a3ff77c29b9.json",
     "packs/life@fr.af634c1edfe0d27a.json"
    ]
+  },
+  {
+   "sequence": 16,
+   "issued": "2026-11-29T14:52:08Z",
+   "channel": "preview",
+   "contentHash": "0984d6304e1c0a0a2e3c153aa88c9792fbd3245c0ddfb20a7c6b2391d888cf14",
+   "catalogSha256": "22a98231adb1a3111f5fae9214fc992d3240067c271512504ba7afb91f790f33",
+   "files": [
+    "catalog.json",
+    "indexes/core.b436f53400f721d3.json",
+    "indexes/countries.africa.543701ec82bd4909.json",
+    "indexes/life.d315a88a004476bd.json",
+    "packs/core.assets.c196b235616b078b.json",
+    "packs/core.f3510da8d7d95cfe.json",
+    "packs/core@en.9eb83bf0ff5beb69.json",
+    "packs/core@fr.9ef203992842eef9.json",
+    "packs/country.cameroon.28a957fbd78cb72d.json",
+    "packs/country.cameroon.assets.a701c232dcc2dfe8.json",
+    "packs/country.cameroon@en.bb018d2093e603d5.json",
+    "packs/country.cameroon@fr.ad7f910e245b53ab.json",
+    "packs/life.3ec743214fab8c24.json",
+    "packs/life.assets.3a1a45d5de980648.json",
+    "packs/life@en.62bf8a3ff77c29b9.json",
+    "packs/life@fr.af634c1edfe0d27a.json"
+   ]
   }
  ],
- "sequence": 15
+ "sequence": 16
 }
