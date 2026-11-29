@@ -128,8 +128,7 @@ rules record keeps the old behaviour (question read, no switch). Tests: `tools/t
 
 ## 5. Honest limits
 
-- Profiles: there is one "default" profile until Stage 5 adds child profiles in the Parents' Corner; the store is
-  already keyed by profile.
+- Profiles: the store is keyed by profile. Stage 5 adds local child slots in the Parents' Corner; until a parent adds more, the id is "default".
 - Adaptive difficulty needs items tagged with `difficulty`; the Cameroon items have none yet (left empty rather than
   guessed), so it stays off there.
 - For ages 5-7 the picture answers are now read aloud too (Emmanuel's decision, 2026-11-16). In Animal Quiz and Flag

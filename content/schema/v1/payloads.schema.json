@@ -2224,6 +2224,15 @@
       }
      }
     },
+    "profiles": {
+     "type": "object",
+     "description": "Local family profile slots on this device only (draft settings, preview/test). One default slot until a parent adds more. Optional nicknames never leave the phone.",
+     "additionalProperties": false,
+     "properties": {
+      "enabled": { "type": "boolean" },
+      "maxSlots": { "type": "integer", "minimum": 1, "maximum": 12 }
+     }
+    },
     "parentsMayChange": {
      "type": "array",
      "uniqueItems": true,

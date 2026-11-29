@@ -97,3 +97,9 @@ body.s5dim #app{filter:brightness(.82) saturate(.8)}
 body.s5still *,body.s5still *::before,body.s5still *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.s5ch,.s5paths path,.s5whale,.s5boat,.s5intro .s5sun,.s5cl{animation:none!important}}
 .s5lemo{font-style:normal;font-size:46px;line-height:1}
+.s5plist{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.s5plist button{min-height:48px;min-width:48px;padding:8px 14px;border-radius:16px;border:3px solid #c5d4f0;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.s5plist button.on{border-color:#2f86e8;background:#e8f0ff;font-weight:700}
+.s5pname{width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border-radius:12px;border:2px solid #c5d4f0;font:inherit;font-size:16px}
+#s5pProf .s5lab{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:8px 0}
+#s5pProf .s5pname{width:100%;max-width:100%;box-sizing:border-box}

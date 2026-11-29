@@ -12,7 +12,7 @@
    picture-pick, count, true-false, order, match), voice through the app's clip system (say / cacheClips / warmVoice).
 
    Privacy: progress (Leitner box per question, adaptive level and best stars per quiz) is kept ONLY in this phone's
-   localStorage ('emmaQuiz'), under a profile label ('default' until Stage 5 adds child profiles). No names, no
+   localStorage ('emmaQuiz'), under a profile label ('default', or another slot a parent adds in the Parents' Corner). No names, no
    answer texts, no network. Pre-written Ari/Ezra lines only - no generated text. No timers, no lives, no streaks. */
 (function (G) {
 'use strict';

@@ -15,6 +15,82 @@ function put(o) { try { localStorage.setItem(KEY, JSON.stringify(o)) } catch (e)
 function upd(fn) { const o = st(); fn(o); put(o); return o }
 const E = () => { try { if (!G.EWLib || !EWLib.find) return null; const r = EWLib.find({ type: 'experience' }).filter(x => x.payload && x.payload.enabled)[0]; return r ? r.payload : null } catch (e) { return null } };
 const SET = () => { try { return EWLib.settings() } catch (e) { return null } };
+/* Family profile slots: local only, never sent. One "default" child until a parent adds more.
+   Quiz progress already keys off localStorage emmaProfile. Other child progress is snapshotted
+   when the parent switches. Family settings (comfort, language, bedtime, PIN) stay on the device. */
+const PROF_KEY = 'emmaProfiles';
+const CHILD_LS = ['emmaStars', 'emmaLevels', 'emmaWorld', 'emmaCtry', 'emmaBible', 'emmaCtryPrefs'];
+const CHILD_S5 = ['act', 'lp', 'days', 'goals', 'stickers', 'badges', 'missions', 'together', 'countries', 'announce', 'used', 'extend', 'goal', 'warned', 'cotdHide', 'cotdSaid', 'actOld'];
+const profilesOn = () => { const S = SET(); return !!(S && S.profiles && S.profiles.enabled) };
+function profRaw() {
+  try { const o = JSON.parse(localStorage.getItem(PROF_KEY) || 'null'); if (o && o.v && Array.isArray(o.slots) && o.slots.length) return o } catch (e) {}
+  return { v: 1, active: 'default', slots: [{ id: 'default', name: '' }], bags: {} }
+}
+function profPut(o) { try { localStorage.setItem(PROF_KEY, JSON.stringify(o)); localStorage.setItem('emmaProfile', o.active || 'default') } catch (e) {} }
+function snapBag() {
+  const ls = {};
+  CHILD_LS.forEach(k => { try { ls[k] = localStorage.getItem(k) } catch (e) { ls[k] = null } });
+  const s5 = st(), part = {};
+  CHILD_S5.forEach(k => { if (s5[k] !== undefined) part[k] = s5[k] });
+  return { ls, s5: part }
+}
+function applyBag(bag) {
+  CHILD_LS.forEach(k => {
+    try {
+      if (bag && bag.ls && bag.ls[k] != null) localStorage.setItem(k, bag.ls[k]);
+      else localStorage.removeItem(k);
+    } catch (e) {}
+  });
+  upd(o => { CHILD_S5.forEach(k => { if (bag && bag.s5 && Object.prototype.hasOwnProperty.call(bag.s5, k)) o[k] = bag.s5[k]; else delete o[k] }) });
+  try { if (typeof stars !== 'undefined') { stars = parseInt(localStorage.getItem('emmaStars') || '0', 10) || 0; if (typeof setScore === 'function') setScore() } } catch (e) {}
+}
+function listProfiles() { const o = profRaw(); if (!o.slots.some(s => s.id === 'default')) o.slots.unshift({ id: 'default', name: '' }); return o.slots }
+function activeProfile() { return profRaw().active || 'default' }
+function labelOf(slot) { const name = slot && String(slot.name || '').trim(); if (name) return name; if (!slot || slot.id === 'default') return W('pProfileDefault'); const n = listProfiles().findIndex(s => s.id === slot.id) + 1; return W('pProfileNth', { n }) }
+function setActiveProfile(id) {
+  const o = profRaw();
+  if (!o.slots.some(s => s.id === id)) return false;
+  if (o.active === id) { profPut(o); return true }
+  o.bags = o.bags || {};
+  o.bags[o.active] = snapBag();
+  o.active = id;
+  applyBag(o.bags[id] || { ls: {}, s5: {} });
+  profPut(o);
+  return true
+}
+function addProfile(name) {
+  const S = SET(), max = (S && S.profiles && S.profiles.maxSlots) || 6;
+  const o = profRaw();
+  if (o.slots.length >= max) return null;
+  const id = 'c' + Date.now().toString(36);
+  o.bags = o.bags || {};
+  o.bags[o.active] = snapBag();
+  o.slots.push({ id, name: String(name || '').trim().slice(0, 24) });
+  o.active = id;
+  applyBag({ ls: {}, s5: {} });
+  profPut(o);
+  return id
+}
+function renameProfile(id, name) {
+  const o = profRaw();
+  const s = o.slots.find(x => x.id === id);
+  if (!s) return;
+  s.name = String(name || '').trim().slice(0, 24);
+  profPut(o)
+}
+function removeProfile(id) {
+  if (id === 'default') return false;
+  const o = profRaw();
+  if (!o.slots.some(s => s.id === id)) return false;
+  if (o.active === id) { applyBag((o.bags || {}).default || { ls: {}, s5: {} }); o.active = 'default' }
+  o.slots = o.slots.filter(s => s.id !== id);
+  if (o.bags) delete o.bags[id];
+  profPut(o);
+  return true
+}
+G.EWProfiles = { enabled: profilesOn, list: listProfiles, active: activeProfile, label() { const o = profRaw(); return labelOf(o.slots.find(s => s.id === o.active) || { name: '' }) }, setActive: setActiveProfile, add: addProfile, rename: renameProfile, remove: removeProfile };
+if (profilesOn()) profPut(profRaw());
+
 const escS = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* a localized text in the app language (fallback chain); the language is remembered so the voice picks the right clip */
 function X(lt, vars) { if (lt == null) return ''; let t, lg = null;
@@ -366,6 +442,12 @@ G.openParents = openParents = function () { if (!E()) return _openParents();
     const M = S.missions || {}, ST = S.screenTime || {}, B = S.bedtime || {}, TG = S.together || {};
     box.innerHTML = `<h2>👨‍👩‍👧 ${escS(W('pTitle'))}</h2>
      ${sec('s5pWho', '🧒', W('pWho'), `<div class="s5who small">${['little', 'big'].map(b => `<button class="s5age${ex === b ? ' on' : ''}" data-age="${b}" aria-pressed="${ex === b}"><span>${escS(((e.explorers || {})[b] || {}).emoji || '')}</span><b>${escS(W(b))}</b><small>${escS(W(b + 'Age'))}</small></button>`).join('')}</div>`)}
+     ${profilesOn() ? sec('s5pProf', '👨‍👧‍👦', W('pProfiles'), (() => { const slots = listProfiles(), cur = activeProfile(), max = (SET().profiles && SET().profiles.maxSlots) || 6, slot = slots.find(s => s.id === cur) || slots[0];
+        const btns = slots.map(s => `<button type="button" class="${s.id === cur ? 'on' : ''}" data-pid="${escS(s.id)}" aria-pressed="${s.id === cur}">${escS(labelOf(s))}</button>`).join('');
+        return `<p class="s5note">${escS(W('pProfileNote'))}</p><div class="s5plist" role="group" aria-label="${escS(W('pProfiles'))}">${btns}</div>
+         <label class="s5lab">${escS(W('pProfileName'))}<input class="s5pname" id="s5pname" maxlength="24" autocomplete="off" value="${escS(slot.name || '')}"></label>
+         ${slots.length < max ? `<button type="button" class="btn s5soft" id="s5padd">${escS(W('pProfileAdd'))}</button>` : `<p class="s5note">${escS(W('pProfileFull', { n: max }))}</p>`}
+         ${cur !== 'default' ? `<button type="button" class="btn s5soft" id="s5prem">${escS(W('pProfileRemove'))}</button>` : ''}` })()) : ''}
      ${langs.length > 1 ? sec('s5pLang', '🌐', TT('childLanguage', 0, "Child's language"), `<div class="lgrid" id="pLangs">${langCards(langs, true)}</div><div class="vdl" id="pLangMsg"></div>`) : ''}
      ${sec('s5pComfort', '🎧', W('pComfort'), toggles(['narration', 'effects', 'music', 'quiet', 'captions', 'reduceMotion', 'listView']))}
      ${may.has('screenTime.enabled') ? sec('s5pScreen', '⏱️', W('pScreen'), `${sw('s5stOn', ST.enabled, W('pScreenOn'))}<label class="s5lab">${escS(W('pScreenMin'))} ${rng('s5stMin', Object.assign({}, ST.dailyMinutes, { default: (ST.dailyMinutes && ST.dailyMinutes.default) || 60 }), 15)}</label><p class="s5note">${escS(W('pScreenUsed', { n: Math.floor(usedSec() / 60) }))}</p>`) : ''}
@@ -381,6 +463,10 @@ G.openParents = openParents = function () { if (!E()) return _openParents();
     const setS = (path, v) => { EWLib.setParentSetting(path, v); redraw() };
     b('pX').onclick = close; b('pVoice').onclick = () => { d.remove(); openVoiceSettings() };
     box.querySelectorAll('#s5pWho .s5age').forEach(x => x.onclick = () => { sfx.tap(); setExplorer(x.dataset.age); redraw() });
+    box.querySelectorAll('#s5pProf .s5plist button').forEach(x => x.onclick = () => { sfx.tap(); setActiveProfile(x.dataset.pid); redraw() });
+    const pn = b('s5pname'); if (pn) pn.onchange = pn.onblur = () => { renameProfile(activeProfile(), pn.value); redraw() };
+    b('s5padd') && (b('s5padd').onclick = () => { sfx.tap(); addProfile(''); redraw() });
+    b('s5prem') && (b('s5prem').onclick = () => { sfx.tap(); if (confirm(W('pProfileRemoveAsk'))) { removeProfile(activeProfile()); redraw() } });
     if (b('pLangs')) bindLangCards(box, '#pLangMsg', redraw);
     bindToggles(b('s5pComfort'), redraw);
     b('s5stOn') && (b('s5stOn').onclick = () => setS('screenTime.enabled', !ST.enabled)); b('s5stMin') && (b('s5stMin').onchange = ev => { EWLib.setParentSetting('screenTime.dailyMinutes', +ev.target.value); if (!ST.enabled) EWLib.setParentSetting('screenTime.enabled', true); redraw() });
@@ -389,7 +475,7 @@ G.openParents = openParents = function () { if (!E()) return _openParents();
     b('s5msBr') && (b('s5msBr').onchange = ev => setS('missions.breakAfterMinutes', +ev.target.value));
     b('s5tgOn') && (b('s5tgOn').onclick = () => setS('together.enabled', !TG.enabled));
     b('s5goal') && (b('s5goal').onchange = ev => { upd(z => { z.goal = +ev.target.value }); redraw() });
-    b('s5clear') && (b('s5clear').onclick = () => { if (!confirm(W('pClearAsk'))) return; clearProgress(); redraw(); toast('✓ ' + W('pCleared')) });
+    b('s5clear') && (b('s5clear').onclick = () => { if (!confirm(W(profilesOn() ? 'pClearAskChild' : 'pClearAsk'))) return; clearProgress(); redraw(); toast('✓ ' + W('pCleared')) });
     b('pSave').onclick = () => { const v = toLatinDigits(b('pNew').value.trim()); if (/^\d{4}$/.test(v)) { localStorage.setItem('emmaParentPin', v); b('pErr').style.color = '#1a8a3a'; b('pErr').textContent = TT('pinSaved', 0, 'PIN saved!') } else b('pErr').textContent = TT('pinRule', 0, 'Please use exactly 4 numbers.') };
     b('s5priv').onclick = () => { d.remove(); go('s5privacy', { from: 'parents' }) }; b('s5prom').onclick = () => { d.remove(); go('s5promise', { from: 'parents' }) };
     b('s5mapOn') && (b('s5mapOn').onclick = () => { upd(z => { z.mapSample = !mapSampleOn(); if (z.mapSample) z.view = 'map' }); redraw(); if (screen === 'home') go('home') });
@@ -398,6 +484,11 @@ G.openParents = openParents = function () { if (!E()) return _openParents();
 /* progress only (settings, language, PIN and comfort choices stay) */
 function clearProgress() { ['emmaStars', 'emmaLevels', 'emmaWorld', 'emmaQuiz', 'emmaCtry', 'emmaBible'].forEach(k => { try { localStorage.removeItem(k) } catch (e) {} });
   upd(o => { ['act', 'lp', 'days', 'goals', 'stickers', 'badges', 'missions', 'together', 'countries', 'announce', 'checks', 'used', 'extend'].forEach(k => delete o[k]) });
+  if (profilesOn()) {
+    const id = activeProfile();
+    try { if (G.EWQuiz && EWQuiz.clear) EWQuiz.clear(id) } catch (e) {}
+    const o = profRaw(); if (o.bags) { delete o.bags[id]; profPut(o) }
+  }
   if (typeof stars !== 'undefined') { stars = 0; setScore() } }
 
 /* ---------- screens and back targets ---------- */

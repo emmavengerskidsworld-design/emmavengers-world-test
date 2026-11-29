@@ -93,6 +93,10 @@
      "tipCadence": "weekly",
      "tipWeekday": 0
     },
+    "profiles": {
+     "enabled": true,
+     "maxSlots": 6
+    },
     "parentsMayChange": [
      "missions.enabled",
      "missions.defaultMode",

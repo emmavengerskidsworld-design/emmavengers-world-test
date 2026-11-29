@@ -1067,6 +1067,46 @@
       "en": "Who is exploring",
       "fr": "Qui explore"
      },
+     "pProfiles": {
+      "en": "Children on this device",
+      "fr": "Enfants sur cet appareil"
+     },
+     "pProfileDefault": {
+      "en": "First child",
+      "fr": "Premier enfant"
+     },
+     "pProfileNth": {
+      "en": "Child {n}",
+      "fr": "Enfant {n}"
+     },
+     "pProfileAdd": {
+      "en": "Add another child",
+      "fr": "Ajouter un autre enfant"
+     },
+     "pProfileName": {
+      "en": "Optional name (stays on this phone only)",
+      "fr": "Prénom facultatif (reste sur ce téléphone seulement)"
+     },
+     "pProfileNote": {
+      "en": "Each child has their own stars, quizzes and stickers on this phone. Family settings (language, screen time, bedtime) stay the same. A name is optional and is never sent anywhere.",
+      "fr": "Chaque enfant a ses propres étoiles, quiz et autocollants sur ce téléphone. Les réglages de la famille (langue, temps d'écran, coucher) restent les mêmes. Un prénom est facultatif et n'est jamais envoyé nulle part."
+     },
+     "pProfileFull": {
+      "en": "This phone already has {n} children.",
+      "fr": "Ce téléphone a déjà {n} enfants."
+     },
+     "pProfileRemove": {
+      "en": "Remove this child",
+      "fr": "Retirer cet enfant"
+     },
+     "pProfileRemoveAsk": {
+      "en": "Remove this child's progress from this phone? This cannot be undone.",
+      "fr": "Retirer les progrès de cet enfant de ce téléphone ? C'est définitif."
+     },
+     "pClearAskChild": {
+      "en": "Clear this child's stars, stickers, badges, quiz and lesson progress on this phone? Settings and other children stay. This cannot be undone.",
+      "fr": "Effacer les étoiles, autocollants, badges et progrès de cet enfant sur ce téléphone ? Les réglages et les autres enfants restent. C'est définitif."
+     },
      "pComfort": {
       "en": "Sound, captions and movement",
       "fr": "Son, sous-titres et mouvement"
