@@ -621,8 +621,8 @@
    "type": "strings"
   },
   "ew.settings.app": {
-   "rev": 1,
-   "hash": "b291e1617307e6c0b8a4284251e17cfd118500117cfcb44012695e834fb9b217",
+   "rev": 2,
+   "hash": "4da3b11a0655e00e20b4e880299cf005e1828304272aa5bfa54599b1f931ec05",
    "type": "settings"
   },
   "ew.mission.set-the-table": {
@@ -811,8 +811,8 @@
    "type": "search-rules"
   },
   "ew.experience.app": {
-   "rev": 1,
-   "hash": "46851cdc044c0ae6d2710b2c09285690be7e8d17eba65301c241b887b0f7cdf1",
+   "rev": 2,
+   "hash": "34f74765088bfb89eb9c9b582cc4c1e042434e44b52a671f5ea56b66999fd41c",
    "type": "experience"
   }
  },

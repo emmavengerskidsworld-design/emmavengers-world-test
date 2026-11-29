@@ -3465,6 +3465,32 @@
            "paths"
           ]
          }
+        },
+        "decoAt": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "whale": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           }
+          },
+          "boat": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           }
+          }
+         }
         }
        }
       },

@@ -17,12 +17,12 @@
    },
    "review": {
     "ownerRole": "product-owner",
-    "note": "Stage 2 draft: the rules exist as data but every rule is switched off until the Parents' Corner screens (Stage 5) are built and tested and Emmanuel approves each rule."
+    "note": "Stage 5 (29 Nov 2026): the Parents' Corner screens are built. On the TEST site (this record is draft) Daily Ari Missions (gentle, shown once a day on open) and Together Time are switched on so Emmanuel can try them; screen limits and bedtime stay off until a parent switches them on in the Parents' Corner. Live keeps the app's built-in defaults (every rule off) until Emmanuel approves Stage 5."
    },
    "payload": {
     "key": "app",
     "missions": {
-     "enabled": false,
+     "enabled": true,
      "defaultMode": "gentle",
      "modes": [
       "gentle",
@@ -89,7 +89,7 @@
      "musicOff": true
     },
     "together": {
-     "enabled": false,
+     "enabled": true,
      "tipCadence": "weekly",
      "tipWeekday": 0
     },

@@ -4,3 +4,4 @@
 - Flags: drawn from the official national flag designs (public domain) and shaded in tools/world_art/make_cards.py.
 - Map art: composed in tools/world_art/make_maps.py (Africa outline from Natural Earth, public domain).
 - Sign font: Luckiest Guy by Astigmatic, Apache License 2.0 (fonts/).
+- World map SAMPLE (img/world/sample/world-land.svg, draft only): Natural Earth 1:110m land polygons, public domain (https://www.naturalearthdata.com/about/terms-of-use/), drawn in Miller projection for Emmavengers World.

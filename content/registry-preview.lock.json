@@ -621,8 +621,8 @@
    "type": "strings"
   },
   "ew.settings.app": {
-   "rev": 1,
-   "hash": "b291e1617307e6c0b8a4284251e17cfd118500117cfcb44012695e834fb9b217",
+   "rev": 2,
+   "hash": "4da3b11a0655e00e20b4e880299cf005e1828304272aa5bfa54599b1f931ec05",
    "type": "settings"
   },
   "ew.mission.set-the-table": {
@@ -811,16 +811,16 @@
    "type": "search-rules"
   },
   "ew.experience.app": {
-   "rev": 1,
-   "hash": "46851cdc044c0ae6d2710b2c09285690be7e8d17eba65301c241b887b0f7cdf1",
+   "rev": 2,
+   "hash": "34f74765088bfb89eb9c9b582cc4c1e042434e44b52a671f5ea56b66999fd41c",
    "type": "experience"
   }
  },
  "retired": {},
  "packs": {
   "core": {
-   "rev": 14,
-   "hash": "8e97829833191889d8f8d3707807314e5f08e9f95011d0569c98f4e43fef8e3c"
+   "rev": 16,
+   "hash": "c171f9f0b701bfcaffb57e48ccc0d9f36338c037a984499836a7d0a598838423"
   },
   "country.cameroon": {
    "rev": 4,
@@ -833,20 +833,20 @@
  },
  "releases": [
   {
-   "sequence": 19,
-   "issued": "2026-11-29T15:49:12Z",
+   "sequence": 21,
+   "issued": "2026-11-29T16:52:56Z",
    "channel": "preview",
-   "contentHash": "995e8060e217bcd1081d3a4dcb9d23b7573d6831d507e157b6759c3437b545ac",
-   "catalogSha256": "ff5f224da0a54df6b79841fc90eb32b273ef081f256e02d4f7836b1a5bdacb67",
+   "contentHash": "619e0691d22f46b6f91e6161a6fc3653d091694cb22348508b5ce2f797483b53",
+   "catalogSha256": "0662143a4cf11818cf2c585231368961564497445e2582be5104c768696c4911",
    "files": [
     "catalog.json",
-    "indexes/core.4e5f74d2e335a522.json",
+    "indexes/core.95f71db962fc5df8.json",
     "indexes/countries.africa.543701ec82bd4909.json",
     "indexes/life.d315a88a004476bd.json",
-    "packs/core.assets.6bf7764c960efab9.json",
-    "packs/core.f42fa36d450821db.json",
-    "packs/core@en.f2d4698723001d93.json",
-    "packs/core@fr.13ca8ab2b6a9d443.json",
+    "packs/core.951ad77fa04f39fe.json",
+    "packs/core.assets.2740c9ee6d7e98fd.json",
+    "packs/core@en.f802de92bd389490.json",
+    "packs/core@fr.fd4582b7658728a6.json",
     "packs/country.cameroon.28a957fbd78cb72d.json",
     "packs/country.cameroon.assets.a701c232dcc2dfe8.json",
     "packs/country.cameroon@en.bb018d2093e603d5.json",
@@ -858,20 +858,20 @@
    ]
   },
   {
-   "sequence": 20,
-   "issued": "2026-11-29T16:50:27Z",
+   "sequence": 22,
+   "issued": "2026-11-29T16:55:07Z",
    "channel": "preview",
-   "contentHash": "ce491899f768658696b4a9f13091e322f9ae55777b92a0e2ee10b0bb2f1d922d",
-   "catalogSha256": "aa7fd55cd415b947776259150e9c4bfc36a5122a7647ea5a14bccdc2cf2e9b5c",
+   "contentHash": "7e3c9cb41e572c94d1918a56f1cd78a08398074ffd3a892dcb12b48422c3fbd3",
+   "catalogSha256": "1afacaef11b6350b45873a6c9eed2128e4365720b90847edb66c676183012075",
    "files": [
     "catalog.json",
-    "indexes/core.94d8690a86628ee3.json",
+    "indexes/core.3b08d9c52d0716bc.json",
     "indexes/countries.africa.543701ec82bd4909.json",
     "indexes/life.d315a88a004476bd.json",
-    "packs/core.44ebfb93d850ae0b.json",
+    "packs/core.2a15b7ea7259cea9.json",
     "packs/core.assets.2740c9ee6d7e98fd.json",
-    "packs/core@en.136fda1fc058d051.json",
-    "packs/core@fr.36d7f3749867c2c7.json",
+    "packs/core@en.588e031fce8a4080.json",
+    "packs/core@fr.66acd07a8f76b107.json",
     "packs/country.cameroon.28a957fbd78cb72d.json",
     "packs/country.cameroon.assets.a701c232dcc2dfe8.json",
     "packs/country.cameroon@en.bb018d2093e603d5.json",
@@ -883,5 +883,5 @@
    ]
   }
  ],
- "sequence": 20
+ "sequence": 22
 }

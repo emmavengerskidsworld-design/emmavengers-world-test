@@ -162,7 +162,7 @@ G.go = go = function (s, a) {
   const bt = bedtimeNow(); document.body.classList.toggle('s5dim', !!(bt && SET().bedtime.dim));
   if (bt && !bedAllowed(s)) return noBack(_go('s5bedtime', { blocked: s !== 'home' }));
   if (firmBlocks(s)) return _go('s5mission', { why: 'firm' });
-  _go(s, a); noBack(); track(s, a);
+  _go(s, a); noBack(); applyComfort(); track(s, a);
   if (s === 'home') afterHome() };
 function noBack() { if (['s5first', 's5timeup', 's5bedtime'].includes(screen)) $('#backBtn').classList.add('hidden') }
 const _bgmFor = G.bgmFor; G.bgmFor = bgmFor = function (s) { if (E()) { const S = SET(); if (quietMutes('music') || (bedtimeNow() && S.bedtime.musicOff) || (typeof muted !== 'undefined' && muted)) { bgmStop(); return } } return _bgmFor(s) };
@@ -325,7 +325,7 @@ function s5intro(a) { const e = E(), I = e.samples.intro, tok = ++introTok; $('#
   const end = () => { if (tok !== introTok) return; introTok++; stopVoice(); upd(o => { o.introSeen = today() }); go((a && a.then) || 'home') };
   document.getElementById('s5skip').onclick = () => { sfx.tap(); end() };
   let t = 0; I.beats.forEach((bt, j) => { setTimeout(() => { if (tok !== introTok) return; const sp = reco(bt.speaker), line = LN(bt.line);
-      document.getElementById('s5stage').innerHTML = `<img class="s5ch ${sp && sp.payload.key === 'ezra' ? 'fly' : 'pop'}" src="${escS(bt.image || '')}" alt="${escS(sp ? X(sp.payload.name) : '')}">`;
+      document.getElementById('s5stage').innerHTML = `<img class="s5ch ${sp && sp.payload.key === 'ezra' ? 's5fly' : 's5popin'}" src="${escS(bt.image || '')}" alt="${escS(sp ? X(sp.payload.name) : '')}">`;
       document.getElementById('s5sub').textContent = line; if (typeof _say === 'function') _say(line, 1, 1) }, t); t += bt.ms });
   setTimeout(end, Math.min(t, 1000 * (I.maxSeconds || 10)) + 300) }
 
@@ -335,12 +335,15 @@ function mapSample() { const e = E(), M = e.samples.map, Wd = reco('ew.world.hom
   const paths = deco.has('paths') && hub ? lands.filter(r => r !== hub).map(r => { const [x1, y1] = pos(hub.payload.key), [x2, y2] = pos(r.payload.key); return `<path d="M${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 6} ${x2} ${y2}"/>` }).join('') : '';
   main.innerHTML = `<div class="s5mapbox"><span class="s5sample">${escS(W('sampleBadge'))}</span>${deco.has('sign') ? `<div class="s5sign">${escS(X(Wd.payload.title))}</div>` : ''}${deco.has('sun') ? '<i class="s5sun" aria-hidden="true">☀️</i>' : ''}
    <div class="s5mapwrap" id="s5mapwrap"><div class="s5map" id="s5map"><img class="s5world" src="img/world/sample/world-land.svg" alt=""><svg class="s5paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>
-   ${deco.has('whale') ? '<i class="s5whale" aria-hidden="true">🐋</i>' : ''}${deco.has('boat') ? '<i class="s5boat" aria-hidden="true">⛵</i>' : ''}
+   ${['whale', 'boat'].filter(k => deco.has(k)).map(k => { const at = (M.decoAt || {})[k]; return `<i class="s5${k}" aria-hidden="true"${at ? ` style="left:${at[0]}%;top:${at[1]}%"` : ''}>${k === 'whale' ? '🐋' : '⛵'}</i>` }).join('')}
    ${lands.map(r => { const p = r.payload, [x, y] = pos(p.key), art = (p.layout && p.layout.m6 && p.layout.m6.art) || p.img;
       return `<button class="s5pin" data-l="${escS(p.key)}" style="left:${x}%;top:${y}%;--c:${escS(p.color || '#2f86e8')}" aria-label="${escS(X(p.name))}"><span class="s5pi">${art ? `<img src="${escS(art)}" alt="">` : '📚'}</span><span class="s5pl">${escS(X(p.name))}</span></button>` }).join('')}</div>
    </div><p class="s5swipe" aria-hidden="true">⟵ 👆 ⟶</p><button class="say wsay" aria-label="${escS(T('readAloud'))}">🔊</button></div>`;
   const wrap = document.getElementById('s5mapwrap'), map = document.getElementById('s5map');
-  const [hx] = hub ? pos(hub.payload.key) : [55]; requestAnimationFrame(() => { wrap.scrollLeft = Math.max(0, map.offsetWidth * hx / 100 - wrap.clientWidth / 2) });
+  /* about half the world fits the phone's width (all six lands at once on a 390 px phone); swipe to see the rest */
+  const fit = () => { const h = Math.min(wrap.clientHeight - 90, wrap.clientWidth * 1.8 * 494 / 1000); map.style.height = Math.max(240, h) + 'px';
+    const xs = lands.map(r => pos(r.payload.key)[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2; wrap.scrollLeft = Math.max(0, map.offsetWidth * mid / 100 - wrap.clientWidth / 2) };
+  requestAnimationFrame(fit);
   main.querySelector('.s5mapbox .wsay').onclick = () => speak(X(Wd.payload.intro));
   wrap.querySelectorAll('.s5pin').forEach(b => b.onclick = () => { sfx.tap(); const L = landById(b.dataset.l); if (L && L.type === 'library') go('study'); else go('land', { id: b.dataset.l }) }) }
 
