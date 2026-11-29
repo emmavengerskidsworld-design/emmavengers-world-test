@@ -135,6 +135,17 @@ async def main():
     st=await pg.evaluate('EWLib.status()');ok(st['source']=='device' and not st['fetched'],f"OFFLINE reload: content from device copy, release {st['sequence']}")
     await pg.evaluate("go('land',{id:'world'})");await pg.wait_for_timeout(800);await pg.click('.wplace[data-p="cameroon"]');await pg.wait_for_timeout(1500)
     s=await pg.evaluate('screen');ok(s=='ctry',f'OFFLINE: Cameroon opens (screen {s})');await pg.screenshot(path='/tmp/live-cameroon-offline.png')
+    # Stage 4 kid-safe search: the rules record is draft until approved, so live has no Search button; test/preview do,
+    # and it works offline (only the app's own library; nothing typed is kept)
+    await pg.evaluate("go('home')");await pg.wait_for_timeout(500);sb=await pg.query_selector('#ewsearch')
+    if live: ok(sb is None,'live: no Search button yet (Stage 4 rules are draft)')
+    else:
+      ok(sb is not None and ident[1],f'test site: Search button on home, TEST badge shown (badge={ident[1]})')
+      if sb:
+        await sb.click();await pg.wait_for_timeout(500);await pg.fill('#sq','lion');await pg.wait_for_timeout(700)
+        r=await pg.evaluate('__searchState()');ok(bool(r['results']) and r['results'][0]=='card:animal.lion',f"OFFLINE: search 'lion' -> {r['results'][:3]}")
+        await pg.screenshot(path='/tmp/test-search-offline.png')
+        await pg.click('.sopen[data-i="0"]');await pg.wait_for_timeout(600);ok(await pg.evaluate('screen')=='wcards','OFFLINE: the search result opens the Lion card')
     ok(not errs,f'no page errors {errs[:6]}')
     await b.close()
 asyncio.run(main());print('LIVE VERIFY','PASSED' if all(res) else 'FAILED');sys.exit(0 if all(res) else 1)
