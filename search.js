@@ -232,7 +232,7 @@ function itemEntry(D, it, kind, lands, open) {
 
 /* ---- the screen ---- */
 const SS = { R: null, idx: [], from: null, land: null, q: '', t: null, vt: null, lastSaid: '', chip: null, res: null };
-function forget() { SS.q = ''; SS.chip = null; SS.res = null; SS.lastSaid = ''; clearTimeout(SS.t); clearTimeout(SS.vt) }   /* nothing typed is kept */
+function forget() { SS.q = ''; SS.pin = false; SS.chip = null; SS.res = null; SS.lastSaid = ''; clearTimeout(SS.t); clearTimeout(SS.vt) }   /* nothing typed is kept */
 function opts() { return { rules: SS.R, langs: chain(), band: band(), land: SS.land, groups: SS.groups, stop: SS.stop, blockedSets: SS.bs } }
 function lineOf(k) { return pickT(((SS.R || {}).lines || {})[k]) }
 function labelOf(k, v) { const lt = ((SS.R || {}).labels || {})[k]; return lt ? (v ? fmt(lt, v) : pickT(lt)) : '' }
@@ -328,6 +328,7 @@ function msgCard(cls, img, text) {
   return `<div class="smsg ${cls}"><img src="${img}" alt=""><p>${escS(text)}</p><button class="say smsay" aria-label="${escS(labelOf('readAloud'))}" data-t="${escS(text)}">🔊</button></div>`;
 }
 function helpCard(speak) {
+  SS.pin = true;   /* asked for: stays on screen while they keep searching */
   const box = $('#sres'); if (!box) return; const old = box.querySelector('.shelp'); if (old) old.remove();
   box.insertAdjacentHTML('afterbegin', msgCard('shelp', 'img/world/guides/ezra-face.webp', lineOf('help')));
   bindMsgSay(box); if (speak) say([lineOf('help')], 0, 1); box.querySelector('.shelp').scrollIntoView({ block: 'nearest' });
@@ -336,7 +337,7 @@ function bindMsgSay(box) { box.querySelectorAll('.smsay').forEach(b => b.onclick
 function show() {
   const box = $('#sres'), st = $('#sstat'); if (!box) return;
   const r = SS.res || { state: 'empty' }; let h = '', status = '';
-  if (r.help) h += msgCard('shelp', 'img/world/guides/ezra-face.webp', lineOf('help'));
+  if (r.help || SS.pin) h += msgCard('shelp', 'img/world/guides/ezra-face.webp', lineOf('help'));
   if (r.state === 'empty') h += chipsHtml();
   else if (r.state === 'blocked') { h += msgCard('selse', 'img/world/guides/ari-think.webp', lineOf('else')) + chipsHtml(); status = lineOf('else') }
   else if (r.state === 'none') { h += msgCard('snone', 'img/world/guides/ari-think.webp', lineOf('noMatch')) + chipsHtml(); status = lineOf('noMatch') }

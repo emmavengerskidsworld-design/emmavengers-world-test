@@ -145,8 +145,10 @@ async def main():
         await pg.screenshot(path=str(OUT / '06-search-help-line.png'))
         await pg.fill('#sq', 'help lion'); await pg.wait_for_timeout(450); s = await pg.evaluate('__searchState()')
         ok(s['help'] and s['results'] and s['results'][0] == 'card:animal.lion', 'the help line does not hide results')
-        await pg.fill('#sq', ''); await pg.click('#shelpb'); await pg.wait_for_timeout(200)
+        await pg.fill('#sq', ''); await pg.click('#shelpb'); await pg.wait_for_timeout(600)
         ok(await pg.evaluate("!!document.querySelector('.smsg.shelp')"), '"Need help staying safe?" is always there')
+        await pg.type('#sq', 'zebra', delay=20); await pg.wait_for_timeout(500)
+        ok(await pg.evaluate("!!document.querySelector('.smsg.shelp')"), 'once asked for, the help line stays while they keep searching')
         # ---- no match / html / url ----
         await pg.fill('#sq', 'zzqqxx'); await pg.wait_for_timeout(450)
         ok(await pg.evaluate("!!document.querySelector('.smsg.snone')&&document.querySelectorAll('.schip').length>0"), 'no match: friendly card + picture buttons')
