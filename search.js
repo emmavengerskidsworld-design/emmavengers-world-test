@@ -42,12 +42,15 @@ function isBlocked(text, rules, langs, sets) {
   return t.concat(runs.map(squash)).some(x => B.parts.some(p => p && x.includes(p)));
 }
 /* true -> show the help line (trusted grown-up / urgent local help). Not a crisis detector; nothing is logged */
-function helpHit(text, rules, langs) {
-  const q = toks(text), W = ((rules && rules.help) || {}).words || {};
-  return Object.entries(W).some(([lg, L]) => (!langs || langs.includes(lg)) && (L || []).some(ph => {
-    const p = toks(ph); if (!p.length) return false;
-    for (let i = 0; i + p.length <= q.length; i++) if (p.every((x, j) => q[i + j] === x)) return true; return false }));
+/* which query words belong to a help phrase (the help line shows; those words are not searched for) */
+function helpSpan(text, rules, langs) {
+  const q = toks(text), W = ((rules && rules.help) || {}).words || {}, hit = new Set();
+  Object.entries(W).forEach(([lg, L]) => { if (langs && !langs.includes(lg)) return; (L || []).forEach(ph => {
+    const p = toks(ph); if (!p.length) return;
+    for (let i = 0; i + p.length <= q.length; i++) if (p.every((x, j) => q[i + j] === x)) p.forEach((x, j) => hit.add(i + j)) }) });
+  return hit;
 }
+function helpHit(text, rules, langs) { return helpSpan(text, rules, langs).size > 0 }
 const stem = t => t.length > 4 && t.endsWith('es') ? t.slice(0, -2) : t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t;
 const same = (a, b) => a === b || stem(a) === stem(b);
 /* Damerau (optimal string alignment) distance, stops early above max */
@@ -86,21 +89,24 @@ const inScope = (e, land) => !land || (e.lands || []).includes(land);
    {state: 'empty'|'blocked'|'results'|'none', help, results, suggest (entry title for "Did you mean ...?"), widened} */
 function run(entries, query, opts) {
   const R = opts.rules || {}, langs = opts.langs, I = R.input || {}, F = R.fuzzy || {};
-  const q = limitInput(query, I.maxLength || 80), help = helpHit(q, R, langs);
+  const q = limitInput(query, I.maxLength || 80), hs = helpSpan(q, R, langs), help = hs.size > 0;
   let qt = toks(q);
   if (!qt.length) return { state: 'empty', help: false, results: [] };
   if (isBlocked(q, R, langs, opts.blockedSets)) return { state: 'blocked', help, results: [] };
   const stop = opts.stop || stopSet(R, langs);
+  if (help) { qt = qt.filter((t, i) => !hs.has(i) && !stop.has(t)); if (!qt.length) return { state: 'empty', help, results: [] } }
   if (qt.length > 1) { const k = qt.filter(t => !stop.has(t)); if (k.length) qt = k }
   qt = qt.slice(0, 8);
   const minP = I.minPrefix || 2, d1 = F.distance1From || 4, d2 = F.distance2From || 7, fz = F.enabled !== false;
   const groups = opts.groups || synGroups(R, langs);
   const qn = qt.join(' ');
   /* synonym words for each query word: a group applies when one of its phrases is in the query */
-  const syn = qt.map(() => new Set());
+  /* one-word synonyms count for the matching query word; a whole synonym phrase ("big cat") counts for a whole name */
+  const syn = qt.map(() => new Set()), synPh = new Set();
   groups.forEach(g => g.forEach(ph => { const p = ph.split(' ');
     for (let i = 0; i + p.length <= qt.length; i++) if (p.every((x, j) => same(qt[i + j], x))) {
-      for (let j = 0; j < p.length; j++) g.forEach(o => o.split(' ').forEach(t => syn[i + j].add(stem(t)))) } }));
+      g.forEach(o => { synPh.add(o); if (!o.includes(' ')) for (let j = 0; j < p.length; j++) syn[i + j].add(stem(o)) }) } }));
+  const boost = R.kindBoost || {};
   const pool = entries.filter(e => bandOk(e, opts.band));
   const score = e => { let sum = 0, matched = 0, fuzzyOnly = true;
     qt.forEach((t, k) => { let best = 0, fuzzy = false; const allowed = !fz || t.length < d1 ? 0 : t.length >= d2 ? 2 : 1;
@@ -112,7 +118,9 @@ function run(entries, query, opts) {
         else if (allowed && x.length >= d1 - 1 && dist(t, x, allowed) <= allowed) { m = .45; f = true }
         if (m * term.w > best) { best = m * term.w; fuzzy = f } }
       if (best > 0) { matched++; sum += best; if (!fuzzy) fuzzyOnly = false } });
-    for (const term of e.terms) { if (term.p === qn) sum += term.w * 1.5; else if (qn.length >= minP && term.p.startsWith(qn)) sum += term.w * .5 }
+    for (const term of e.terms) { if (term.p === qn) sum += term.w * 1.5; else if (synPh.has(term.p)) { sum += term.w * 1.2; fuzzyOnly = false; if (!matched) matched = qt.length }
+      else if (qn.length >= minP && term.p.startsWith(qn)) sum += term.w * .5 }
+    if (sum > 0) sum += +boost[e.kind] || 0;
     return { e, sum, matched, fuzzyOnly } };
   const need = Math.ceil(qt.length / 2);
   const rank = list => list.map(score).filter(s => s.matched >= need && s.sum > 0)
@@ -128,7 +136,7 @@ function run(entries, query, opts) {
 function byKinds(entries, kinds, opts) {
   return entries.filter(e => kinds.includes(e.kind) && bandOk(e, opts.band) && inScope(e, opts.land)).sort((a, b) => a.order - b.order);
 }
-const ENGINE = { norm, toks, rot13, limitInput, isBlocked, blockedSets, helpHit, dist, prepEntry, synGroups, stopSet, run, byKinds, bandOk };
+const ENGINE = { norm, toks, rot13, limitInput, isBlocked, blockedSets, helpHit, helpSpan, dist, prepEntry, synGroups, stopSet, run, byKinds, bandOk };
 if (typeof module !== 'undefined' && module.exports) { module.exports = ENGINE; return }
 G.EWSearchEngine = ENGINE;
 if (typeof document === 'undefined' || typeof XSCREENS === 'undefined') return;

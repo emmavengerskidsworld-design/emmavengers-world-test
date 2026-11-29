@@ -56,6 +56,11 @@
      "suggest": true
     },
     "maxResults": 24,
+    "kindBoost": {
+     "country": 2,
+     "land": 2,
+     "bible": 1
+    },
     "voice": {
      "readPromptOnOpen": {
       "5-7": true,
@@ -415,8 +420,8 @@
      }
     ],
     "stopWords": {
-     "en": "the, a, an, of, and, to, in, on, me, my, i, find, show, want, please, about",
-     "fr": "le, la, les, un, une, des, de, du, et, à, au, en, je, moi, mon, ma, trouve, montre, veux, sur"
+     "en": "the, a, an, of, and, to, in, on, me, my, i, find, show, want, please, about, im, am, is, are, so, very, really, feel, feeling",
+     "fr": "le, la, les, un, une, des, de, du, et, à, au, en, je, moi, mon, ma, trouve, montre, veux, sur, jai, suis, est, très, vraiment"
     },
     "blocked": {
      "encoding": "rot13",

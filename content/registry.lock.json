@@ -806,8 +806,8 @@
    "type": "quiz-item"
   },
   "ew.searchrules.default": {
-   "rev": 1,
-   "hash": "4dde0113466ce7e444d09baefa8d6574bc22071e4bf06ac8fd8ce568d935f7ed",
+   "rev": 3,
+   "hash": "b4cde89c58ec7e7deaca518c92df9aeccc3a54c92eff387f2da87c47ef335857",
    "type": "search-rules"
   }
  },

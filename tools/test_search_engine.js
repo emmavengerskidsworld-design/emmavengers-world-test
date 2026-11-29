@@ -82,5 +82,16 @@ const t0 = Date.now(); for (let i = 0; i < 200; i++) E.run(lib, 'elefnat', o());
 const big = []; for (let i = 0; i < 2000; i++) big.push(Object.assign(E.prepEntry({ id: 'x' + i, kind: 'animal', title: 'Animal number ' + i + ' ' + ['zebra', 'gorilla', 'leopard', 'crocodile'][i % 4], lands: ['nature'] }, 'Animal'), { order: i }));
 const t1 = Date.now(); const rb = E.run(big, 'gorila', o()); ok(Date.now() - t1 < 400 && rb.results.length > 0, 'fuzzy over 2,000 entries under 0.4 s (' + (Date.now() - t1) + ' ms)');
 ok(E.dist('kitten', 'sitting', 3) === 3 && E.dist('ab', 'ba', 1) === 1 && E.dist('lion', 'tiger', 1) === 2, 'distance');
+// later fixes: help words are not searched for; equal matches prefer the country; one-word synonyms only
+{ const lib2 = lib.concat([mk('card:cameroonflag', 'flagcard', 'Cameroon', [], ['world']), mk('card:c', 'letter', 'C · Cat', ['C', 'Cat'], ['letter']),
+    mk('story:ari', 'story', 'Ari and Ezra visit Cameroon', [], ['world']), mk('game:helpers', 'game', 'Helping hands', [], ['world'])]);
+  lib2.forEach((e, i) => e.order = i);
+  const r2 = q => E.run(lib2, q, o());
+  ok(r2('help lion').help && ids(r2('help lion'))[0] === 'card:lion', 'help + lion: help line AND the lion first (help word not searched)');
+  ok(r2("I'm scared").state === 'empty' && r2("I'm scared").help, 'only help words: help line + picture buttons, no "no match"');
+  ok(ids(r2('cameroon'))[0] === 'country:cameroon', 'Cameroon: the country before its flag card (kindBoost)');
+  ok(!ids(r2('lion')).includes('card:c'), "lion does not find 'Cat' (only whole synonym phrases)");
+  ok(ids(r2('ari')).slice(0, 2).includes('card:lion') && ids(r2('ari')).includes('story:ari'), 'Ari: the Lion card and the Ari story');
+  ok(!r2('big cat').suggest, 'a synonym phrase is not a "Did you mean"'); }
 console.log(bad ? `FAILED ${bad}/${n}` : `ALL OK (${n} checks)`);
 process.exit(bad ? 1 : 0);

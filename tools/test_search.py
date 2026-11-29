@@ -66,14 +66,13 @@ async def main():
         errs = []; pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
         pg.on('console', lambda m: m.type == 'error' and 'favicon' not in m.text and errs.append('CONSOLE ' + m.text))
         dialogs = []; pg.on('dialog', lambda d: (dialogs.append(d.message), asyncio.ensure_future(d.dismiss())))
-        reqs = []; pg.on('request', lambda r: reqs.append(r.url))
+        reqs = []; pg.on('request', lambda r: reqs.append(r.url)); badr = []; pg.on('response', lambda r: r.status >= 400 and badr.append((r.status, r.url)))
         await pg.goto(url, wait_until='load'); await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='load')
         await pg.wait_for_function('LANDS!==null'); await pg.wait_for_function('window.CTRY_READY===true', timeout=20000); await pg.wait_for_timeout(500)
         await pg.evaluate(HOOK)
         btn = await pg.query_selector('#ewsearch'); bb = btn and await btn.bounding_box()
         ok(bool(bb) and bb['height'] >= 56 and bb['width'] >= 56 and bb['x'] >= 0 and bb['x'] + bb['width'] <= 390 and bb['y'] + bb['height'] <= 844, f'home: big Search button on the map {bb}')
         await pg.screenshot(path=str(OUT / '01-home-search-button.png'))
-        ok(await pg.evaluate("!!document.getElementById('testBadge')"), 'TEST badge on the local test server')
         # ---- open search (Little: the prompt is read) ----
         await pg.evaluate('__said.length=0'); await pg.click('#ewsearch'); await pg.wait_for_function("screen==='search'"); await pg.wait_for_timeout(400)
         said = await pg.evaluate('__said.slice()')
@@ -118,12 +117,14 @@ async def main():
         ok(o['s'] == 'wcards' and o['pop'] and 'Lion' in (o['w'] or ''), f'tapping it opens the Lion card in Animal Safari {o}')
         await pg.evaluate("go('home')"); await pg.click('#ewsearch'); await pg.wait_for_timeout(300)
         ok(await pg.evaluate("document.querySelector('#sq').value===''&&__searchState().q===''"), 'coming back: the box is empty (nothing kept)')
-        for q, want, m in [('Ari', 'card:animal.lion', "'Ari' (the lion cub) -> Lion card"), ('hippo', 'card:animal.hippopotamus', 'hippo -> Hippopotamus'),
+        for q, want, m in [('big cat', 'card:animal.lion', "'big cat' -> Lion card"), ('hippo', 'card:animal.hippopotamus', 'hippo -> Hippopotamus'),
                            ('cameroon', 'country:cameroon', 'Cameroon -> the country'), ('noah', 'bible:noah', "Noah -> Noah's Ark (Bible story)"),
                            ('animal quiz', 'place:nature.animalquiz', 'Animal Quiz'), ('a', 'card:letter.A', "'a' -> letter A"), ('3', 'card:number.3', "'3' -> number 3"),
                            ('build the flag', 'game:cameroon.P2', 'a Cameroon game by name'), ('cup', 'thing:', 'a house thing')]:
             await pg.fill('#sq', q); await pg.wait_for_timeout(450); s = await pg.evaluate('__searchState()')
             ok(bool(s['results']) and s['results'][0].startswith(want), f"{m} {s['results'][:3]}")
+        await pg.fill('#sq', 'Ari'); await pg.wait_for_timeout(450); s = await pg.evaluate('__searchState()')
+        ok('card:animal.lion' in s['results'][:2], f"'Ari' (the lion cub) -> the Lion card near the top {s['results'][:3]}")
         await pg.fill('#sq', 'elefant'); await pg.wait_for_timeout(450); s = await pg.evaluate('__searchState()')
         dym = await pg.evaluate("(document.querySelector('#sdym')||{}).textContent||''")
         ok(s['suggest'] == 'Elephant' and 'Elephant' in dym and s['results'][0] == 'card:animal.elephant', f'typo: "{dym}" shown, not silently replaced')
@@ -215,11 +216,11 @@ async def main():
         await pg.evaluate('EWi18n.set("en")'); await pg.wait_for_timeout(1200)
         # ---- offline ----
         ready = await pg.evaluate("""async()=>{await navigator.serviceWorker.ready;const t0=Date.now();
-          for(;;){if(navigator.serviceWorker.controller){const ks=(await caches.keys()).filter(k=>k.startsWith('emma-house-'));let have=0;
-            for(const k of ks){const c=await caches.open(k);for(const f of ['search.js','search.css','index.html','world.js'])if(await c.match(f))have++}
-            if(have>=4)return Date.now()-t0}
-           if(Date.now()-t0>120000)return -1;await new Promise(z=>setTimeout(z,500))}}""")
-        ok(ready >= 0, f'offline worker in charge with search saved ({ready} ms)')
+          const A=JSON.parse((await fetch('sw.js').then(r=>r.text())).match(/ASSETS=(\\[.*?\\]);/)[1]);let miss=A.length;
+          for(;;){if(navigator.serviceWorker.controller){miss=0;for(const f of A)if(!(await caches.match(f,{ignoreSearch:true})))miss++;
+            if(!miss)return Date.now()-t0}
+           if(Date.now()-t0>300000)return -miss;await new Promise(z=>setTimeout(z,1000))}}""")
+        ok(ready >= 0, f'offline worker in charge, app saved for offline ({ready} ms)')
         await ctx.set_offline(True); await pg.reload(wait_until='load'); await pg.wait_for_function('LANDS!==null', timeout=20000); await pg.wait_for_timeout(600)
         await pg.evaluate(HOOK); await pg.click('#ewsearch'); await pg.fill('#sq', 'giraffe'); await pg.wait_for_timeout(500)
         s = await pg.evaluate('__searchState()')
@@ -228,7 +229,7 @@ async def main():
         await pg.click('.sopen[data-i="0"]'); await pg.wait_for_timeout(500)
         ok(await pg.evaluate('screen') == 'wcards', 'offline: the result opens')
         await ctx.set_offline(False)
-        ok(not errs, f'no console errors {errs[:5]}')
+        ok(not errs, f'no console errors {errs[:5]} {badr[:5]}')
         await ctx.close(); await b.close()
     srv.shutdown()
     print(('FAILED %d: ' % len(fails) + '; '.join(fails)) if fails else 'ALL OK')

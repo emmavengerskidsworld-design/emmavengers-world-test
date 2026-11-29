@@ -2972,6 +2972,15 @@
        }
       }
      }
+    },
+    "kindBoost": {
+     "type": "object",
+     "description": "small ranking bonus by result kind when two results match equally well (e.g. the country before its flag card)",
+     "additionalProperties": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+     }
     }
    }
   }
